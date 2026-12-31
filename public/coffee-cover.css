@@ -1629,10 +1629,12 @@ body.coffee-menu-hero:not(.builder-editing) #top { display: none; }
 body.coffee-menu-hero:not(.builder-editing) #top:has(.coffee-menu-store-top) { display: block; }
 body.coffee-menu-hero:not(.builder-editing) #top:has(.coffee-menu-store-top) {
   position:fixed;
-  inset:auto 0 var(--coffee-menu-info-bottom, 64px);
+  inset:0 0 auto;
   z-index:8;
   border:0;
-  background:linear-gradient(to top,rgb(13 30 20 / .48),rgb(13 30 20 / .15) 70%,transparent);
+  background:rgb(21 38 29 / .95);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
 }
 body.coffee-menu-hero-under-header:not(.builder-editing) #top:has(.coffee-menu-store-top) {
   background:rgb(21 38 29 / .91);
@@ -1677,7 +1679,7 @@ body.coffee-menu-hero:not(.builder-editing) #top .coffee-header-fulfillment butt
 body.coffee-menu-hero:not(.builder-editing) #top .coffee-header-fulfillment :is(svg,img) { width:15px; height:15px; }
 body.coffee-menu-hero:not(.builder-editing) #top .coffee-header-fulfillment span { font-size:8px; }
 body.coffee-menu-hero:not(.builder-editing) #mobile-nav .coffee-checkout-placement {
-  bottom:calc(var(--checkout-nav-height,60px) + var(--coffee-menu-info-height,64px) - 1px);
+  bottom:calc(var(--checkout-nav-height,60px) - 1px);
 }
 @media(max-width:700px) {
   body.coffee-menu-hero:not(.builder-editing) .category-rail {
@@ -1702,6 +1704,7 @@ body.coffee-menu-hero:not(.builder-editing) #top .coffee-header-fulfillment butt
 body.coffee-menu-hero:not(.builder-editing) #top .coffee-header-fulfillment img { filter:brightness(0) invert(1) drop-shadow(0 1px 3px #000); }
 body.coffee-menu-hero:not(.builder-editing) #top .coffee-header-fulfillment button[aria-pressed="true"] { color:#ffe26d; }
 body.coffee-menu-hero:not(.builder-editing) #board .work-area { padding-top: 0; }
+body.coffee-menu-hero:not(.builder-editing) #board { padding-top:var(--coffee-menu-top-height, 64px); }
 body.coffee-menu-hero .menu-layout {
   scroll-margin-top: calc(var(--coffee-menu-top-height, 140px) + 8px);
 }
@@ -1710,7 +1713,7 @@ body.coffee-menu-hero:not(.builder-editing) .category-content .sticky-subcategor
   top:calc(var(--coffee-menu-top-height, 140px) + 8px);
 }
 body.coffee-menu-hero:not(.builder-editing) .category-rail {
-  max-height:max(160px,calc(100dvh - var(--coffee-menu-top-height,0px) - var(--coffee-menu-info-bottom,56px) - var(--coffee-menu-info-height,64px) - 16px));
+  max-height:max(160px,calc(100dvh - var(--coffee-menu-top-height,64px) - 16px));
 }
 body.coffee-menu-hero:not(.builder-editing) #board .builder-block:has(.photo-carousel.hero-carousel) {
   grid-column: 1 / -1;

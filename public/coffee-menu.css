@@ -61,7 +61,7 @@ body:not(.builder-editing) .menu-layout .sticky-subcategories .subfilters button
 .catalog-result:has(.catalog-photo-options) { grid-template-columns: minmax(0, 1fr) auto; }
 .catalog-result-heading { display:flex; align-items:baseline; gap:8px; min-width:0; }
 .catalog-photo-options { justify-self:end; }
-.catalog-photo-toolbar { display:flex; justify-content:flex-start; margin:0 0 12px; }
+.catalog-photo-toolbar { display:flex; justify-content:flex-end; margin:0 0 12px; }
 .catalog-category-title {
   margin: 0;
   color: var(--ink);

@@ -10,7 +10,7 @@ window.menuArt=name=>{
  const path=name.replace(/^\.?\/?art\//,'');
  return window.EMBED_ART?.[path]||('./art/'+path);
 };
-const coffeeRelease='1.1.324';
+const coffeeRelease='1.1.325';
 const drinkToppings=window.CoffeeDrinkToppings;
 const defaults={name:'嘉恩咖啡',layout:'cards',view:'auto',modules:['hero','modes','menu'],showHero:true,showModes:true};
 const storageKey=window.RESTAURANT_STORAGE_KEY;
@@ -1363,7 +1363,7 @@ function syncMenuHero(){
 }
 function paintMenuHero(){
  const bounds=menuHero?.getBoundingClientRect();
- const topHeight=0;
+ const topHeight=menuHero?Math.round($('#top')?.getBoundingClientRect().height||0):0;
  if(topHeight!==menuHeroTopHeight){menuHeroTopHeight=topHeight;document.body.style.setProperty('--coffee-menu-top-height',topHeight+'px');}
  const navBar=$('#mobile-nav .mobilebar');
  const info=$('#top .coffee-menu-store-top');

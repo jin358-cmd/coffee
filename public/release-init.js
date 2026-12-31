@@ -9,7 +9,7 @@
   if(rail&&scrollTop!==undefined)rail.scrollTop=scrollTop;
  };
  category='輕食'; subcategory='全部'; menuExpanded=false;
- document.title='嘉恩咖啡 · v1.1.324';
+ document.title='嘉恩咖啡 · v1.1.325';
  render();
  if(window.COFFEE_STAGE===true&&new URLSearchParams(location.search).get('delivery-demo')==='1'){
   window.orders.showDeliveryDemo();
