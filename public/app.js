@@ -10,7 +10,7 @@ window.menuArt=name=>{
  const path=name.replace(/^\.?\/?art\//,'');
  return window.EMBED_ART?.[path]||('./art/'+path);
 };
-const coffeeRelease='1.1.326';
+const coffeeRelease='1.1.327';
 const drinkToppings=window.CoffeeDrinkToppings;
 const defaults={name:'嘉恩咖啡',layout:'cards',view:'auto',modules:['hero','modes','menu'],showHero:true,showModes:true};
 const storageKey=window.RESTAURANT_STORAGE_KEY;
@@ -1038,7 +1038,7 @@ function food(p){
  const soldOut=window.merchantAdmin?.availability(p.id)==='soldOut';
  const visibleTag=p.skewer&&/^候選/.test(p.tag||'')?'':p.tag;
  const actionLabel=(p.contentPending?'查看待定套餐：':firstPrice===null?'設定模擬價格：':(needsProductOption(p)||drinkToppings.beverage(p))?'選擇規格：':'加入一份')+p.name;
- const image=menuProductImage(p);
+ const image=menuProductImage(p,p.options[0]?.name);
  const price=min===null?(p.contentPending?'內容與價格待定':'價格待設定'):'<small>NT$</small>'+min;
  const cardType=key=>esc(window.CoffeeCoverLayout.typeStyle(builder.moduleTypography('products',key)));
  return '<article class="food '+(soldOut?'is-sold-out':'')+'" data-dish-id="'+esc(p.id)+'" data-card-size="'+esc(p.cardSize||'medium')+'">'+

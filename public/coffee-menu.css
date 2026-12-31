@@ -897,6 +897,15 @@ body:not(.builder-editing) .menu-layout:has(.catalog-sections) .category-rail { 
   transform-origin: center;
   mask-image: none;
 }
+/* Match the full menu-card framing when a dish is enlarged in its order sheet. */
+body:not(.builder-editing) .category-content .foodgrid .visual > img,
+body:not(.builder-editing) .category-content .foodgrid .visual > img[src$="-menu.webp"],
+body:not(.builder-editing) #dialog.cq-dish-detail .coffee-product-photo .product-pic {
+  object-fit: contain !important;
+}
+body:not(.builder-editing) #dialog.cq-dish-detail .coffee-product-photo .product-pic {
+  transform: none !important;
+}
 #dialog.cq-dish-detail .coffee-product-card > .sheet-head {
   grid-row: 1;
   grid-column: 1;
