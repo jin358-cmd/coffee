@@ -10,7 +10,7 @@ window.menuArt=name=>{
  const path=name.replace(/^\.?\/?art\//,'');
  return window.EMBED_ART?.[path]||('./art/'+path);
 };
-const coffeeRelease='1.1.325';
+const coffeeRelease='1.1.326';
 const drinkToppings=window.CoffeeDrinkToppings;
 const defaults={name:'嘉恩咖啡',layout:'cards',view:'auto',modules:['hero','modes','menu'],showHero:true,showModes:true};
 const storageKey=window.RESTAURANT_STORAGE_KEY;
@@ -1363,17 +1363,18 @@ function syncMenuHero(){
 }
 function paintMenuHero(){
  const bounds=menuHero?.getBoundingClientRect();
- const topHeight=menuHero?Math.round($('#top')?.getBoundingClientRect().height||0):0;
- if(topHeight!==menuHeroTopHeight){menuHeroTopHeight=topHeight;document.body.style.setProperty('--coffee-menu-top-height',topHeight+'px');}
  const navBar=$('#mobile-nav .mobilebar');
  const info=$('#top .coffee-menu-store-top');
+ const navTop=$('#mobile-nav').getBoundingClientRect().top;
+ const heroVisible=!!bounds&&bounds.bottom>=Math.round(info?.getBoundingClientRect().height||64);
+ document.body.classList.toggle('coffee-menu-hero-visible',heroVisible);
+ const topHeight=menuHero&&!heroVisible?Math.round($('#top')?.getBoundingClientRect().height||0):0;
+ if(topHeight!==menuHeroTopHeight){menuHeroTopHeight=topHeight;document.body.style.setProperty('--coffee-menu-top-height',topHeight+'px');}
  document.body.style.setProperty('--coffee-menu-info-height',Math.round(info?.getBoundingClientRect().height||64)+'px');
  document.body.style.setProperty('--coffee-menu-info-bottom',Math.max(56,Math.round(innerHeight-navBar.getBoundingClientRect().top))+'px');
- const navTop=$('#mobile-nav').getBoundingClientRect().top;
  const visibleCart=[...document.querySelectorAll('#mobile-nav .coffee-checkout-bar,#mobile-nav .coffee-menu-cart-bar')]
   .find(element=>element.getBoundingClientRect().height>0);
  document.body.style.setProperty('--coffee-menu-rail-bottom',Math.round(Math.min(navTop,visibleCart?.getBoundingClientRect().top??navTop))+'px');
- document.body.classList.toggle('coffee-menu-hero-visible',!!bounds&&bounds.bottom>0&&bounds.bottom>=navTop);
  document.body.classList.toggle('coffee-menu-hero-under-header',!!bounds&&bounds.bottom<=topHeight);
 }
 let menuSyncFrame=0;
