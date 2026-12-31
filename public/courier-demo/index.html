@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#234b3d">
+<title>嘉恩咖啡 · 外送員測試</title>
+<link rel="stylesheet" href="./courier.css?v=1.1.210">
+</head>
+<body class="courier-task">
+<main>
+<header><span>嘉恩咖啡</span><h1>外送員工作台</h1></header>
+<section class="card"><p class="eyebrow">訂單編號</p><h2 id="order">正在讀取…</h2><p id="order-status" role="status"></p><dl><div><dt>取餐店家</dt><dd>嘉恩咖啡</dd></div><div><dt>送達地址</dt><dd id="address">—</dd></div></dl></section>
+<section class="card courier-map-card"><h2>配送地圖</h2><div id="map" role="img" aria-label="外送員定位地圖"></div><p id="map-status" class="note"></p></section>
+<div class="courier-controls">
+<details class="card courier-progress-card" id="progress-details"><summary>配送進度 <span id="progress-inline">尚未開始</span></summary><div class="courier-progress-content"><p id="progress">尚未開始</p><div class="actions"><button id="accept" disabled>接受派單</button><button id="pickup" disabled>確認取餐</button><button id="deliver" disabled>開始配送</button><button id="done" disabled>完成送達</button></div></div></details>
+<details class="card courier-photo-card"><summary>送達前照片 · 拍照／備查</summary><label>拍攝或選擇餐點照片<input id="photo" type="file" accept="image/*" capture="environment"></label><img id="preview" alt="送達前照片預覽" hidden><div class="actions"><button id="save" disabled>保存到手機備查</button><button id="upload" disabled>上傳給店家</button></div><p id="photo-status" role="status">拍照後可自行保存，或上傳給店家備查。</p></details>
+<details class="card courier-location-card"><summary>外送員定位 <span id="location-inline">未分享</span></summary><div class="courier-location-content"><p id="location" role="status">尚未分享位置。</p><button id="locate" disabled>開始分享此手機位置</button></div></details>
+</div>
+</main>
+<script src="../map-adapter.js?v=1.1.210"></script>
+<script src="./courier.js?v=1.1.210"></script>
+</body>
+</html>

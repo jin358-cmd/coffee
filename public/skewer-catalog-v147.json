@@ -1,0 +1,1569 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "串燒料理",
+      "subcategories": [
+        {
+          "name": "肉串燒",
+          "dishes": [
+            "雞腿肉串",
+            "雞胸肉串",
+            "雞翅串",
+            "雞皮串",
+            "雞心串",
+            "雞胗串",
+            "雞軟骨串",
+            "雞屁股串",
+            "雞肉丸串",
+            "牛五花串",
+            "牛肋條串",
+            "骰子牛串",
+            "牛舌串",
+            "豬五花串",
+            "豬梅花串",
+            "豬里肌串",
+            "培根蔥串",
+            "孜然羊肉串",
+            "羊肋條串"
+          ]
+        },
+        {
+          "name": "海鮮串",
+          "dishes": [
+            "鮮蝦串",
+            "魷魚串",
+            "花枝串",
+            "干貝串",
+            "章魚串",
+            "柳葉魚",
+            "鯖魚串"
+          ]
+        },
+        {
+          "name": "蔬菜串",
+          "dishes": [
+            "香菇串",
+            "杏鮑菇串",
+            "青椒串",
+            "櫛瓜串",
+            "玉米筍串",
+            "秋葵串",
+            "茄子串",
+            "洋蔥串"
+          ]
+        },
+        {
+          "name": "特色串/拼盤",
+          "dishes": [
+            "甜不辣",
+            "米血糕",
+            "豆干",
+            "百頁豆腐",
+            "黑輪",
+            "貢丸",
+            "花枝丸",
+            "鑫鑫腸",
+            "糯米腸",
+            "明太子雞肉串",
+            "起司雞肉丸",
+            "麻糬培根捲",
+            "剝皮辣椒豬肉串",
+            "泡菜豬五花串",
+            "經典五串拼盤",
+            "肉類六串拼盤",
+            "海陸雙拼",
+            "蔬食拼盤",
+            "雙人分享套餐"
+          ]
+        }
+      ]
+    }
+  ],
+  "dishes": [
+    {
+      "id": "skewer-chicken-01",
+      "name": "雞腿肉串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-chicken-02",
+      "name": "雞胸肉串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-chicken-03",
+      "name": "雞翅串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-chicken-04",
+      "name": "雞皮串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-chicken-05",
+      "name": "雞心串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-chicken-06",
+      "name": "雞胗串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-chicken-07",
+      "name": "雞軟骨串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-chicken-08",
+      "name": "雞屁股串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-chicken-09",
+      "name": "雞肉丸串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-meat-01",
+      "name": "牛五花串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-meat-02",
+      "name": "牛肋條串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-meat-03",
+      "name": "骰子牛串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-meat-04",
+      "name": "牛舌串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-meat-05",
+      "name": "豬五花串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-meat-06",
+      "name": "豬梅花串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-meat-07",
+      "name": "豬里肌串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-meat-08",
+      "name": "培根蔥串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-meat-09",
+      "name": "孜然羊肉串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-meat-10",
+      "name": "羊肋條串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "肉串燒"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-seafood-01",
+      "name": "鮮蝦串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "海鮮串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-seafood-02",
+      "name": "魷魚串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "海鮮串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-seafood-03",
+      "name": "花枝串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "海鮮串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-seafood-04",
+      "name": "干貝串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "海鮮串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-seafood-05",
+      "name": "章魚串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "海鮮串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-seafood-06",
+      "name": "柳葉魚",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "海鮮串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-seafood-07",
+      "name": "鯖魚串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "海鮮串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-vegetable-01",
+      "name": "香菇串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "蔬菜串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-vegetable-02",
+      "name": "杏鮑菇串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "蔬菜串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-vegetable-03",
+      "name": "青椒串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "蔬菜串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-vegetable-04",
+      "name": "櫛瓜串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "蔬菜串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-vegetable-05",
+      "name": "玉米筍串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "蔬菜串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-vegetable-06",
+      "name": "秋葵串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "蔬菜串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-vegetable-07",
+      "name": "茄子串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "蔬菜串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-vegetable-08",
+      "name": "洋蔥串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "蔬菜串"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-classic-01",
+      "name": "甜不辣",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-classic-02",
+      "name": "米血糕",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-classic-03",
+      "name": "豆干",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-classic-04",
+      "name": "百頁豆腐",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-classic-05",
+      "name": "黑輪",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-classic-06",
+      "name": "貢丸",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-classic-07",
+      "name": "花枝丸",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-classic-08",
+      "name": "鑫鑫腸",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-classic-09",
+      "name": "糯米腸",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-special-01",
+      "name": "明太子雞肉串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-special-02",
+      "name": "起司雞肉丸",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-special-03",
+      "name": "麻糬培根捲",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-special-04",
+      "name": "剝皮辣椒豬肉串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-special-05",
+      "name": "泡菜豬五花串",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": false,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-special-06",
+      "name": "經典五串拼盤",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": true,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-special-07",
+      "name": "肉類六串拼盤",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": true,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-special-08",
+      "name": "海陸雙拼",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": true,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-special-09",
+      "name": "蔬食拼盤",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": true,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    },
+    {
+      "id": "skewer-special-10",
+      "name": "雙人分享套餐",
+      "placements": [
+        {
+          "category": "串燒料理",
+          "subcategory": "特色串/拼盤"
+        }
+      ],
+      "price": null,
+      "available": false,
+      "candidate": true,
+      "skewer": true,
+      "combo": true,
+      "options": [
+        {
+          "name": "口味待設定",
+          "extra": 0,
+          "localPrice": null
+        }
+      ],
+      "img": "../icons/skewer-placeholder.svg",
+      "color": "#ead9bd",
+      "cat": "串燒料理",
+      "desc": "候選菜色・圖片與供應待確認",
+      "tag": "候選菜色",
+      "demo": false
+    }
+  ]
+}

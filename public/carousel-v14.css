@@ -1,0 +1,145 @@
+.photo-carousel .hero-slide{position:relative;background:#30251d;isolation:isolate}
+.photo-carousel .hero-slide:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#20160cc9,transparent 83%);z-index:1;opacity:1}
+.photo-carousel .hero-slide:after{display:none}
+.photo-carousel .hero-slide img{inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;transform:none;z-index:0}
+.photo-carousel .hero-copy{position:relative;z-index:2;text-align:left;width:70%;padding:34px 28px}
+.photo-carousel .hero-eyebrow{justify-content:flex-start;color:#ffdfb5;font-size:10px}
+.photo-carousel h1{color:#fff4de;font-size:clamp(28px,5cqw,46px);text-shadow:0 2px 12px #0008;margin-top:18px}
+.photo-carousel p{color:#fff0d7;font-size:14px}
+.photo-disclosure{position:absolute;right:10px;bottom:10px;z-index:2;background:#20180c99;color:#fff5e5;font-size:10px;padding:4px 7px;border-radius:5px}
+.photo-carousel .carousel-controls{bottom:12px;opacity:0;transition:opacity .2s;pointer-events:auto}
+.photo-carousel:hover .carousel-controls,.photo-carousel:focus-within .carousel-controls{opacity:1}
+.photo-carousel .carousel-controls button{min-width:32px;min-height:32px;outline-offset:3px}
+.photo-carousel .carousel-dots button{min-width:18px;min-height:18px;border:5px solid transparent;background-clip:padding-box}
+.photo-carousel .carousel-controls button:focus-visible{outline:3px solid #fff}
+.carousel-setting-row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #ddd}
+.carousel-setting-row span{flex:1}.carousel-setting-row button{padding:8px 14px;border:1px solid #ddd;border-radius:6px}
+@container restaurant (max-width:600px){.photo-carousel .hero-copy{padding:28px 19px;width:78%}.photo-carousel h1{font-size:32px}.photo-carousel p{font-size:12px}.photo-carousel .hero-slide img{object-position:62% center}.photo-disclosure{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.photo-carousel .hero-track{transition:none!important}}
+.visual img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;transform:none}
+.photo-type-label{position:absolute;bottom:3px;left:3px;right:3px;background:#20180ccc;color:#fff;line-height:1.4;font-size:9px;padding:3px 4px;border-radius:4px;pointer-events:none}
+.photo-source-note{font-size:12px;color:#70695c;padding:8px;background:#f4eee2;border-radius:8px}.product-pic{object-fit:cover}
+
+/* v1.4.2: stationary crossfades, complete photographs and separate editorial copy. */
+.photo-carousel .hero-track{display:grid;grid-template-columns:minmax(0,1fr);transform:none!important;transition:none!important;will-change:auto}
+.photo-carousel .hero-slide{grid-area:1/1;min-width:0;width:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;background:#f9f3e7;isolation:auto;overflow:hidden}
+.photo-carousel .hero-slide:before,.photo-carousel .hero-slide:after{display:none}
+.photo-carousel .hero-slide img{grid-row:2;position:relative;inset:auto;display:block;width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;object-position:center center;transform:none;mix-blend-mode:normal;z-index:auto;padding:0 16px}
+.photo-carousel .hero-copy{grid-row:1;position:relative;inset:auto;width:100%;padding:22px 24px 16px;text-align:center;z-index:auto}
+.photo-carousel .hero-eyebrow{justify-content:center;color:#936943;font-size:10px;letter-spacing:1.6px;line-height:1.5}
+.photo-carousel h1{font-family:var(--serif);font-size:clamp(28px,4cqw,42px);font-weight:900;letter-spacing:.06em;line-height:1.25;color:#713e25;text-shadow:none;margin:10px 0 7px}
+.photo-carousel p{font-size:14px;line-height:1.6;color:#78634f;margin:0}
+.photo-carousel .photo-disclosure{grid-row:3;position:static;justify-self:center;z-index:auto;background:none;color:#8c7a65;font-size:10px;line-height:1.5;padding:9px 12px 11px;border-radius:0;text-align:center}
+.photo-carousel .carousel-controls,.photo-carousel:hover .carousel-controls,.photo-carousel:focus-within .carousel-controls{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.carousel-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+.carousel-settings-controls{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.carousel-settings-controls button{min-height:44px;padding:9px 14px;border:1px solid #d2c3b1;border-radius:8px;background:#f7efe3}
+@container restaurant (max-width:600px){
+ .photo-carousel .hero-copy{width:100%;padding:21px 16px 13px}
+ .photo-carousel .hero-eyebrow{font-size:9px;letter-spacing:1.1px}
+ .photo-carousel h1{font-size:30px;margin:9px 0 6px}
+ .photo-carousel p{font-size:12px}
+ .photo-carousel .hero-slide img{padding-inline:10px;object-position:center center}
+ .photo-carousel .photo-disclosure{font-size:9px;padding:8px 10px 10px}
+}
+@media(prefers-reduced-motion:reduce){.photo-carousel .hero-slide{transition:none!important}}
+/* Size the card from its complete 3:2 photo, never from viewport whitespace. */
+body .photo-carousel.hero-carousel .hero-slide {
+  height: auto !important;
+  min-height: 0 !important;
+  grid-template-rows: auto auto auto;
+}
+body .photo-carousel.hero-carousel .hero-slide img {
+  width: calc(100% - 32px);
+  max-width: 450px;
+  height: auto;
+  max-height: 300px;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  justify-self: center;
+  align-self: center;
+  object-fit: contain;
+  object-position: center center;
+}
+@container restaurant (max-width:600px) {
+  body .photo-carousel.hero-carousel .hero-copy {
+    padding: 15px 16px 12px;
+  }
+  body .photo-carousel.hero-carousel .hero-slide img {
+    width: calc(100% - 20px);
+    max-width: 450px;
+    height: auto;
+    max-height: 300px;
+    padding: 0;
+  }
+}
+
+/* v1.4.3: subtly outlined ordering cards, eight pixels lower than v1.4.2. */
+body:not(.builder-editing) .builder-block[data-module-id="modes"] {
+  margin-top: 12px !important;
+}
+body:not(.builder-editing) .builder-block .service {
+  gap: 8px;
+}
+body:not(.builder-editing) .builder-block .service button,
+body:not(.builder-editing) .builder-block .service button:first-child {
+  border: 1px solid #d8d8d4;
+  border-radius: 12px;
+}
+/* Independent text overlay travels and fades with its own slide photograph. */
+body .photo-carousel.hero-carousel .hero-slide {
+  display: block;
+  height: clamp(360px, calc(66.666cqw + 120px), 460px) !important;
+}
+body .photo-carousel.hero-carousel .hero-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  padding: 0;
+  object-fit: contain;
+  object-position: center center;
+  z-index: 0;
+}
+body .photo-carousel.hero-carousel .hero-copy {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  padding: 15px 18px 18px;
+  z-index: 2;
+  text-align: center;
+  background: linear-gradient(180deg, #fff8ebf2 0%, #fff8ebd9 68%, #fff8eb00 100%);
+}
+body .photo-carousel.hero-carousel h1 {
+  font-size: clamp(26px, 3.5cqw, 34px);
+  margin: 7px 0 5px;
+  line-height: 1.2;
+}
+body .photo-carousel.hero-carousel .photo-disclosure {
+  position: absolute;
+  inset: auto 10px 8px auto;
+  z-index: 2;
+  max-width: calc(100% - 20px);
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #fff8ebd9;
+}
+/* v1.4.3: retain every original asset; crop empty left tabletop to center the food. */
+body .photo-carousel.hero-carousel .hero-slide img {
+ object-fit:cover;object-position:100% 50%;
+}
+/* Keep the same balanced food crop on narrow phones and wide desktop columns. */
+body .photo-carousel.hero-carousel {max-width:460px;margin-inline:auto;width:100%}
+body .photo-carousel.hero-carousel .hero-slide {height:auto!important;aspect-ratio:1 / 1;min-height:0!important}
+
+/* All slides use one stable canvas; only reviewed off-center source photos crop. */
+body .photo-carousel.hero-carousel .hero-slide{aspect-ratio:9 / 8}
+body .photo-carousel.hero-carousel .hero-slide img{object-fit:contain;object-position:50% 50%}
+body .photo-carousel.hero-carousel .hero-slide img[data-photo-focus="right"]{object-fit:cover;object-position:100% 50%}
+
+/* Photograph-backed letterboxing preserves complete centered dishes on other slides. */
+body .photo-carousel.hero-carousel .hero-slide::before{display:block;content:"";position:absolute;inset:-12px;background-image:var(--photo-url);background-size:cover;background-position:center;filter:blur(12px);opacity:1;z-index:0;}
+body .photo-carousel.hero-carousel .hero-slide img{z-index:1;}

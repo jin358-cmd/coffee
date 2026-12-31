@@ -1,0 +1,87 @@
+{
+  "engine": "jsdom 30.1.3",
+  "passed": 20,
+  "results": [
+    {
+      "test": "App bootstrap without runtime errors",
+      "status": "PASS"
+    },
+    {
+      "test": "All 12 supplied categories, 69 subcategories, 218 new dishes plus original 6",
+      "status": "PASS"
+    },
+    {
+      "test": "24 card pagination and load more",
+      "status": "PASS"
+    },
+    {
+      "test": "All requested classification paths reference a matching dish",
+      "status": "PASS"
+    },
+    {
+      "test": "Category and subgroup filtering",
+      "status": "PASS"
+    },
+    {
+      "test": "Regional multiple classification retained",
+      "status": "PASS"
+    },
+    {
+      "test": "Search by flavor finds pot noodles",
+      "status": "PASS"
+    },
+    {
+      "test": "Pot noodles has original/spicy/kimchi independent unpriced variants",
+      "status": "PASS"
+    },
+    {
+      "test": "No prices invented in catalog",
+      "status": "PASS"
+    },
+    {
+      "test": "Invalid price blocked by business guard",
+      "status": "PASS"
+    },
+    {
+      "test": "Variant draft survives flavor switch and setting independent prices",
+      "status": "PASS"
+    },
+    {
+      "test": "Add selected variant qty 2 and mock checkout totals",
+      "status": "PASS"
+    },
+    {
+      "test": "Existing order price remains stable after catalog repricing",
+      "status": "PASS"
+    },
+    {
+      "test": "Original 6 prices/options intact; original cart/order/refund still work",
+      "status": "PASS"
+    },
+    {
+      "test": "Mock cancellation keeps cart, no duplicate order",
+      "status": "PASS"
+    },
+    {
+      "test": "Mock pending payment can be resolved once",
+      "status": "PASS"
+    },
+    {
+      "test": "Stored data in new key and export available",
+      "status": "PASS"
+    },
+    {
+      "test": "Cooking variants use different images and independent prices",
+      "status": "PASS"
+    },
+    {
+      "test": "Every catalog product has a local matching SVG",
+      "status": "PASS"
+    },
+    {
+      "test": "Original local data copied to v1.1 without overwriting v1",
+      "status": "PASS"
+    }
+  ],
+  "browserRendering": "PENDING: Chromium cannot open required socket in this environment; no visual acceptance claimed"
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>豐收款沙箱測試台｜巢栖飯堂</title>
+  <link rel="stylesheet" href="./dashboard.css?v=quick-payments">
+  <script type="module" src="./dashboard.js?v=1.1.148"></script>
+</head>
+<body>
+  <header>
+    <h1>豐收款沙箱測試台</h1>
+    <p id="connection" role="status">正在檢查測試服務…</p>
+    <a href="./USER-GUIDE.md" target="_blank" rel="noopener">測試台使用說明</a>
+    <button id="replace-credentials" type="button" hidden>更換沙箱憑證</button>
+  </header>
+  <main>
+    <section id="merchant-setup" class="merchant-setup" aria-labelledby="setup-heading" hidden>
+      <h2 id="setup-heading">設定永豐沙箱商店</h2>
+      <p id="setup-help">貼上永豐開通信裡包含商店編號、X-Key、A1、A2、B1、B2 的區塊。憑證只在本次啟動期間使用。</p>
+      <form id="setup" autocomplete="off">
+        <label for="credentials">沙箱開通資料</label>
+        <textarea id="credentials" rows="8" maxlength="10000" spellcheck="false" autocapitalize="off" aria-describedby="setup-help" required></textarea>
+        <div class="actions">
+          <button id="setup-submit" type="submit">載入沙箱商店</button>
+        </div>
+      </form>
+      <details class="setup-fields" open>
+        <summary>逐欄貼上六筆資料</summary>
+        <p>每格只貼永豐開通信上同名欄位的值。</p>
+        <form id="setup-by-field" method="post" autocomplete="off">
+          <div class="credential-grid">
+            <label>商店編號（ShopNo）<input name="SINOPAC_SHOP_NO" type="text" maxlength="20" autocomplete="off" spellcheck="false" required></label>
+            <label>X-Key（X-KEYID）<input name="SINOPAC_X_KEYID" type="password" maxlength="128" autocomplete="off" required></label>
+            <label>Hash A1<input name="SINOPAC_HASH_A1" type="password" maxlength="16" autocomplete="off" required></label>
+            <label>Hash A2<input name="SINOPAC_HASH_A2" type="password" maxlength="16" autocomplete="off" required></label>
+            <label>Hash B1<input name="SINOPAC_HASH_B1" type="password" maxlength="16" autocomplete="off" required></label>
+            <label>Hash B2<input name="SINOPAC_HASH_B2" type="password" maxlength="16" autocomplete="off" required></label>
+          </div>
+          <div class="actions"><button id="setup-fields-submit" type="submit">載入沙箱商店</button></div>
+        </form>
+      </details>
+      <p id="setup-status" role="status"></p>
+    </section>
+    <section aria-labelledby="quick-heading">
+      <h2 id="quick-heading">一鍵串接測試</h2>
+      <p>每次建立 NT$100 沙箱測試單並回讀銀行結果。線上付款需親自到付款頁測試，再按「回讀原單」。TWQR 門市 POS 需填入顧客付款碼；與虛擬帳號 QR 收款不同。</p>
+      <div id="quick-methods" class="quick-methods"></div>
+    </section>
+    <section aria-labelledby="request-heading">
+      <h2 id="request-heading">發送測試請求</h2>
+      <form id="request">
+        <label>測試情境<select id="scenario"></select></label>
+        <p id="hint"></p>
+        <label>請求內容 <textarea id="input" rows="13" spellcheck="false" autocomplete="off" required></textarea></label>
+        <div class="actions">
+          <button id="reset" type="button">重新帶入範例</button>
+          <button id="send" type="submit" disabled>送出至永豐沙箱</button>
+        </div>
+      </form>
+    </section>
+    <section aria-labelledby="result-heading">
+      <h2 id="result-heading">銀行回應</h2>
+      <div id="card-checkout" class="card-checkout" tabindex="-1" role="group" aria-labelledby="card-heading" hidden>
+        <h3 id="card-heading">信用卡沙箱結帳</h3>
+        <dl>
+          <dt>商戶訂單編號</dt><dd id="card-order"></dd>
+          <dt>永豐交易編號</dt><dd id="card-transaction"></dd>
+          <dt>金額</dt><dd id="card-amount"></dd>
+        </dl>
+        <p id="card-status" role="status"></p>
+        <div class="actions">
+          <a id="card-pay" class="payment-link" target="_blank" rel="noopener noreferrer" hidden>開啟永豐沙箱刷卡頁</a>
+          <button id="card-query" type="button">查詢此筆付款狀態</button>
+        </div>
+        <p id="card-payment-help" hidden>永豐頁面會在新分頁開啟。刷卡完成後回到這裡查詢此筆訂單。</p>
+      </div>
+      <p id="result-status" role="status">回應會顯示在這裡。</p>
+      <div class="actions" id="result-actions"></div>
+      <div id="payment-info"></div>
+      <pre id="result" tabindex="0" hidden></pre>
+    </section>
+    <section class="events" aria-labelledby="event-heading">
+      <h2 id="event-heading">回傳通知</h2>
+      <p>顯示本站收到並向永豐驗證的最近 50 筆沙箱通知。</p>
+      <button id="load-events" type="button">更新通知</button>
+      <p id="events-status" role="status"></p>
+      <pre id="events" tabindex="0" hidden></pre>
+    </section>
+  </main>
+</body>
+</html>

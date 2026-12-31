@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>嘉恩咖啡 · 綠界 TWQR 沙箱測試</title>
+<style>body{margin:0;background:#f6f5ee;color:#283d32;font:16px/1.6 system-ui,sans-serif}main{max-width:680px;margin:auto;padding:24px 18px 60px}section{background:#fff;border:1px solid #ccd6ca;border-radius:14px;padding:20px;margin:16px 0}h1{font-size:1.6rem}h2{font-size:1.2rem}button{background:#285748;color:white;border:0;border-radius:8px;padding:11px 16px;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:wait}input{font:inherit;width:100px;padding:7px;border:1px solid #b7c7b8;border-radius:6px}a{color:#285748}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3ed;padding:12px;border-radius:8px}small{display:block;color:#5c6e61}</style>
+</head><body><main><a href="/#merchant/payments">← 返回店家金流設定</a><h1>綠界 TWQR 沙箱測試</h1>
+<p>此入口只連綠界測試環境，不會實際扣款。測試單建立後會轉至綠界付款頁；本站只根據驗證過的付款通知顯示結果。</p>
+<section><h2>1. 測試資格</h2><p id="capability" role="status">正在讀取…</p><small>綠界文件要求商戶先申請開通 TWQR。公開測試商戶資料可用來驗證介接格式，但不保證已開放 TWQR 付款。</small></section>
+<section><h2>2. 發送測試單</h2><form id="start"><label>測試金額 NT$ <input name="amount" type="number" min="6" max="49999" step="1" value="100" required></label> <button type="submit" disabled>前往綠界沙箱</button></form><p id="start-status" role="status"></p></section>
+<section><h2>3. 回讀測試結果</h2><button type="button" id="refresh">查詢原單</button><p id="result-status" role="status">尚無測試單。</p><details><summary>測試結果 JSON</summary><pre id="result-json"></pre></details></section>
+<p><a href="https://developers.ecpay.com.tw/36991/" target="_blank" rel="noopener">綠界 TWQR 官方 API 文件</a></p>
+</main><script type="module" src="./test.js?v=1.1.148"></script></body></html>

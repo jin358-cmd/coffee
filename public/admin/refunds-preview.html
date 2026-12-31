@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>巢栖飯堂｜退款與爭議處理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#243333;font:16px/1.7 system-ui,sans-serif}header{background:#183e38;color:white;padding:24px max(24px,calc((100vw - 1080px)/2))}header small{color:#bfddd3}h1{margin:4px 0;font-size:28px}main{max-width:1128px;margin:auto;padding:24px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}button{font:inherit;cursor:pointer;border:1px solid #b9c9c4;background:white;color:#183e38;border-radius:8px;padding:9px 18px}button[aria-selected=true]{background:#183e38;color:white}section,article{background:white;padding:24px;border-radius:12px;margin-bottom:20px;border:1px solid #dde5e1}h2{font-size:22px;margin-top:0}h3{font-size:18px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:14px 10px;border-bottom:1px solid #e4e9e7;vertical-align:top}th{background:#eef4f1}td:first-child{width:25%;font-weight:600}.notice{background:#fff4db;border-left:4px solid #d38b20;padding:14px 18px;border-radius:4px}label{display:block;margin:14px 0}input,select{display:block;width:100%;font:inherit;padding:10px;border:1px solid #b9c9c4;border-radius:6px}fieldset{border:1px solid #dde5e1;border-radius:8px}output{display:block;background:#eef4f1;padding:16px;margin-top:20px}button:disabled{cursor:not-allowed;opacity:.6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.steps li{margin:12px 0}[hidden]{display:none!important}@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:16px}section{padding:16px}td,th{padding:10px 6px}h1{font-size:24px}}
+</style>
+<header><small>巢栖飯堂 ／ 管理端頁面草稿</small><h1>退款與爭議處理</h1><div>店家責任規則 · Owner 已確認 · 2026/11/22</div></header>
+<main><p class="notice">此頁供流程與規則驗收。尚未接入正式訂單、身分權限、金流或通知服務；不會執行真實退款。取消訂單規則另行處理。</p>
+<nav role="tablist" aria-label="退款管理"><button role="tab" id="tab-policy" aria-controls="policy" aria-selected="true" data-panel="policy">處理規則</button><button role="tab" id="tab-flow" aria-controls="flow" aria-selected="false" data-panel="flow">操作流程</button><button role="tab" id="tab-estimate" aria-controls="estimate" aria-selected="false" data-panel="estimate">退款試算</button></nav>
+<section id="policy" role="tabpanel" aria-labelledby="tab-policy"><h2>已確認的處理規則</h2><table><thead><tr><th>情況</th><th>退款及費用處理</th></tr></thead><tbody>
+<tr><td>無法供餐／整份做錯</td><td>訂單全額退款，平台不抽成。因店家責任全單退款時，客人支付的外送費一併退還；已發生的配送成本由店家負擔。</td></tr>
+<tr><td>部分做錯／漏餐</td><td>受影響品項全額退款，退款品項平台不抽成；其餘正常品項照常計算。若影響整份餐點正常食用，再評估全額退款。</td></tr>
+<tr><td>部分退款的外送費</td><td>其餘餐點正常送達，原外送費不退；需要補送時，補送費由店家負擔，客人不再付費。</td></tr>
+<tr><td>退款或補送</td><td>先詢問客人，由客人選擇退款或接受補送；無法補送時辦理退款。</td></tr>
+<tr><td>退款期限</td><td>店家確認責任後，平台須於 1 個工作日內發起退款。實際入帳時間依付款管道顯示，並提供退款進度查詢。</td></tr>
+<tr><td>爭議處理</td><td>平台依訂單、照片、對話及配送紀錄協調判定；照片不是唯一受理條件。店家於 1 個工作日內回覆，逾期由平台依現有資料處理。雙方可提出新證據申覆，並保留完整紀錄。</td></tr>
+<tr><td>結案權限</td><td>店家不得單方面結案。由客人確認處理完成，或平台提出判定理由後結案。</td></tr>
+<tr><td>退款操作權限</td><td>店家提出退款申請，由平台有權限的人確認後執行；每筆記錄原因、金額、操作者及時間。</td></tr>
+<tr><td>避免重複退款</td><td>同一品項已退的金額不能重複退；訂單累計退款不得超過客人實付總額。</td></tr>
+<tr><td>退款失敗</td><td>保留失敗原因並通知平台人員處理；確認成功前顯示「退款處理中」，不得標示「已退款」。</td></tr>
+<tr><td>客人通知</td><td>退款受理、成功或失敗時都通知客人，包含訂單編號、退款金額、原因及目前狀態。</td></tr>
+</tbody></table></section>
+<section id="flow" role="tabpanel" aria-labelledby="tab-flow" hidden><h2>從申請到結案</h2><ol class="steps"><li><strong>店家提出申請</strong>：選擇訂單與錯漏品項，填寫原因及證據。</li><li><strong>確認客人選擇</strong>：退款或補送；無法補送即退款。</li><li><strong>平台審核</strong>：核對責任、退款範圍、外送費與已退款金額。有爭議時，依雙方證據協調。</li><li><strong>平台執行退款</strong>：由授權人員操作，確認責任後 1 個工作日內發起，留下操作者與時間。</li><li><strong>追蹤退款結果</strong>：處理中或失敗都不能標示已退款；失敗需通知平台人員。</li><li><strong>通知與結案</strong>：通知客人退款結果，保留新證據申覆及結案理由。</li></ol><h3>操作按鈕配置</h3><p>店家：提出退款申請、提交證據、安排補送。<br>平台：確認退款、查看金流結果、處理失敗、提出判定理由、結案。<br>客人：選擇退款／補送、查看進度、補充證據、確認處理完成。</p><button disabled>執行退款（尚未串接）</button></section>
+<section id="estimate" role="tabpanel" aria-labelledby="tab-estimate" hidden><h2>退款金額試算</h2><p>僅試算剩餘可退金額，不建立退款申請。請填入折扣後實付金額。</p><form id="calculator"><div class="grid"><div><label>處理方式<select id="scope"><option value="full">店家責任，全單退款</option><option value="partial">部分品項退款</option></select></label><label>餐點實付總額（元）<input id="food" type="number" min="0" max="1000000" step="1" required></label><label>客人實付外送費（元）<input id="delivery" type="number" min="0" max="1000000" step="1" value="0" required></label></div><div><label>該退款範圍已成功退款（元）<input id="refunded" type="number" min="0" max="1000000" step="1" value="0" required></label><label id="affected-label" hidden>受影響品項實付合計（元）<input id="affected" type="number" min="0" max="1000000" step="1" value="0" required></label><p>部分退款時，已退款金額只填本次所選品項的已退金額。正式操作仍須核對整單與逐項退款紀錄。</p></div></div><button type="submit">計算剩餘可退金額</button><output id="result" aria-live="polite">填寫金額後進行試算。</output></form></section>
+</main><script>
+'use strict';
+document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-selected',String(b===button)));document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!==button.dataset.panel)}));
+const form=document.querySelector('#calculator'), scope=document.querySelector('#scope'), result=document.querySelector('#result');
+scope.addEventListener('change',()=>{document.querySelector('#affected-label').hidden=scope.value!=='partial';result.textContent='處理方式已變更，請重新試算。'});
+form.addEventListener('input',()=>{result.textContent='金額已變更，請重新試算。'});
+function calculateRefund(food,delivery,refunded,affected,partial){if(![food,delivery,refunded,affected].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1000000))throw Error('請填入有效的非負整數金額。');if(partial&&affected>food)throw Error('受影響品項金額不能超過餐點實付總額。');const cap=partial?affected:food+delivery;if(refunded>cap)throw Error('已退金額超過此範圍的可退上限，請核對紀錄。');return cap-refunded;}
+form.addEventListener('submit',event=>{event.preventDefault();try{const values=['food','delivery','refunded','affected'].map(id=>Number(document.getElementById(id).value));const partial=scope.value==='partial';result.textContent='剩餘可退：NT$ '+calculateRefund(...values,partial).toLocaleString('zh-TW')+'。'+(partial?'退款品項不抽成；其餘正常送達時，原外送費不退。':'全單不抽成，含客人實付外送費；已發生的配送成本由店家負擔。');}catch(error){result.textContent=error.message;}});
+</script></html>

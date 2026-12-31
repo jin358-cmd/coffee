@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {recordDiagnostic,diagnosticText,clearDiagnostics} from '../public/voice/navigation-diagnostics.mjs';
+import {parseCartIntent} from '../public/voice/cart-intent.mjs';
+test('diagnostic accepts only fixed vocabulary, bounded memory and clears',()=>{clearDiagnostics();recordDiagnostic('asr','present');recordDiagnostic('asr','secret-transcript');recordDiagnostic('token','present');recordDiagnostic('result',{token:'secret'});assert.match(diagnosticText(),/asr: present/);assert.doesNotMatch(diagnosticText(),/secret|token/);for(let i=0;i<100;i++)recordDiagnostic('intent','unmatched');assert.equal(diagnosticText().split('\n').length,61);clearDiagnostics();assert.equal(diagnosticText().split('\n').length,2);});
+const menu=[{id:'m',name:'麻油雞',options:[{name:'標準'}]}];
+test('script variants preserve literal note and reject negation/questions/colliding names',()=>{assert.equal(parseCartIntent('我要点麻油鸡备注少盐',menu).action.note,'少盐');for(const s of ['不要点麻油鸡','别加麻油鸡','不用点麻油鸡','取消麻油鸡','我要点麻油鸡吗？'])assert.equal(parseCartIntent(s,menu),null,s);assert.equal(parseCartIntent('我要点麻油鸡',[...menu,{id:'other',name:'麻油鸡',options:[{name:'標準'}]}]).error,'ambiguous_dish');});
+
+test('catalog count is bounded integer, permissions fixed values only',()=>{clearDiagnostics();recordDiagnostic('catalog_count',243);recordDiagnostic('catalog_count','secret');recordDiagnostic('catalog_count',Infinity);recordDiagnostic('food_permission','on');assert.match(diagnosticText(),/catalog_count: 243/);assert.doesNotMatch(diagnosticText(),/secret|Infinity/);clearDiagnostics();});

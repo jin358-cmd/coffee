@@ -1,0 +1,4 @@
+jsQR 1.4.0, Apache-2.0, https://github.com/cozmo/jsQR
+Source: official npm package jsqr@1.4.0; unchanged dist/jsQR.js.
+Tarball SHA1: 8efb8d0a7cc6863cb6d95116b9069123ce9eb2d1
+Decoder runs locally; image pixels are not uploaded.

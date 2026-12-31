@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>巢栖飯堂 · 安全更新</title>
+<style>
+body{margin:0;background:#fcf8ed;color:#34312b;font:16px/1.65 system-ui,sans-serif}main{max-width:650px;margin:5vh auto;padding:26px}h1{font-size:26px}button,.return{display:inline-block;border:0;border-radius:12px;background:#315b41;color:white;padding:14px 20px;font:inherit;cursor:pointer;text-decoration:none}button:disabled{opacity:.5;cursor:wait}a{color:#315b41}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:16px;border-radius:12px;font-size:13px}#status{font-weight:700;min-height:3em}.note{color:#625f58}[hidden]{display:none!important}
+</style>
+<main>
+<h1>更新到 v1.4.9</h1>
+<p>此頁只更新巢栖飯堂的網站程式。訂單、購物車、餐點、設計與輪播設定都會保留，不會清除網站資料。</p>
+<p class="note">請先儲存其他分頁尚未儲存的編輯，保持網路連線，再按下更新。更新不會重新整理其他分頁。</p>
+<button id="update" type="button">安全更新網站程式</button>
+<p id="status" role="status" aria-live="polite">正在檢查此瀏覽器的更新狀態…</p>
+<a id="return" class="return" href="./" hidden>更新已確認，返回首頁</a>
+<details open><summary>更新診斷（不包含訂單或設計內容）</summary><pre id="diagnostics">檢查中…</pre></details>
+<p class="note">若未完成，請保留這個畫面的診斷資訊。不要清除瀏覽器資料或移除網站 App。</p>
+</main>
+<script>
+(()=>{'use strict';
+const EXPECTED='v1.4.9-ui-20261107-r12';
+const root=new URL('./',location.href),workerURL=new URL('sw.js',root);
+const button=document.querySelector('#update'),status=document.querySelector('#status'),diagnostics=document.querySelector('#diagnostics'),back=document.querySelector('#return');
+let running=false,lastError='',epoch=0;
+const supported=isSecureContext&&('serviceWorker'in navigator);
+const describe=worker=>worker?{script:worker.scriptURL,state:worker.state}:null;
+function version(worker){return new Promise(resolve=>{
+  if(!worker||worker.state!=='activated')return resolve(null);
+  const channel=new MessageChannel();let finished=false;
+  const done=value=>{if(finished)return;finished=true;clearTimeout(timer);channel.port1.close();resolve(value)};
+  const timer=setTimeout(()=>done(null),1200);
+  channel.port1.onmessage=e=>done(e.data&&e.data.type==='CHAOXI_VERSION'?e.data:null);
+  try{worker.postMessage({type:'CHAOXI_GET_VERSION'},[channel.port2])}catch(_){done(null)}
+})}
+const exact=info=>info&&info.revision===EXPECTED&&info.scope===root.href;
+async function inspect(token=epoch){
+  const controlled=navigator.serviceWorker.controller;
+  const found=await navigator.serviceWorker.getRegistration(root.href);
+  const reg=found&&found.scope===root.href?found:null,active=reg&&reg.active;
+  const [activeVersion,controllerVersion]=await Promise.all([version(active),version(controlled)]);
+  if(token!==epoch)return{ready:false,stale:true};
+  const sameWorkers=navigator.serviceWorker.controller===controlled&&reg&&reg.active===active;
+  const expectedScripts=active&&controlled&&active.scriptURL===workerURL.href&&controlled.scriptURL===workerURL.href;
+  diagnostics.textContent=JSON.stringify({origin:location.origin,scope:root.href,target:EXPECTED,online:navigator.onLine,controller:describe(controlled),controllerVersion,active:describe(active),activeVersion,waiting:describe(reg&&reg.waiting),installing:describe(reg&&reg.installing),error:lastError||null},null,2);
+  return{ready:!!(sameWorkers&&expectedScripts&&exact(activeVersion)&&exact(controllerVersion)),reg};
+}
+function fail(message){lastError=message;status.textContent=message+' 原有資料未清除，可保持連線再試一次。';back.hidden=true}
+async function update(){
+  if(running||!supported)return;running=true;const token=++epoch;button.disabled=true;back.hidden=true;lastError='';
+  const checkCurrent=()=>{if(token!==epoch)throw Error('此更新檢查已結束')};
+  let deadline;
+  try{
+    status.textContent='正在下載並確認新版程式，餐點照片不會阻擋更新…';
+    const timeout=new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Error('更新等候超過 90 秒，尚未確認完成')),90000)});
+    const task=(async()=>{
+      const reg=await navigator.serviceWorker.register(workerURL.href,{scope:root.href,updateViaCache:'none'});
+      checkCurrent();
+      if(reg.scope!==root.href)throw Error('更新範圍不符，已停止');
+      // Explicitly ask the browser to check the script; resolved update() is not success.
+      await reg.update();
+      checkCurrent();
+      while(token===epoch){
+        const result=await inspect(token);
+        checkCurrent();
+        if(result.ready)return;
+        if(!reg.installing&&!reg.waiting&&reg.active&&reg.active.state==='redundant')throw Error('新版程式未能啟用');
+        await new Promise(resolve=>setTimeout(resolve,700));
+      }
+      throw Error('尚未確認新版控制此頁');
+    })();
+    await Promise.race([task,timeout]);
+    checkCurrent();
+    status.textContent='已確認 v1.4.9 新版程式啟用並控制此頁。請按下方返回首頁；其他舊分頁可在儲存後重新整理。';
+    back.hidden=false;
+  }catch(error){if(token===epoch)fail(error&&error.message||'更新失敗，尚未確認完成')}
+  finally{clearTimeout(deadline);if(token===epoch){++epoch;running=false;button.disabled=false;await inspect(epoch).catch(()=>{})}}
+}
+button.addEventListener('click',update);
+if(!supported){
+  button.disabled=true;status.textContent='此瀏覽器不支援安全更新檢查。請用 HTTPS 正式網址及一般瀏覽器開啟。';diagnostics.textContent=location.origin;
+}else{
+  const token=epoch;
+  inspect(token).then(result=>{if(token!==epoch)return;status.textContent=result.ready?'此頁已由 v1.4.9 新版程式控制，可直接返回首頁。':'已完成狀態檢查。請按「安全更新網站程式」。';back.hidden=!result.ready}).catch(error=>{if(token===epoch)fail(error.message)});
+}
+})();
+</script>
+</html>

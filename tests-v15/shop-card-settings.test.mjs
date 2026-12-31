@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {JSDOM} from 'jsdom';
+
+test('店家小卡文字與垂直位置經版面設定保存後仍可讀取',()=>{
+ const {window}=new JSDOM('',{runScripts:'outside-only'});
+ window.eval(readFileSync(new URL('../public/cover-layout.js',import.meta.url),'utf8'));
+ const layout=window.CoffeeCoverLayout;
+ const original=layout.shopCardSettings({y:86,height:290,banners:{chaoxi:{title:'新店名',type:'台灣料理',address:'新地址 12 號',intro:'手作餐點'}}});
+ const restored=layout.shopCardSettings(JSON.parse(JSON.stringify(original)));
+ assert.equal(restored.y,86);
+ assert.equal(restored.height,290);
+ assert.equal(restored.banners.chaoxi.title,'新店名');
+ assert.equal(restored.banners.chaoxi.type,'台灣料理');
+ assert.equal(restored.banners.chaoxi.address,'新地址 12 號');
+ assert.equal(restored.banners.chaoxi.intro,'手作餐點');
+ const dessert=layout.shopCardSettings({banners:{'demo-dessert':{title:'晴窗甜點',address:'台南市北區中華北路二段234號',intro:'每日烘焙甜點。'}}});
+ assert.equal(dessert.banners['demo-dessert'].address,'台南市北區中華北路二段234號');
+ assert.equal(dessert.banners['demo-dessert'].intro,'每日烘焙甜點。');
+ assert.equal(layout.shopCardSettings({y:101,banners:{chaoxi:{address:'A'.repeat(140)}}}).banners.chaoxi.address.length,120);
+ const resized=layout.shopCardSettings({height:650,banners:{chaoxi:{photoWidth:145,photoHeight:320,photoScale:65}}});
+ assert.equal(resized.height,650);
+ assert.equal(resized.banners.chaoxi.photoWidth,145);
+ assert.equal(resized.banners.chaoxi.photoHeight,320);
+ assert.equal(resized.banners.chaoxi.photoScale,65);
+ const frame={areaWidth:320,areaHeight:650,navHeight:60,width:100,height:650,y:0};
+ const left=layout.shopCardGeometry({...frame,x:0});
+ const right=layout.shopCardGeometry({...frame,x:100});
+ assert.ok(right.left-left.left>=40,'全寬卡片仍有可見的水平移動範圍');
+ assert.ok(left.left+left.width>0&&right.left<frame.areaWidth,'小卡仍可從畫面內操作');
+ assert.ok(right.height>460,'高卡片在足夠的螢幕空間中可以超過原上限');
+ window.close();
+});

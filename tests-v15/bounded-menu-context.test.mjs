@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+globalThis.localStorage={getItem:()=>null,setItem(){}};globalThis.window=new EventTarget();
+const {buildMenuContext,lookupMenuInformation,MENU_CONTEXT_MAX_BYTES,MENU_LOOKUP_MAX_BYTES}=await import('../public/voice/test-menu-context.mjs');
+const {configure}=await import('../public/voice/regional.mjs');
+const {restaurantInstructions}=await import('../public/voice/restaurant-dialog.mjs');
+const {actionTools}=await import('../public/voice/action-engine.mjs');
+const size=x=>new TextEncoder().encode(typeof x==='string'?x:JSON.stringify(x)).length;
+window.RESTAURANT_CATALOG={categories:[{name:'串燒料理'},{name:'雙人套餐'}]};
+window.RESTAURANT_MENU=Array.from({length:260},(_,i)=>({id:'dish-'+i,name:'餐點'+i,cat:i===259?'雙人套餐':'串燒料理',options:[{name:'單份'}]}));
+window.ChaoxiTestMenu={details:p=>({...p,ingredients:'食材'.repeat(10000),taste:'口味',pitch:'介紹',packageProposal:p.id==='dish-259'?'主餐2份、飲品2杯':null}),top:cat=>window.RESTAURANT_MENU.filter(p=>p.cat===cat).slice(-5).map(p=>({id:p.id,name:p.name})),priceSource:()=> 'provisional-test'};
+window.getDishPrice=()=>120;
+window.ChaoxiCustomKnowledge={list:()=>[{id:'custom-test',name:'自訂料理',ingredients:'未知',pitch:'介紹',taste:'測試'}]};
+test('260 dishes with huge descriptions fit bounded session and still advertise lookup',()=>{const context=buildMenuContext();assert.ok(size(context)<=MENU_CONTEXT_MAX_BYTES);assert.equal(JSON.parse(context).totalDishes,260);assert.match(context,/lookup_local_information/);const session={type:'session.update',session:{type:'realtime',instructions:restaurantInstructions+'\n'+context,tools:actionTools,tool_choice:'auto',audio:{input:{transcription:{model:'gpt-4o-mini-transcribe',language:'zh'}}}}};assert.ok(size(session)<16384,`session ${size(session)} bytes`);});
+test('category retains five ranked names and no sales counts, bounded details',()=>{const r=lookupMenuInformation('串燒料理');assert.equal(r.topFive.length,5);assert.equal(r.items[0].id,r.topFive[0].id);assert.ok(size(r)<=MENU_LOOKUP_MAX_BYTES);assert.ok(!JSON.stringify(r).includes('units'));});
+test('any exact dish remains accessible outside top five including price and package',()=>{let r=lookupMenuInformation('dish-7');assert.equal(r.items[0].id,'dish-7');assert.equal(r.items[0].prices[0].price,120);assert.equal(r.items[0].descriptionTruncated,true);r=lookupMenuInformation('dish-259');assert.match(r.items[0].packageProposal,/主餐2份/);});
+test('custom knowledge is retrieved but non-orderable; unknown query does not invent',()=>{assert.equal(lookupMenuInformation('自訂料理').customKnowledge[0].orderable,false);assert.equal(lookupMenuInformation('不存在').status,'not_found');});
+test('disabled context prevents lookup',()=>{configure({enabled:[]});assert.equal(lookupMenuInformation('dish-7').status,'disabled');assert.equal(JSON.parse(buildMenuContext()).status,'disabled');configure({enabled:['food','food.menu']});});

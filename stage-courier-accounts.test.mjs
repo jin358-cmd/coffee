@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {ChaoxiStageAttempts} from './stage-attempts.mjs';
+test('courier account stores a password hash and can accept an assigned delivery',async()=>{
+ const db=new DatabaseSync(':memory:'),values=new Map();
+ try{
+  const sql={exec(query,...params){if(query.includes('CREATE TABLE')){db.exec(query);return;}const statement=db.prepare(query);return /^(SELECT|PRAGMA)/.test(query)?{toArray:()=>statement.all(...params),one:()=>statement.get(...params)}:statement.run(...params);}};
+  const storage={sql,async get(key){return values.get(key);},async put(key,value){values.set(key,value);},async delete(key){values.delete(key);},transaction:async fn=>fn(storage)};
+  const store=new ChaoxiStageAttempts({storage},{});
+  assert.equal(await store.readDashboardLayout(),null);
+  await store.writeDashboardLayout([{id:'cash',size:'M',deviceSizes:{phone:'M',tablet:'M',desktop:'M'},hidden:false}]);
+  assert.equal((await store.readDashboardLayout()).layout[0].id,'cash');
+  values.set('merchant-dashboard-layout:v1',{layout:[{id:'delivery',size:'S',deviceSizes:{phone:'S',tablet:'M',desktop:'L'},hidden:false},{id:'cash',size:'M',deviceSizes:{phone:'M',tablet:'M',desktop:'M'},hidden:false}],updatedAt:1});
+  const migrated=await store.readDashboardLayout();
+  assert.equal(migrated.orderVersion,3);
+  assert.equal(migrated.layout.slice(0,6).map(row=>row.id).join(','),'cash,testSales,revenue,pendingPayment,wallet,delivery');
+  assert.equal(migrated.layout.find(row=>row.id==='delivery').deviceSizes.desktop,'L');
+  values.set('merchant-dashboard-layout:v1',{layout:[{id:'pendingPayment',size:'S',deviceSizes:{phone:'S',tablet:'S',desktop:'S'},hidden:false},{id:'custom-aaaaaaaa',source:'pendingPayment',name:'電子支付待付款',size:'S',deviceSizes:{phone:'S',tablet:'S',desktop:'S'},hidden:false}],updatedAt:2,orderVersion:2});
+  const deduped=await store.readDashboardLayout();
+  assert.equal(deduped.layout.filter(row=>(row.source||row.id)==='pendingPayment').length,1);
+  assert.equal(deduped.layout.find(row=>(row.source||row.id)==='pendingPayment').id,'custom-aaaaaaaa');
+  const account=await store.registerCourier('0912345678','測試外送員','strong-password-123',true);
+  assert.equal(account.status,'approved');
+  assert.equal(values.get('courier-account:0912345678').password,undefined);
+  assert.equal(await store.courierLogin('0912345678','wrong-password'),null);
+  const logged=await store.courierLogin('0912345678','strong-password-123');
+  assert.equal((await store.courierSession(logged.secret)).phone,'0912345678');
+  const id='a'.repeat(32),actor='b'.repeat(64),now=Date.now();
+  db.prepare('INSERT INTO stage_cash_test_orders(id,actor,idem,request_digest,ticket,amount,items,status,created_at,confirmed_at,delivery_details) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(id,actor,'test-idem','test-digest','TEST-COURIER',150,'[]','kitchen_queued',now,now,JSON.stringify({mode:'delivery',address:'測試地址'}));
+  const buyerRows=await store.dispatchRows(actor);
+  assert.equal(buyerRows.length,1);
+  assert.equal(buyerRows[0].order.orderId,id);
+  assert.equal((await store.dispatchRows('c'.repeat(64))).length,0);
+  const assigned=await store.assignCourier(id,'0912345678');
+  assert.equal(assigned.task.status,'offered');
+  assert.equal((await store.courierAssignedTasks('0912345678')).length,1);
+  assert.equal((await store.dispatchRows(actor))[0].task.status,'offered');
+  assert.equal((await store.updateAssignedCourier('0912345678',id,{status:'accepted'})).status,'accepted');
+  assert.equal((await store.updateAssignedCourier('0912345678',id,{status:'delivered'})).conflict,true);
+  await store.stampKitchen(id,1);
+  assert.ok((await store.dispatchRows(actor))[0].kitchen[1]);
+ }finally{db.close();}
+});

@@ -1,0 +1,41 @@
+/* Load after detail-v142.css. Six reviewed right-biased source images only.
+ * Source 1200x800 -> visible rightmost 900x800 (9:8).
+ * 1:1 was rejected because it cuts the greens/noodles plate edges.
+ * Centered photos, carousel, navigation, modal chrome and purchasing stay intact.
+ */
+body:not(.builder-editing) .category-content .foodgrid .visual:has(> img[data-photo-focus="right"]){
+  aspect-ratio:9 / 8;height:auto;min-height:0;align-self:center;
+}
+body:not(.builder-editing) .category-content .foodgrid .visual img[data-photo-focus="right"]{
+  display:block;width:100%;height:100%;aspect-ratio:9 / 8;
+  object-fit:cover;object-position:right center;transform:none!important;
+}
+#dialog.cq-dish-detail .product-pic[data-photo-focus="right"]{
+  width:100%;height:auto;max-height:none;aspect-ratio:9 / 8;
+  object-fit:cover;object-position:right center;transform:none;
+}
+
+/* Full-bleed detail photograph, with the existing title/options and footer intact. */
+#dialog.cq-dish-detail .dialog-shell{padding:0;}
+#dialog.cq-dish-detail #sheet{padding:0;}
+#dialog.cq-dish-detail #sheet>:not(.product-pic){margin-left:18px;margin-right:18px;}
+#dialog.cq-dish-detail .sheet-head{padding-top:16px;}
+#dialog.cq-dish-detail .product-pic{width:100%;height:auto;max-height:none;aspect-ratio:3 / 2;object-fit:cover;object-position:50% 50%;border-radius:0;margin:0 0 14px;}
+#dialog.cq-dish-detail .product-pic[data-photo-focus="right"]{aspect-ratio:9 / 8;object-position:100% 50%;}
+#dialog.cq-dish-detail .product-buy{margin-top:14px!important;}
+
+/* Every menu photo reaches its image-area edges, using its natural framing. */
+body:not(.builder-editing) .category-content .foodgrid .visual,
+body:not(.builder-editing) .category-content .foodgrid.list .visual{width:100%;height:auto;min-height:0;aspect-ratio:3 / 2;padding:0;overflow:hidden;align-self:start;}
+body:not(.builder-editing) .category-content .foodgrid .visual img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 50%;padding:0;margin:0;transform:none!important;}
+body:not(.builder-editing) .category-content .foodgrid .visual:has(>img[data-photo-focus="right"]){aspect-ratio:9 / 8;}
+body:not(.builder-editing) .category-content .foodgrid .visual img[data-photo-focus="right"]{object-position:100% 50%;}
+
+/* Keep the whole subject: frames follow each source ratio, not a forced crop. */
+body:not(.builder-editing) .category-content .foodgrid .visual,
+body:not(.builder-editing) .category-content .foodgrid.list .visual{aspect-ratio:var(--photo-aspect,3 / 2);}
+body:not(.builder-editing) .category-content .foodgrid .visual:has(>img[data-photo-focus="right"]){aspect-ratio:9 / 8;}
+#dialog.cq-dish-detail .product-pic{aspect-ratio:var(--photo-aspect,3 / 2);}
+#dialog.cq-dish-detail .product-pic[data-photo-focus="right"]{aspect-ratio:9 / 8;}
+#dialog.cq-dish-detail #sheet{scrollbar-width:none;}
+#dialog.cq-dish-detail #sheet::-webkit-scrollbar{display:none;}

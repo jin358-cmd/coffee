@@ -1,0 +1,50 @@
+/* Compact brand and explicitly visible editing state. */
+#top .top-inner{min-height:60px;padding-block:8px}
+#top .brandmark{width:34px;height:34px;min-width:34px;border-radius:9px}
+#top .brandmark svg{width:21px;height:21px}
+#top .brandbtn{gap:9px;padding-block:0}
+#top .brandname{font-size:20px;line-height:1.2;letter-spacing:.06em}
+#top .brandlatin{font-size:9px;line-height:1.2;letter-spacing:normal;word-spacing:normal;margin-top:3px}
+#top .toptools{gap:8px;align-items:center}
+#top .version-label{font-size:9px;line-height:1.3;margin:0;color:#786b56;text-align:right;white-space:normal;max-width:100px}
+.builder-editing .builder-block.is-hidden{border:2px dashed #aa6847;background:#fbf0e6}
+.builder-editing .is-hidden .module-content{opacity:.45;pointer-events:none;user-select:none}
+.module-hidden-note{font-size:12px;color:#7d411e;background:#fff3d8;padding:8px 12px;margin:0}
+.module-tools button.module-visibility{background:#e5f1e4;border-color:#74916e;color:#244d30;font-weight:700;min-height:36px}
+.module-tools button.module-visibility[aria-pressed="false"]{background:#f7e2d3;border-color:#b47e5c;color:#803d20}
+.module-icon-controls{display:grid;gap:12px;border:1px solid #d6d9c9;border-radius:9px;padding:12px;min-width:0}
+.module-icon-preview,.service-custom-icon{width:44px;height:44px;object-fit:contain;flex:0 0 44px;border-radius:8px}
+.module-icon-size{display:grid!important;grid-template-columns:1fr auto;gap:6px 10px!important;align-items:center}.module-icon-size input{grid-column:1/-1}.module-icon-size output{font-variant-numeric:tabular-nums;color:#6f624f}
+body:not(.builder-editing) .builder-block[data-module-id="modes"] .service button>svg,body:not(.builder-editing) .builder-block[data-module-id="modes"] .service button>.service-custom-icon{width:var(--service-icon-size,44px)!important;height:var(--service-icon-size,44px)!important;flex:0 0 var(--service-icon-size,44px)!important;object-fit:contain}
+body:not(.builder-editing) .builder-block[data-module-id="modes"] .service button>span:not(.radio){min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){body:not(.builder-editing) .builder-block[data-module-id="modes"] .service button{gap:6px;padding-inline:7px}}
+.member-custom-icon{width:38px;height:38px;flex-basis:38px}
+
+/* Pickup and delivery are two tabs in one ordering surface, not separate pages. */
+.fulfillment-mode{display:grid;gap:10px}.fulfillment-mode .service{padding:4px;border:1px solid var(--line);border-radius:12px;background:#efede4}
+.fulfillment-mode .service button{min-height:54px;border-color:transparent;border-radius:9px;padding:7px 12px;justify-content:center}
+.fulfillment-mode .service button.on{background:#fffdf7;border-color:#d7d4c6;box-shadow:0 1px 4px #29291f17}
+.fulfillment-mode .service button .radio{display:none}.fulfillment-mode .service button>span:not(.radio){text-align:center}.fulfillment-mode .service small{font-size:10px}
+.fulfillment-panel{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;background:#fffdf7;padding:4px 14px}
+.fulfillment-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:14px 0}.fulfillment-row+.fulfillment-row{border-top:1px solid var(--line)}
+.fulfillment-symbol{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#efede4;color:var(--green);font-size:20px}.fulfillment-row label,.fulfillment-row>div{display:grid;gap:4px;min-width:0}.fulfillment-row strong{font-size:16px}.fulfillment-row small,.fulfillment-row p{color:var(--muted);font-size:11px;line-height:1.55;margin:0}
+.fulfillment-row input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 10px;margin-top:5px}
+.connection-state{color:#8b4a2f!important;font-weight:700}.courier-message{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.courier-message input{margin:0}.courier-message button{border:1px solid var(--line);border-radius:8px;padding-inline:13px;background:#f1eee4;font-weight:700}.courier-message button:disabled{opacity:.6}
+@media(max-width:390px){.fulfillment-mode .service button{gap:6px;padding-inline:6px}.fulfillment-mode .service .service-custom-icon{width:36px!important;height:36px!important;flex-basis:36px!important}.fulfillment-mode .service small{display:none}}
+
+/* Keep the membership icon at the left edge and reserve its full width so mobile copy never overlaps it. */
+.member-strip{grid-template-columns:38px minmax(76px,1.25fr) repeat(3,minmax(40px,1fr));column-gap:8px}
+.member-name{padding-left:4px}
+.member-strip:has(.member-name[hidden]){grid-template-columns:38px repeat(3,minmax(40px,1fr))}
+.member-text-toggle{display:flex!important;align-items:center;gap:8px}.member-text-toggle input{width:auto!important;margin:0}
+@media(max-width:360px){.member-strip{grid-template-columns:38px minmax(70px,1.2fr) repeat(3,minmax(35px,1fr));column-gap:4px}.member-name{padding-left:5px}}
+.food .meal-thumbnail-badge{display:grid!important;width:62px!important;height:50px!important;font-size:14px!important}
+.food .meal-thumbnail-badge>span{max-width:44px}
+.food .meal-thumbnail-badge--manager>span{max-width:30px}
+.food .meal-thumbnail-badge--signature{width:70px!important;height:56px!important;font-size:18px!important}
+.food .meal-thumbnail-badge--signature::before{background:#965c1e}
+.food .meal-thumbnail-badge--new::before{background:#41634d}
+.food .food-tag{font-size:13px;font-weight:800}
+@media(max-width:440px){#top .brandname{font-size:18px}#top .version-label{max-width:72px;font-size:8px}#top .top-inner{gap:7px}#top .brandlatin{font-size:8px}}
+
+.fulfillment-mode .service button strong { font-size:16px; }

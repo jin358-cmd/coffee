@@ -1,0 +1,38 @@
+{
+  "address": "台南市北區大興街246巷51號",
+  "latitude": 23.012010031491034,
+  "longitude": 120.18650587140326,
+  "source": "https://data.tainan.gov.tw/Resource/af44f904-2f4c-49b2-aaf8-1a64dce09bd4",
+  "sourcePublisher": "臺南市政府民政局",
+  "sourceRecord": {
+    "縣市別代碼": "67000",
+    "地址-行政區域代碼": "6703400",
+    "村里": "大港里",
+    "鄰": "8",
+    "街路段": "大興街",
+    "地區": "",
+    "巷": "246巷",
+    "弄": "",
+    "號": "51號",
+    "橫座標[E 坐標]": "166612.28",
+    "縱座標[N 坐標]": "2545844.46"
+  },
+  "verifiedAt": "2026-11-05",
+  "precisionNote": "114年政府門牌坐標資料為人工參照相對門牌位置點位、僅供參考，非建物入口實測。",
+  "businessDetailsSource": "User provided address, (06)358-2227 and hours 10:00–20:00; days not specified.",
+  "otherPins": "Fictional examples offset from the center; not actual businesses or addresses.",
+  "crossCheck": {
+    "source": "https://data.tainan.gov.tw/Resource/84df8cd6-8741-41ed-919c-5105a28ecd6d",
+    "record": {
+      "AREA": "北區",
+      "ROUTEID": "44",
+      "ROUTEORDER": "60",
+      "VILLAGE": "大港里",
+      "POINTNAME": "大興街246巷51號",
+      "LONGITUDE": "120.18646399999692",
+      "LATITUDE": "23.012053000260863"
+    },
+    "note": "同門牌清運點與民政局門牌點相差約6公尺。"
+  },
+  "coordinateTransformation": "pyproj Transformer EPSG:3826 (TWD97 / TM2 zone 121) to EPSG:4326, always_xy=True"
+}

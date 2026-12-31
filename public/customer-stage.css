@@ -1,0 +1,14 @@
+body.chaoxi-stage-merchant-ui > #voice-a-test{display:none}
+body.order-entry-awaiting #member-voice-slot > #voice-a-test{display:block!important}
+.voice-customer-title{display:none}
+#member-voice-slot > #voice-a-test .voice-customer-title{display:inline}
+#member-voice-slot > #voice-a-test :is(.voice-admin-title,.voice-provider-setting,.voice-admin-check,.voice-qa-disclaimer,#voice-version,[data-navigation-diagnostics],[aria-label="開啟聲線勾選表"],select[aria-label="聲線"],select[aria-label="語音聲音"],fieldset:has([aria-label="同意開啟本頁前景語音呼叫"])){display:none!important}
+#member-voice-slot > #voice-a-test{padding-block:.75rem;margin:0;width:100%}
+#top .toptools .version-label{
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ font-variant-numeric:tabular-nums;
+ white-space:nowrap;
+ max-width:none;
+}

@@ -1,0 +1,77 @@
+{
+  "name": "jiaen-coffee",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-14",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "ratelimits": [
+    {"name": "COFFEE_ACTIVITY_RATE_LIMIT", "namespace_id": "1252", "simple": {"limit": 20, "period": 60}},
+    {
+      "name": "CHAOXI_STAGE_PAYMENT_ADMIN_LIMIT",
+      "namespace_id": "1251",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {"name": "COFFEE_REWARDS", "class_name": "CoffeeRewardsStore"},
+      {"name": "COFFEE_ACTIVITIES", "class_name": "CoffeeActivityStore"},
+      {
+        "name": "CHAOXI_STAGE_ATTEMPTS",
+        "class_name": "ChaoxiStageAttempts"
+      },
+      {
+        "name": "MERCHANT_PAYMENT_STORE",
+        "class_name": "MerchantPaymentStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "chaoxi-stage-payment-v1",
+      "new_sqlite_classes": [
+        "ChaoxiStageAttempts"
+      ]
+    },
+    {
+      "tag": "merchant-payments-v1",
+      "new_sqlite_classes": [
+        "MerchantPaymentStore"
+      ]
+    },
+    {"tag": "coffee-activities-v1", "new_sqlite_classes": ["CoffeeActivityStore"]},
+    {"tag": "coffee-rewards-v1", "new_sqlite_classes": ["CoffeeRewardsStore"]}
+  ],
+  "vars": {
+    "COFFEE_COUPON_STORES": [{"id":"jiaen-coffee","name":"嘉恩咖啡"}],
+    "COFFEE_COUPON_TEST_EXPIRES": "2027-01-31",
+    "COFFEE_REWARD_PROGRAMS": [
+      {"id": "jiaen-coffee", "name": "嘉恩咖啡集點卡", "stores": [{"id": "jiaen-coffee", "name": "嘉恩咖啡"}], "earn": 1, "cost": 10, "reward": "咖啡兌換券（測試）"}
+    ],
+    "CHAOXI_REALTIME_MODEL": "gpt-realtime-2.1",
+    "MERCHANT_PAYMENT_ORIGIN": "http://localhost:8787",
+    "CHAOXI_STAGE_ENABLED": "true",
+    "CHAOXI_HOSTED_CHECKOUT_DISABLED": "true",
+    "CHAOXI_STAGE_APPROVED_ORIGIN": "http://localhost:8787",
+    "CHAOXI_STAGE_MODE": "public_stage_fixture",
+    "CHAOXI_STAGE_APPLE_ENABLED": "true",
+    "CHAOXI_STAGE_WECHAT_ENTITLED": "false",
+    "CHAOXI_STAGE_WECHAT_PROBE": "true",
+    "SINOPAC_STAGE_ONLINE_METHODS": "sinopac_google,sinopac_samsung,sinopac_jko,sinopac_px,sinopac_ipass,sinopac_plus,sinopac_card,sinopac_cup",
+    "COFFEE_STAGE_ORIGIN": "http://localhost:8787"
+  },
+  "keep_vars": false
+}

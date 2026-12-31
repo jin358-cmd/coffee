@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "provider": "line_pay",
+  "environment": "sandbox",
+  "channelId": "0000000000"
+}

@@ -1,0 +1,85 @@
+{
+  "name": "jiaen-coffee-sandbox",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html", "/api/*"]
+  },
+  "ratelimits": [
+    {"name": "COFFEE_ACCOUNT_RATE_LIMIT", "namespace_id": "1253", "simple": {"limit": 12, "period": 60}},
+    {"name": "COFFEE_ACTIVITY_RATE_LIMIT", "namespace_id": "1252", "simple": {"limit": 20, "period": 60}},
+    {
+      "name": "CHAOXI_STAGE_PAYMENT_ADMIN_LIMIT",
+      "namespace_id": "1251",
+      "simple": {"limit": 12, "period": 60}
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {"name": "COFFEE_ACCOUNTS", "class_name": "CoffeeAccounts"},
+      {"name": "COFFEE_REWARDS", "class_name": "CoffeeRewardsStore"},
+      {"name": "COFFEE_ACTIVITIES", "class_name": "CoffeeActivityStore"},
+      {"name": "COFFEE_ULS_RELEASES", "class_name": "CoffeeUlsReleases"},
+      {"name": "CHAOXI_STAGE_ATTEMPTS", "class_name": "ChaoxiStageAttempts"},
+      {"name": "MERCHANT_PAYMENT_STORE", "class_name": "MerchantPaymentStore"}
+    ]
+  },
+  "migrations": [
+    {"tag": "chaoxi-stage-payment-v1", "new_sqlite_classes": ["ChaoxiStageAttempts"]},
+    {"tag": "merchant-payments-v1", "new_sqlite_classes": ["MerchantPaymentStore"]},
+    {"tag": "coffee-activities-v1", "new_sqlite_classes": ["CoffeeActivityStore"]},
+    {"tag": "coffee-rewards-v1", "new_sqlite_classes": ["CoffeeRewardsStore"]},
+    {"tag": "coffee-accounts-v1", "new_sqlite_classes": ["CoffeeAccounts"]},
+    {"tag": "coffee-uls-releases-v1", "new_sqlite_classes": ["CoffeeUlsReleases"]}
+  ],
+  "vars": {
+    "COFFEE_ACCOUNTS_TEST_ENABLED": "true",
+    "COFFEE_COUPON_STORES": [{"id":"jiaen-coffee","name":"嘉恩咖啡"}],
+    "COFFEE_COUPON_TEST_EXPIRES": "2027-01-31",
+    "COFFEE_REWARD_DEMO_PROGRAM": "jiaen-coffee",
+    "COFFEE_REWARD_PROGRAMS": [
+      {
+        "id": "jiaen-coffee", "name": "嘉恩咖啡集點卡", "stores": [{"id": "jiaen-coffee", "name": "嘉恩咖啡"}],
+        "earn": 1, "minimumSpend": 100, "policyVersion": 2,
+        "cardPoints": 10, "cardPointsVersion": 1,
+        "earnTerms": "- 點數只限當日同時段同桌消費帳單計算，恕無法累計他日帳單合計。\n- 如發現有不當使用情形，截至當下所收集的點數等，將全數失效。",
+        "cost": 5, "reward": "紅茶",
+        "rewards": [
+          {"id": "demo-tea", "name": "紅茶", "cost": 5, "terms": "出示兌換碼可兌換紅茶一杯。"},
+          {"id": "demo-waffle", "name": "鬆餅", "cost": 10, "terms": "出示兌換碼可兌換鬆餅一份。"}
+        ]
+      },
+      {
+        "id": "chaoxi", "name": "巢栖飯堂集點卡", "stores": [{"id": "chaoxi", "name": "巢栖飯堂"}],
+        "earn": 1, "cost": 5, "reward": "紅茶",
+        "rewards": [
+          {"id": "chaoxi-tea", "name": "紅茶", "cost": 5, "terms": "出示兌換碼可兌換紅茶一杯。"}
+        ]
+      }
+    ],
+    "COFFEE_SUPABASE_URL": "https://afkkphtyblsiirqrdhwe.supabase.co",
+    "COFFEE_SUPABASE_BUCKET": "jiaen-publication",
+    "COFFEE_SUPABASE_FOLDER": "uls",
+    "COFFEE_APP_VERSION": "1.1.65",
+    "COFFEE_ULS_INITIAL_VERSION": "1.0.225",
+    "COFFEE_BUILTIN_CAROUSEL_FOR_RELEASE": "332f339ca4556234",
+    "COFFEE_CLASSIC_COVER_GRADIENT_FOR_RELEASE": "95cd13ba7d3db1eb",
+    "COFFEE_STAGE_ORIGIN": "https://jiaen-coffee-sandbox.jin358.workers.dev",
+    "COFFEE_LIVE_STORES": [{"id":"jiaen-coffee","name":"嘉恩咖啡","syncPlatforms":["youtube"]}],
+    "CHAOXI_STAGE_APPROVED_ORIGIN": "https://jiaen-coffee-sandbox.jin358.workers.dev",
+    "MERCHANT_PAYMENT_ORIGIN": "https://jiaen-coffee-sandbox.jin358.workers.dev",
+    "CHAOXI_STAGE_ENABLED": "true",
+    "CHAOXI_STAGE_MODE": "public_stage_fixture",
+    "CHAOXI_HOSTED_CHECKOUT_DISABLED": "true",
+    "CHAOXI_STAGE_APPLE_ENABLED": "true",
+    "SINOPAC_STAGE_APPLE_PAY_ENABLED": "true",
+    "SINOPAC_STAGE_TWQR_ENABLED": "true",
+    "ECPAY_TWQR_STAGE_ENABLED": "true",
+    "SINOPAC_STAGE_ONLINE_METHODS": "sinopac_google,sinopac_samsung,sinopac_jko,sinopac_px,sinopac_ipass,sinopac_plus,sinopac_card,sinopac_cup"
+  }
+}

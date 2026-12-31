@@ -1,0 +1,20 @@
+{
+  "name": "merchant-payments",
+  "main": "merchant-payments/index.mjs",
+  "compatibility_date": "2026-11-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "MERCHANT_PAYMENT_ORIGIN": "https://your-payment-test.example.com"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "MERCHANT_PAYMENT_STORE", "class_name": "MerchantPaymentStore" }]
+  },
+  "migrations": [
+    { "tag": "merchant-payments-v1", "new_sqlite_classes": ["MerchantPaymentStore"] }
+  ]
+}

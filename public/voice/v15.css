@@ -1,0 +1,25 @@
+
+#voice-a-test{margin:24px auto;padding:20px;border:1px solid #d8c8b2;border-radius:18px;background:#fffdf7;color:#25231f}
+#voice-a-test label{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px}
+#voice-a-test input,#voice-a-test select,#voice-a-test button{font:inherit;min-height:40px;max-width:100%}
+#voice-a-test button{padding:8px 14px;border-radius:9px;border:1px solid #bd9a66;background:#f4e5cd;color:#25231f;cursor:pointer}
+#voice-action-confirm{position:fixed;right:16px;bottom:90px;max-width:min(360px,90vw);padding:16px;border:2px solid #bc862d;background:white;box-shadow:0 5px 28px #0003;z-index:2147483647;border-radius:14px}
+#voice-action-confirm button{margin-right:12px}
+#regional-settings fieldset{border:1px solid #ddd;border-radius:10px;margin:10px 0}
+#voice-a-test .cq-toggle-row{display:flex;align-items:center;gap:10px;min-height:44px;margin:6px 0;flex-wrap:wrap}
+#voice-a-test .cq-toggle-row>span:first-child{flex:1;min-width:110px}
+#voice-a-test input.cq-toggle[role=switch],#voice-a-test input[role=switch]{min-height:26px}
+#voice-a-test .cq-toggle-state{min-width:32px;font-size:12px;font-weight:700;letter-spacing:.04em}
+#voice-a-test .cq-toggle-row small{color:#5f6972;font-size:11px}
+#voice-version{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:600px){#voice-a-test{padding:12px}#voice-a-test>label{display:flex}#voice-a-test audio{max-width:100%}}
+
+
+/* Author display rules must not reveal intentionally hidden legacy controls. */
+#voice-a-test [hidden]{display:none!important}
+#voice-a-test .voice-library{margin:12px 0;padding:12px;border:1px solid #d8c8b2;border-radius:10px}
+#voice-a-test .voice-library>summary{cursor:pointer;font-weight:700}
+#voice-a-test .voice-library[open]{display:grid;gap:10px}
+#voice-a-test .voice-library audio{display:block;width:100%;max-width:420px}
+#voice-a-test .voice-library button{min-height:40px}
+#voice-a-test .voice-library button:disabled{opacity:.5;cursor:not-allowed}

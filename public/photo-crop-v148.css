@@ -1,0 +1,17 @@
+/* Load after ui-v147.css. Only the individually reviewed detail assets opt in.
+   Native ratio restores source pixels instead of shrinking every meal photo. */
+#dialog.cq-dish-detail .product-pic[data-detail-crop="native"],
+#dialog.cq-dish-detail .product-pic[data-detail-crop="family"] {
+  aspect-ratio:var(--photo-aspect,1 / 1);
+  height:auto;
+  max-height:none;
+}
+/* Original family image: retain all three upper rice bowls; 4% total inset.
+   Existing source-edge clipping of side plates is not fixable with CSS. */
+#dialog.cq-dish-detail .product-pic[data-detail-crop="family"] {
+  aspect-ratio:1 / 1;
+  box-sizing:border-box;
+  object-fit:contain!important;
+  padding:2%;
+  background:#f4eee2!important;
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嘉恩咖啡｜餐廳 PWA 模版使用說明</title>
+<style>
+:root{font-family:system-ui,"Microsoft JhengHei",sans-serif;color:#26352a;background:#f7f4e9;line-height:1.7}
+body{box-sizing:border-box;max-width:740px;padding:clamp(18px,5vw,46px);margin:auto}
+header{border-top:5px solid #384f40;padding-top:22px}header small,.number{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.13em;color:#9b432a}h1,h2{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.3}h1{font-size:clamp(30px,6vw,44px);margin:9px 0}h2{font-size:22px;margin:5px 0 10px}p,ul,ol{margin:9px 0}section{padding:20px 0;border-bottom:1px solid #d7d4c6}li+li{margin-top:6px}li::marker{color:#9b432a;font-weight:750}strong{color:#304c37}code,pre{font:14px/1.55 ui-monospace,Consolas,monospace}code{background:#eee7d9;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}pre{background:#27392e;color:#f3f1e5;padding:13px 16px;border-radius:8px;overflow:auto}pre code{background:none;padding:0}a{color:#93462e;text-underline-offset:.15em}.foot{font-size:13px;color:#656858;margin-top:22px}
+</style>
+</head>
+<body>
+<header><small>CHAOQI DINING　/　TEMPLATE GUIDE</small><h1>餐廳 PWA 模版使用說明</h1><p>用同一支手機從選餐走到送達，也可以在平板上同時查看菜單與點餐單。此版本在裝置內模擬接單與款項，所有付款、退款與配送均為示範。</p></header>
+<main>
+<section><span class="number">01　/　START</span><h2>先在電腦開啟</h2>
+<ol><li>解壓縮完整套件，找到放有 <code>index.html</code>、<code>menu.js</code>、<code>sw.js</code> 和 <code>art/</code> 的資料夾。保留檔案的相對位置。</li>
+<li>在該資料夾開啟終端機。電腦已安裝 Python 3 時，執行
+<pre><code>python -m http.server 8080</code></pre>
+macOS 或 Linux 若使用 <code>python3</code>，可將命令開頭改成 <code>python3</code>。</li>
+<li>在同一台電腦開啟 <a href="http://localhost:8080/">http://localhost:8080/</a>。要結束本機伺服器，回到終端機按 <code>Ctrl+C</code>。</li></ol>
+</section>
+<section><span class="number">02　/　MOBILE</span><h2>手機、平板與離線使用</h2>
+<p>請從手機或平板以瀏覽器開啟有受信任憑證的 <strong>HTTPS</strong> 站址。<code>localhost</code> 指目前這台裝置。手機以 <code>http://電腦的區網IP:8080</code> 連線時可預覽網頁，但瀏覽器通常無法註冊負責離線功能的 Service Worker。</p>
+<ul><li><strong>iPhone、iPad</strong>　在 Safari 的「分享」選單選「加入主畫面」，若系統顯示「以網頁 App 打開」選項，請選取後加入。</li>
+<li><strong>Android</strong>　在 Chrome 的瀏覽器選單選擇「安裝應用程式」或「加到主畫面」，選項名稱依版本而異。</li>
+<li><strong>離線測試</strong>　先在線上開啟完整 PWA，待離線資源下載完成後重新開啟一次。接著中斷網路、重新開啟同一站址或主畫面 App，確認能看見菜單與插圖並完成模擬訂單。</li></ul>
+</section>
+<section><span class="number">03　/　TRY AN ORDER</span><h2>試做一筆訂單</h2>
+<ol><li>在「菜單」選到店自取或外送，點餐點的加號，選份量及規格，加入點餐單。</li>
+<li>打開購物袋調整數量與備註。外送模式可按「填入範例」帶入虛構收件資料。</li>
+<li>結帳時選 <strong>LINE Pay、Apple Pay 或台灣 Pay／TWQR</strong>，再選「成功」「取消」或「待確認」。三個按鈕分別展示支付通路，本機模擬不會向銀行或支付公司送出交易。「取消」會保留購物袋；「待確認」可在訂單明細模擬查單成功或取消。</li>
+<li>付款成功後到「店務」接單、開始製作，再通知取餐或出發配送。最後確認取餐或送達，到「訂單」查看顧客看到的進度。</li>
+<li>在訂單明細可申請退一份餐點或退回全部剩餘金額。「店務」可同意或拒絕；回顧客端核對退款結果與可退餘額。實際支付商的退款期限與次數另依商戶合約。</li></ol>
+</section>
+<section><span class="number">04　/　CUSTOMIZE</span><h2>更換店名、編排與菜單</h2>
+<p>從「模版」或齒輪打開設定。「外觀」可改店名、切換卡片或清單，並選自動、手機或平板預覽。「首頁編排」用上下箭頭移動封面、取餐方式與菜單，可隱藏選用區塊。桌面瀏覽器也能預覽窄版；實際觸控與加入主畫面請在目標裝置驗收。</p>
+<p>在「模版」可匯出或匯入 JSON，搬移店名與畫面設定。訂單、退款及外送範例資料只留在原裝置。</p><p>要替換餐點，編輯與 <code>index.html</code> 同層的 <code>menu.js</code>。每筆資料含獨立 <code>id</code>、品名 <code>name</code>、台幣底價 <code>price</code>、分類 <code>cat</code>、說明 <code>desc</code>、色碼 <code>color</code>、插圖檔名 <code>img</code> 及規格 <code>options</code>。每個規格以 <code>name</code> 記名稱、<code>extra</code> 記加價。可先複製既有餐點，修改後重新整理驗證小計。</p>
+<p>新插圖放入 <code>art/</code>，並檢查 <code>sw.js</code> 的離線檔案清單與快取版本。若替換主打品項，一併確認封面按鈕、名稱及插圖都指向同一道餐點。</p>
+</section>
+<section><span class="number">05　/　LOCAL DATA</span><h2>資料存在哪裡</h2>
+<p>店名與編排、購物袋、模擬訂單及退款進度保存在目前瀏覽器的 <code>localStorage</code>。顧客和店家測試流程請使用同一裝置、同一瀏覽器及同一站址。裝置間沒有訂單同步；換瀏覽器、切換網域、無痕視窗或清除網站資料，都可能看到新的模擬環境。</p><p>「模版 → 還原預設」可回復店名與首頁配置。要清除所有本機測試訂單及設定，請在瀏覽器設定中清除此站的網站資料，再連線開啟以重建離線快取。</p></section>
+</main><footer class="foot">嘉恩咖啡 · 餐廳點餐模擬器 · 繁體中文</footer>
+</body></html>

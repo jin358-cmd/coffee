@@ -1,0 +1,1493 @@
+{
+  "categories": [
+    {
+      "name": "輕食",
+      "subcategories": [
+        {
+          "name": "三明治",
+          "dishes": [
+            "火腿起司可頌三明治",
+            "番茄莫札瑞拉帕尼尼"
+          ]
+        },
+        {
+          "name": "吐司",
+          "dishes": [
+            "酪梨水波蛋酸種吐司"
+          ]
+        },
+        {
+          "name": "貝果",
+          "dishes": [
+            "煙燻鮭魚貝果"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "甜點",
+      "subcategories": [
+        {
+          "name": "烘焙點心",
+          "dishes": [
+            "奶油可頌",
+            "肉桂捲",
+            "藍莓瑪芬",
+            "奶油司康佐果醬",
+            "香草莓果千層派"
+          ]
+        },
+        {
+          "name": "蛋糕",
+          "dishes": [
+            "焦香巴斯克乳酪蛋糕",
+            "草莓鮮奶油蛋糕",
+            "提拉米蘇"
+          ]
+        },
+        {
+          "name": "冰品甜點",
+          "dishes": [
+            "布朗尼佐香草冰淇淋"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "飲料",
+      "subcategories": [
+        {
+          "name": "咖啡",
+          "dishes": [
+            "馥列白",
+            "卡布奇諾",
+            "美式",
+            "單品美式",
+            "冰釀",
+            "西西里",
+            "卡布奇諾布丁",
+            "東泉美式",
+            "冰燕麥奶拿鐵",
+            "摩卡"
+          ]
+        },
+        {
+          "name": "茶飲",
+          "dishes": [
+            "冰抹茶拿鐵",
+            "熱伯爵茶"
+          ]
+        },
+        {
+          "name": "氣泡飲",
+          "dishes": [
+            "蜂蜜檸檬氣泡飲"
+          ]
+        },
+        {
+          "name": "冰沙",
+          "dishes": [
+            "草莓牛奶冰沙"
+          ]
+        },
+        {
+          "name": "調酒",
+          "dishes": [
+            "經典尼格羅尼"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "特調",
+      "subcategories": [
+        {
+          "name": "特調",
+          "dishes": [
+            "香橙通寧濃縮",
+            "蜂蜜檸檬冰咖啡",
+            "草莓果粒鮮奶",
+            "柚香抹茶氣泡飲",
+            "海鹽奶蓋冷萃",
+            "莓果洛神氣泡飲"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "沙拉",
+      "subcategories": [
+        {
+          "name": "沙拉",
+          "dishes": [
+            "炙烤雞肉凱薩沙拉",
+            "煙燻鮭魚酪梨沙拉",
+            "烤南瓜藜麥沙拉",
+            "番茄莫札瑞拉沙拉",
+            "鮪魚溏心蛋沙拉",
+            "胡麻烤菇沙拉"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "早午餐",
+      "subcategories": [
+        {
+          "name": "早午餐",
+          "dishes": [
+            "酪梨水波蛋早午餐盤",
+            "火腿班尼迪克蛋",
+            "奶油炒菇滑蛋吐司",
+            "煙燻鮭魚貝果早午餐盤",
+            "嫩煎雞腿早午餐盤",
+            "楓糖莓果法式吐司"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "鹹派與烘焙",
+      "subcategories": [
+        {
+          "name": "鹹派與烘焙",
+          "dishes": [
+            "菠菜培根鹹派",
+            "蘑菇起司鹹派",
+            "焗烤火腿起司可頌",
+            "青醬雞肉佛卡夏",
+            "烤時蔬佛卡夏",
+            "番茄羅勒酥皮派"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "優格碗",
+      "subcategories": [
+        {
+          "name": "優格碗",
+          "dishes": [
+            "草莓香蕉燕麥優格",
+            "藍莓奇亞籽優格",
+            "芒果椰香優格碗",
+            "蜂蜜無花果核桃優格碗",
+            "肉桂蘋果優格碗",
+            "可可香蕉優格碗"
+          ]
+        }
+      ]
+    }
+  ],
+  "dishes": [
+    {
+      "id": "ham-cheese-croissant",
+      "name": "火腿起司可頌三明治",
+      "cat": "輕食",
+      "price": 155,
+      "img": "photos/ham-cheese-croissant-menu.webp",
+      "desc": "火腿、起司與芝麻葉，夾入烤得酥香的可頌",
+      "color": "#e5e8da",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "輕食",
+          "subcategory": "三明治"
+        }
+      ]
+    },
+    {
+      "id": "avocado-egg-toast",
+      "name": "酪梨水波蛋酸種吐司",
+      "cat": "輕食",
+      "price": 190,
+      "img": "photos/avocado-egg-toast-menu.webp",
+      "desc": "酸種吐司搭配酪梨泥與水波蛋",
+      "color": "#e5e8da",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "輕食",
+          "subcategory": "吐司"
+        }
+      ]
+    },
+    {
+      "id": "smoked-salmon-bagel",
+      "name": "煙燻鮭魚貝果",
+      "cat": "輕食",
+      "price": 195,
+      "img": "photos/smoked-salmon-bagel-menu.webp",
+      "desc": "煙燻鮭魚、奶油乳酪與貝果",
+      "color": "#e5e8da",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "輕食",
+          "subcategory": "貝果"
+        }
+      ]
+    },
+    {
+      "id": "caprese-panini",
+      "name": "番茄莫札瑞拉帕尼尼",
+      "cat": "輕食",
+      "price": 170,
+      "img": "photos/caprese-panini-menu.webp",
+      "desc": "熱壓帕尼尼夾入番茄、莫札瑞拉與羅勒",
+      "color": "#e5e8da",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "輕食",
+          "subcategory": "三明治"
+        }
+      ]
+    },
+    {
+      "id": "butter-croissant",
+      "name": "奶油可頌",
+      "cat": "甜點",
+      "price": 85,
+      "img": "photos/butter-croissant-menu.webp",
+      "desc": "層層酥皮帶著奶油香",
+      "color": "#eee9dd",
+      "options": [
+        {
+          "name": "一個",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "甜點",
+          "subcategory": "烘焙點心"
+        }
+      ]
+    },
+    {
+      "id": "cinnamon-roll",
+      "name": "肉桂捲",
+      "cat": "甜點",
+      "price": 110,
+      "img": "photos/cinnamon-roll-menu.webp",
+      "desc": "肉桂捲佐薄糖霜",
+      "color": "#eee9dd",
+      "options": [
+        {
+          "name": "一個",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "甜點",
+          "subcategory": "烘焙點心"
+        }
+      ]
+    },
+    {
+      "id": "blueberry-muffin",
+      "name": "藍莓瑪芬",
+      "cat": "甜點",
+      "price": 95,
+      "img": "photos/blueberry-muffin-menu.webp",
+      "desc": "鬆軟瑪芬拌入酸甜藍莓",
+      "color": "#eee9dd",
+      "options": [
+        {
+          "name": "一個",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "甜點",
+          "subcategory": "烘焙點心"
+        }
+      ]
+    },
+    {
+      "id": "butter-scones",
+      "name": "奶油司康佐果醬",
+      "cat": "甜點",
+      "price": 120,
+      "img": "photos/butter-scones-menu.webp",
+      "desc": "奶香司康配果醬",
+      "color": "#eee9dd",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "甜點",
+          "subcategory": "烘焙點心"
+        }
+      ]
+    },
+    {
+      "id": "basque",
+      "name": "焦香巴斯克乳酪蛋糕",
+      "cat": "甜點",
+      "price": 170,
+      "img": "photos/basque-menu.webp",
+      "desc": "焦糖外層・柔滑乳酪內餡",
+      "color": "#eee9dd",
+      "options": [
+        {
+          "name": "一片",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "甜點",
+          "subcategory": "蛋糕"
+        }
+      ]
+    },
+    {
+      "id": "vanilla-berry-mille-feuille",
+      "name": "香草莓果千層派",
+      "cat": "甜點",
+      "price": 195,
+      "img": "photos/vanilla-berry-mille-feuille-menu.webp",
+      "desc": "金黃千層酥皮夾香草卡士達與酸甜莓果",
+      "color": "#eee9dd",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "甜點",
+          "subcategory": "烘焙點心"
+        }
+      ]
+    },
+    {
+      "id": "strawberry-shortcake",
+      "name": "草莓鮮奶油蛋糕",
+      "cat": "甜點",
+      "price": 180,
+      "img": "photos/strawberry-shortcake-menu.webp",
+      "desc": "海綿蛋糕夾入新鮮草莓與鮮奶油",
+      "color": "#eee9dd",
+      "options": [
+        {
+          "name": "一片",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "甜點",
+          "subcategory": "蛋糕"
+        }
+      ]
+    },
+    {
+      "id": "tiramisu",
+      "name": "提拉米蘇",
+      "cat": "甜點",
+      "price": 165,
+      "img": "photos/tiramisu-menu.webp",
+      "desc": "咖啡浸潤的手指餅乾搭配馬斯卡彭乳酪",
+      "color": "#eee9dd",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "甜點",
+          "subcategory": "蛋糕"
+        }
+      ]
+    },
+    {
+      "id": "brownie-ice-cream",
+      "name": "布朗尼佐香草冰淇淋",
+      "cat": "甜點",
+      "price": 160,
+      "img": "photos/brownie-ice-cream-menu.webp",
+      "desc": "濃黑巧克力布朗尼配一球香草冰淇淋",
+      "color": "#eee9dd",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "甜點",
+          "subcategory": "冰品甜點"
+        }
+      ]
+    },
+    {
+      "id": "flat-white",
+      "name": "馥列白",
+      "cat": "飲料",
+      "price": 150,
+      "img": "photos/flat-white-menu.webp",
+      "desc": "雙份濃縮・細緻奶泡",
+      "tag": "招牌",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "熱",
+          "extra": 0
+        },
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "咖啡"
+        }
+      ]
+    },
+    {
+      "id": "cappuccino",
+      "name": "卡布奇諾",
+      "cat": "飲料",
+      "price": 145,
+      "img": "photos/cappuccino-menu.webp",
+      "desc": "濃縮咖啡搭配厚奶泡",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "熱",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "咖啡"
+        }
+      ]
+    },
+    {
+      "id": "iced-americano",
+      "name": "美式",
+      "cat": "飲料",
+      "price": 90,
+      "img": "photos/iced-americano-cafe-menu.webp",
+      "imageVariants": {
+        "熱": "photos/hot-americano-menu.webp"
+      },
+      "desc": "配方豆｜黑巧克力、奶油感、堅果",
+      "color": "#dbe6de",
+      "requiresOptionSelection": true,
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        },
+        {
+          "name": "熱",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "咖啡"
+        }
+      ]
+    },
+    {
+      "id": "single-origin-americano",
+      "name": "單品美式",
+      "cat": "飲料",
+      "price": 130,
+      "img": "photos/single-origin-americano-menu.webp",
+      "imageVariants": {
+        "熱": "photos/hot-americano-menu.webp"
+      },
+      "desc": "單品咖啡豆沖調的美式咖啡",
+      "color": "#dbe6de",
+      "requiresOptionSelection": true,
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        },
+        {
+          "name": "熱",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "咖啡"
+        }
+      ]
+    },
+    {
+      "id": "cold-brew",
+      "name": "冰釀",
+      "cat": "飲料",
+      "price": 160,
+      "img": "photos/cold-brew-menu.webp",
+      "desc": "兩款豆種可選：瓜地馬拉花神、衣索比亞露西藝妓",
+      "color": "#dbe6de",
+      "detailOptionHeading": "選擇咖啡豆",
+      "requiresOptionSelection": true,
+      "options": [
+        {
+          "name": "瓜地馬拉花神",
+          "extra": 0
+        },
+        {
+          "name": "衣索比亞露西藝妓",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "咖啡"
+        }
+      ]
+    },
+    {
+      "id": "sicilian-coffee",
+      "name": "西西里",
+      "cat": "飲料",
+      "price": 130,
+      "img": "photos/sicilian-coffee-menu.webp",
+      "desc": "冰咖啡搭配檸檬",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "咖啡"
+        }
+      ]
+    },
+    {
+      "id": "cappuccino-pudding",
+      "name": "卡布奇諾布丁",
+      "cat": "飲料",
+      "price": 160,
+      "img": "photos/cappuccino-pudding-menu.webp",
+      "desc": "卡布奇諾布丁搭配熱奶泡",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "熱奶泡",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "咖啡"
+        }
+      ]
+    },
+    {
+      "id": "dongquan-americano",
+      "name": "東泉美式",
+      "cat": "飲料",
+      "price": 130,
+      "img": "photos/dongquan-americano-menu.webp",
+      "desc": "東泉風味美式咖啡",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "咖啡"
+        }
+      ]
+    },
+    {
+      "id": "iced-oat-latte",
+      "name": "冰燕麥奶拿鐵",
+      "cat": "飲料",
+      "price": 155,
+      "img": "photos/iced-oat-latte-menu.webp",
+      "desc": "濃縮咖啡搭配燕麥奶",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "咖啡"
+        }
+      ]
+    },
+    {
+      "id": "mocha",
+      "name": "摩卡",
+      "cat": "飲料",
+      "price": 150,
+      "img": "photos/mocha-menu.webp",
+      "desc": "濃縮咖啡、鮮奶與巧克力",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "熱",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "咖啡"
+        }
+      ]
+    },
+    {
+      "id": "iced-matcha-latte",
+      "name": "冰抹茶拿鐵",
+      "cat": "飲料",
+      "price": 150,
+      "img": "photos/iced-matcha-latte-menu.webp",
+      "desc": "抹茶與鮮奶，茶香清爽",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "茶飲"
+        }
+      ]
+    },
+    {
+      "id": "lemon-soda",
+      "name": "蜂蜜檸檬氣泡飲",
+      "cat": "飲料",
+      "price": 140,
+      "img": "photos/lemon-soda-menu.webp",
+      "desc": "檸檬・蜂蜜・細緻氣泡",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "正常冰",
+          "extra": 0
+        },
+        {
+          "name": "少冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "氣泡飲"
+        }
+      ]
+    },
+    {
+      "id": "earl-grey-tea",
+      "name": "熱伯爵茶",
+      "cat": "飲料",
+      "price": 115,
+      "img": "photos/earl-grey-tea-menu.webp",
+      "desc": "帶佛手柑香氣的伯爵紅茶",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "熱",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "茶飲"
+        }
+      ]
+    },
+    {
+      "id": "strawberry-milk-smoothie",
+      "name": "草莓牛奶冰沙",
+      "cat": "飲料",
+      "price": 155,
+      "img": "photos/strawberry-milk-smoothie-menu.webp",
+      "desc": "草莓與牛奶打成冰沙",
+      "color": "#dbe6de",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "冰沙"
+        }
+      ]
+    },
+    {
+      "id": "negroni",
+      "name": "經典尼格羅尼",
+      "cat": "飲料",
+      "price": 320,
+      "img": "photos/negroni.webp",
+      "productCutout": "photos/negroni-cutout.webp",
+      "desc": "琴酒・苦味酒・甜味美思酒",
+      "tag": "含酒精",
+      "color": "#ecdcd4",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "飲料",
+          "subcategory": "調酒"
+        }
+      ]
+    },
+    {
+      "id": "orange-espresso-tonic",
+      "name": "香橙通寧濃縮",
+      "cat": "特調",
+      "price": 155,
+      "img": "photos/orange-espresso-tonic-menu.webp",
+      "desc": "濃縮咖啡、通寧水與一片香橙，入口清爽微苦",
+      "color": "#dbe9e1",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "特調",
+          "subcategory": "特調"
+        }
+      ]
+    },
+    {
+      "id": "honey-lemon-coffee",
+      "name": "蜂蜜檸檬冰咖啡",
+      "cat": "特調",
+      "price": 145,
+      "img": "photos/honey-lemon-coffee-menu.webp",
+      "desc": "冰咖啡加入檸檬汁與蜂蜜，酸甜收尾",
+      "color": "#dbe9e1",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "特調",
+          "subcategory": "特調"
+        }
+      ]
+    },
+    {
+      "id": "strawberry-fresh-milk",
+      "name": "草莓果粒鮮奶",
+      "cat": "特調",
+      "price": 155,
+      "img": "photos/strawberry-fresh-milk-menu.webp",
+      "desc": "草莓果粒醬搭配鮮奶，攪拌後是柔和果香",
+      "color": "#dbe9e1",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "特調",
+          "subcategory": "特調"
+        }
+      ]
+    },
+    {
+      "id": "matcha-yuzu-fizz",
+      "name": "柚香抹茶氣泡飲",
+      "cat": "特調",
+      "price": 165,
+      "img": "photos/matcha-yuzu-fizz-menu.webp",
+      "desc": "抹茶遇上柚子與氣泡水，清香帶微酸",
+      "color": "#dbe9e1",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "特調",
+          "subcategory": "特調"
+        }
+      ]
+    },
+    {
+      "id": "salted-cream-cold-brew",
+      "name": "海鹽奶蓋冷萃",
+      "cat": "特調",
+      "price": 170,
+      "img": "photos/salted-cream-cold-brew-menu.webp",
+      "desc": "冷萃咖啡覆上海鹽奶蓋，滑順帶一點鹹香",
+      "color": "#dbe9e1",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "特調",
+          "subcategory": "特調"
+        }
+      ]
+    },
+    {
+      "id": "berry-hibiscus-soda",
+      "name": "莓果洛神氣泡飲",
+      "cat": "特調",
+      "price": 150,
+      "img": "photos/berry-hibiscus-soda-menu.webp",
+      "desc": "洛神花茶和莓果加上氣泡水，酸香明亮",
+      "color": "#dbe9e1",
+      "options": [
+        {
+          "name": "冰",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "特調",
+          "subcategory": "特調"
+        }
+      ]
+    },
+    {
+      "id": "grilled-chicken-caesar",
+      "name": "炙烤雞肉凱薩沙拉",
+      "cat": "沙拉",
+      "price": 240,
+      "img": "photos/grilled-chicken-caesar-menu.webp",
+      "desc": "烤雞肉、生菜、麵包丁及帕瑪森，搭配凱薩醬",
+      "color": "#e0e9d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "沙拉",
+          "subcategory": "沙拉"
+        }
+      ]
+    },
+    {
+      "id": "salmon-avocado-salad",
+      "name": "煙燻鮭魚酪梨沙拉",
+      "cat": "沙拉",
+      "price": 280,
+      "img": "photos/salmon-avocado-salad-menu.webp",
+      "desc": "煙燻鮭魚與酪梨搭配綜合生菜，淋上檸檬油醋",
+      "color": "#e0e9d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "沙拉",
+          "subcategory": "沙拉"
+        }
+      ]
+    },
+    {
+      "id": "pumpkin-quinoa-salad",
+      "name": "烤南瓜藜麥沙拉",
+      "cat": "沙拉",
+      "price": 225,
+      "img": "photos/pumpkin-quinoa-salad-menu.webp",
+      "desc": "香烤南瓜、藜麥與綜合生菜，拌入檸檬油醋",
+      "color": "#e0e9d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "沙拉",
+          "subcategory": "沙拉"
+        }
+      ]
+    },
+    {
+      "id": "caprese-salad",
+      "name": "番茄莫札瑞拉沙拉",
+      "cat": "沙拉",
+      "price": 220,
+      "img": "photos/caprese-salad-menu.webp",
+      "desc": "番茄、新鮮莫札瑞拉與羅勒，佐橄欖油",
+      "color": "#e0e9d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "沙拉",
+          "subcategory": "沙拉"
+        }
+      ]
+    },
+    {
+      "id": "tuna-egg-salad",
+      "name": "鮪魚溏心蛋沙拉",
+      "cat": "沙拉",
+      "price": 235,
+      "img": "photos/tuna-egg-salad-menu.webp",
+      "desc": "鮪魚與溏心蛋放上鮮脆生菜，佐芥末油醋",
+      "color": "#e0e9d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "沙拉",
+          "subcategory": "沙拉"
+        }
+      ]
+    },
+    {
+      "id": "sesame-mushroom-salad",
+      "name": "胡麻烤菇沙拉",
+      "cat": "沙拉",
+      "price": 215,
+      "img": "photos/sesame-mushroom-salad-menu.webp",
+      "desc": "綜合烤菇搭配生菜，以胡麻醬提香",
+      "color": "#e0e9d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "沙拉",
+          "subcategory": "沙拉"
+        }
+      ]
+    },
+    {
+      "id": "avocado-poached-egg-brunch",
+      "name": "酪梨水波蛋早午餐盤",
+      "cat": "早午餐",
+      "price": 265,
+      "img": "photos/avocado-poached-egg-brunch-menu.webp",
+      "desc": "酪梨泥、水波蛋與酸種吐司，搭配時蔬和烤馬鈴薯",
+      "color": "#ece5d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "早午餐",
+          "subcategory": "早午餐"
+        }
+      ]
+    },
+    {
+      "id": "ham-eggs-benedict",
+      "name": "火腿班尼迪克蛋",
+      "cat": "早午餐",
+      "price": 290,
+      "img": "photos/ham-eggs-benedict-menu.webp",
+      "desc": "英式馬芬疊上火腿、水波蛋和荷蘭醬",
+      "color": "#ece5d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "早午餐",
+          "subcategory": "早午餐"
+        }
+      ]
+    },
+    {
+      "id": "mushroom-scrambled-egg-toast",
+      "name": "奶油炒菇滑蛋吐司",
+      "cat": "早午餐",
+      "price": 245,
+      "img": "photos/mushroom-scrambled-egg-toast-menu.webp",
+      "desc": "香煎綜合菇與滑蛋放在烤吐司上，搭配生菜",
+      "color": "#ece5d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "早午餐",
+          "subcategory": "早午餐"
+        }
+      ]
+    },
+    {
+      "id": "salmon-bagel-brunch",
+      "name": "煙燻鮭魚貝果早午餐盤",
+      "cat": "早午餐",
+      "price": 310,
+      "img": "photos/salmon-bagel-brunch-menu.webp",
+      "desc": "乳酪貝果夾煙燻鮭魚，附生菜和烤馬鈴薯",
+      "color": "#ece5d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "早午餐",
+          "subcategory": "早午餐"
+        }
+      ]
+    },
+    {
+      "id": "chicken-breakfast-plate",
+      "name": "嫩煎雞腿早午餐盤",
+      "cat": "早午餐",
+      "price": 320,
+      "img": "photos/chicken-breakfast-plate-menu.webp",
+      "desc": "嫩煎去骨雞腿佐炒蛋、烤馬鈴薯與生菜",
+      "color": "#ece5d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "早午餐",
+          "subcategory": "早午餐"
+        }
+      ]
+    },
+    {
+      "id": "maple-berry-french-toast",
+      "name": "楓糖莓果法式吐司",
+      "cat": "早午餐",
+      "price": 250,
+      "img": "photos/maple-berry-french-toast-menu.webp",
+      "desc": "蛋奶法式吐司搭配香蕉、莓果與楓糖漿",
+      "color": "#ece5d8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "早午餐",
+          "subcategory": "早午餐"
+        }
+      ]
+    },
+    {
+      "id": "spinach-bacon-quiche",
+      "name": "菠菜培根鹹派",
+      "cat": "鹹派與烘焙",
+      "price": 170,
+      "img": "photos/spinach-bacon-quiche-menu.webp",
+      "desc": "奶香蛋餡拌入菠菜和培根，烤成金黃派皮",
+      "color": "#f0e4d3",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "鹹派與烘焙",
+          "subcategory": "鹹派與烘焙"
+        }
+      ]
+    },
+    {
+      "id": "mushroom-cheese-quiche",
+      "name": "蘑菇起司鹹派",
+      "cat": "鹹派與烘焙",
+      "price": 170,
+      "img": "photos/mushroom-cheese-quiche-menu.webp",
+      "desc": "炒蘑菇與起司融入滑嫩蛋餡，帶淡淡奶香",
+      "color": "#f0e4d3",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "鹹派與烘焙",
+          "subcategory": "鹹派與烘焙"
+        }
+      ]
+    },
+    {
+      "id": "baked-ham-cheese-croissant",
+      "name": "焗烤火腿起司可頌",
+      "cat": "鹹派與烘焙",
+      "price": 165,
+      "img": "photos/baked-ham-cheese-croissant-menu.webp",
+      "desc": "酥香可頌夾火腿，覆上起司焗烤",
+      "color": "#f0e4d3",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "鹹派與烘焙",
+          "subcategory": "鹹派與烘焙"
+        }
+      ]
+    },
+    {
+      "id": "pesto-chicken-focaccia",
+      "name": "青醬雞肉佛卡夏",
+      "cat": "鹹派與烘焙",
+      "price": 190,
+      "img": "photos/pesto-chicken-focaccia-menu.webp",
+      "desc": "佛卡夏夾入雞肉、羅勒青醬和生菜",
+      "color": "#f0e4d3",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "鹹派與烘焙",
+          "subcategory": "鹹派與烘焙"
+        }
+      ]
+    },
+    {
+      "id": "roasted-vegetable-focaccia",
+      "name": "烤時蔬佛卡夏",
+      "cat": "鹹派與烘焙",
+      "price": 175,
+      "img": "photos/roasted-vegetable-focaccia-menu.webp",
+      "desc": "義式佛卡夏搭配香烤甜椒、櫛瓜與茄子",
+      "color": "#f0e4d3",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "鹹派與烘焙",
+          "subcategory": "鹹派與烘焙"
+        }
+      ]
+    },
+    {
+      "id": "tomato-basil-hand-pie",
+      "name": "番茄羅勒酥皮派",
+      "cat": "鹹派與烘焙",
+      "price": 145,
+      "img": "photos/tomato-basil-hand-pie-menu.webp",
+      "desc": "酥皮包進番茄與羅勒餡，烤得金黃酥脆",
+      "color": "#f0e4d3",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "鹹派與烘焙",
+          "subcategory": "鹹派與烘焙"
+        }
+      ]
+    },
+    {
+      "id": "strawberry-banana-yogurt",
+      "name": "草莓香蕉燕麥優格",
+      "cat": "優格碗",
+      "price": 165,
+      "img": "photos/strawberry-banana-yogurt-menu.webp",
+      "desc": "原味優格、草莓、香蕉、燕麥脆片",
+      "color": "#eee4e8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "優格碗",
+          "subcategory": "優格碗"
+        }
+      ]
+    },
+    {
+      "id": "blueberry-chia-yogurt",
+      "name": "藍莓奇亞籽優格",
+      "cat": "優格碗",
+      "price": 170,
+      "img": "photos/blueberry-chia-yogurt-menu.webp",
+      "desc": "原味優格拌奇亞籽，鋪上酸甜藍莓",
+      "color": "#eee4e8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "優格碗",
+          "subcategory": "優格碗"
+        }
+      ]
+    },
+    {
+      "id": "mango-coconut-yogurt",
+      "name": "芒果椰香優格碗",
+      "cat": "優格碗",
+      "price": 180,
+      "img": "photos/mango-coconut-yogurt-menu.webp",
+      "desc": "芒果塊、椰子脆片搭配冰涼優格",
+      "color": "#eee4e8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "優格碗",
+          "subcategory": "優格碗"
+        }
+      ]
+    },
+    {
+      "id": "fig-walnut-yogurt",
+      "name": "蜂蜜無花果核桃優格碗",
+      "cat": "優格碗",
+      "price": 190,
+      "img": "photos/fig-walnut-yogurt-menu.webp",
+      "desc": "無花果和香烤核桃放上優格，淋少許蜂蜜",
+      "color": "#eee4e8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "優格碗",
+          "subcategory": "優格碗"
+        }
+      ]
+    },
+    {
+      "id": "apple-cinnamon-yogurt",
+      "name": "肉桂蘋果優格碗",
+      "cat": "優格碗",
+      "price": 160,
+      "img": "photos/apple-cinnamon-yogurt-menu.webp",
+      "desc": "肉桂燉蘋果和燕麥脆片搭配原味優格",
+      "color": "#eee4e8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "優格碗",
+          "subcategory": "優格碗"
+        }
+      ]
+    },
+    {
+      "id": "chocolate-banana-yogurt",
+      "name": "可可香蕉優格碗",
+      "cat": "優格碗",
+      "price": 165,
+      "img": "photos/chocolate-banana-yogurt-menu.webp",
+      "desc": "香蕉、無糖可可與可可脆片，搭配原味優格",
+      "color": "#eee4e8",
+      "options": [
+        {
+          "name": "一份",
+          "extra": 0
+        }
+      ],
+      "demo": true,
+      "placements": [
+        {
+          "category": "優格碗",
+          "subcategory": "優格碗"
+        }
+      ]
+    }
+  ]
+}

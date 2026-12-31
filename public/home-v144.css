@@ -1,0 +1,86 @@
+/* Video-reference homepage: a portrait campaign canvas above two compact actions.
+ * Keep all original assets, crossfade controls and ordering handlers unchanged.
+ */
+body:not(.builder-editing) .photo-carousel.hero-carousel {
+  width: 100%;
+  max-width: 460px;
+}
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  aspect-ratio: auto;
+  height: auto !important;
+}
+/* Preserve the reviewed dish framing rather than stretching a landscape photo
+ * over the taller campaign canvas. The existing soft backdrop fills its edges. */
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide img {
+  position: relative;
+  inset: auto;
+  grid-row: 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--photo-aspect, 3 / 2);
+  object-fit: contain;
+  object-position: center;
+}
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide img[data-photo-focus="right"] {
+  aspect-ratio: 9 / 8;
+  object-fit: cover;
+  object-position: right center;
+}
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-copy {
+  position: relative;
+  inset: auto;
+  grid-row: 1;
+  padding: 20px 18px 22px;
+}
+body:not(.builder-editing) .photo-carousel.hero-carousel .photo-disclosure {
+  position: static;
+  grid-row: 3;
+  margin: 8px 10px;
+}
+body:not(.builder-editing) .builder-block[data-module-id="modes"] {
+  width: calc(100% - 16px);
+  max-width: 444px;
+  margin-inline: auto;
+}
+body:not(.builder-editing) .builder-block[data-module-id="modes"] .service {
+  padding: 0;
+  gap: 10px;
+  background: transparent;
+  box-shadow: none;
+}
+body:not(.builder-editing) .builder-block[data-module-id="modes"] .service button {
+  min-height: 124px;
+  padding: 14px 8px;
+  gap: 12px;
+  background: #fffdfa;
+  justify-content: center;
+}
+body:not(.builder-editing) .builder-block[data-module-id="modes"] .service button.on {
+  background: #fbf1e5;
+}
+body:not(.builder-editing) .builder-block[data-module-id="modes"] .service button > svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  order: 1;
+}
+@container restaurant (max-width: 359px) {
+  body:not(.builder-editing) .photo-carousel.hero-carousel .hero-copy { padding: 14px 12px 18px; }
+  body:not(.builder-editing) .photo-carousel.hero-carousel h1 { font-size: 25px; }
+  body:not(.builder-editing) .service strong { font-size: 16px; }
+}
+
+/* v1.4.5 rebuild: photo and copy share one full-size slide canvas. */
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide{display:block;position:relative;aspect-ratio:6/7;height:auto!important;min-height:0!important}
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide img,
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide .hero-copy{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;box-sizing:border-box;aspect-ratio:auto}
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide img{object-fit:contain;object-position:center;padding:0;z-index:0}
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide .hero-copy{z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 18px;background:linear-gradient(180deg,rgba(255,250,240,.96),rgba(255,250,240,.80) 25%,transparent 60%)}
+body:not(.builder-editing) .photo-carousel.hero-carousel .photo-disclosure{position:absolute;bottom:6px;left:8px;right:8px;z-index:2;background:#fff9;color:#493927;border-radius:6px;margin:0}
+
+/* Preserve full reviewed photo even when legacy focus metadata is present. */
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide img[data-photo-focus="right"]{aspect-ratio:auto;object-fit:contain;object-position:center}
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide::before{content:"";display:block;position:absolute;inset:-12px;background-image:var(--photo-url);background-position:center;background-size:cover;filter:blur(12px);opacity:.32;z-index:-1;pointer-events:none}
+body:not(.builder-editing) .photo-carousel.hero-carousel .hero-slide{isolation:isolate;background-color:#f9f3e7}

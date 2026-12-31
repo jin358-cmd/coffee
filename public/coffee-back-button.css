@@ -1,0 +1,29 @@
+:is(.activity-viewer-back,
+  .coffee-live-player [data-live-back],
+  #coffee-delivery-page .ord-delivery-back,
+  .cq-map-dialog [data-qr-back],
+  .cq-map-dialog [data-restaurant-back],
+  .coffee-reward-heading [data-rewards-back],
+  #storefront-map-back,
+  .ul-back-preview) {
+  box-sizing: border-box !important;
+  display: grid !important;
+  place-items: center;
+  flex: 0 0 var(--coffee-back-button-size, 44px);
+  width: var(--coffee-back-button-size, 44px) !important;
+  height: var(--coffee-back-button-size, 44px) !important;
+  min-width: var(--coffee-back-button-size, 44px) !important;
+  min-height: var(--coffee-back-button-size, 44px) !important;
+  padding: 0 !important;
+  border-style: solid !important;
+  border-width: var(--coffee-back-button-border, 1px) !important;
+  border-radius: 50% !important;
+}
+.activity-viewer-back::before { border-width: 0 !important; }
+#activity-viewer .activity-viewer-back { --coffee-back-button-size:52px; }
+.ul-back-preview { margin: 8px 0; background: #f5f8f4; color: #285748; font-size: 23px; cursor: default; }
+:is([data-account-back], [data-invoice-carrier-back], .dinein-table-back, .cq-map-restaurants-back) {
+  box-sizing: border-box;
+  min-height: var(--coffee-back-button-size, 44px) !important;
+  border-width: var(--coffee-back-button-border, 1px) !important;
+}

@@ -1,0 +1,70 @@
+/* Load last: dish detail is top-aligned; other shared-dialog views unchanged. */
+#dialog.cq-dish-detail{
+  --cq-detail-top:max(8px,var(--coffee-safe-top));
+  --cq-detail-bottom:max(8px,env(safe-area-inset-bottom));
+  position:fixed;inset:0 0 auto;
+  margin:var(--cq-detail-top) auto 0;
+  width:min(540px,calc(100vw - 16px));max-width:calc(100vw - 16px);
+  height:auto;max-height:calc(100dvh - var(--cq-detail-top) - var(--cq-detail-bottom));
+  border-radius:16px;overflow:hidden;overscroll-behavior:none;
+}
+#dialog.cq-dish-detail .dialog-shell{
+  display:flex;flex-direction:column;min-height:0;
+  max-height:calc(100dvh - var(--cq-detail-top) - var(--cq-detail-bottom) - 2px);
+  padding:16px 18px 0;overflow:hidden;
+}
+#dialog.cq-dish-detail #close-dialog{
+  position:absolute;top:8px;right:9px;z-index:8;
+  width:44px;height:44px;min-height:44px;background:var(--paper,#f7f4e9);
+  box-shadow:0 1px 5px #20251a16;border-radius:50%;
+}
+#dialog.cq-dish-detail #sheet{
+  min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  padding:0 1px 0;scroll-padding-top:48px;scroll-padding-bottom:100px;
+}
+#dialog.cq-dish-detail .sheet-head{padding:2px 48px 8px 0;min-height:48px}
+#dialog.cq-dish-detail .product-pic{
+  display:block;width:100%;height:clamp(210px,34dvh,360px);
+  object-fit:contain;object-position:center center;
+  margin:8px auto 10px;border-radius:10px;transform:none;
+}
+#dialog.cq-dish-detail .photo-source-note{margin:6px 0 10px;font-size:11px;line-height:1.6}
+#dialog.cq-dish-detail .product-buy{
+  position:sticky;bottom:0;z-index:3;background:var(--paper,#f7f4e9);
+  margin-top:14px;padding:12px 0 max(12px,env(safe-area-inset-bottom));
+  border-top:1px solid var(--line,#d7d4c6);gap:10px;
+}
+#dialog.cq-dish-detail .product-buy .btn{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#dialog.cq-dish-detail .product-buy .qty{flex-shrink:0}
+#dialog.cq-dish-detail .placement-tags{overflow-wrap:anywhere}
+#dialog.cq-dish-detail .placement-tags.border-hidden .chip{border-color:transparent}
+#dialog.cq-dish-detail .option-row button{max-width:100%;overflow-wrap:anywhere}
+html.cq-detail-background-locked{overscroll-behavior:none}
+/* Entire reference photo, including food at its edges, stays visible. */
+body:not(.builder-editing) .category-content .foodgrid .visual{
+  height:clamp(170px,24cqw,240px);display:flex;align-items:center;justify-content:center;
+}
+body:not(.builder-editing) .category-content .foodgrid .visual img{
+  width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain;object-position:center center;transform:none!important;
+}
+body:not(.builder-editing) .category-content .foodgrid.list .visual{
+  height:180px;min-height:180px;align-self:center;
+}
+body:not(.builder-editing) .category-rail .filters .category-icon{
+  display:block;font-size:29px;line-height:1.12;max-width:100%;flex-shrink:0;
+}
+body:not(.builder-editing) .category-rail .filters button{
+  min-width:0;min-height:76px;gap:5px;padding-inline:3px;
+}
+@media(max-height:650px){
+  #dialog.cq-dish-detail .product-pic{height:clamp(160px,30dvh,220px)}
+  #dialog.cq-dish-detail .dialog-shell{padding-top:12px}
+}
+@media(max-width:360px){
+  #dialog.cq-dish-detail .dialog-shell{padding-inline:12px}
+  #dialog.cq-dish-detail .product-buy{gap:6px}
+  #dialog.cq-dish-detail .product-buy .btn{padding-inline:8px;font-size:12px}
+  body:not(.builder-editing) .category-rail .filters .category-icon{font-size:28px}
+}

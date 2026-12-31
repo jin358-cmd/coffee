@@ -1,0 +1,3 @@
+/* Approved 128px assets display at 38px, preserving the existing category rail geometry. */
+.category-icon .category-illustration{display:block;width:38px;height:38px;object-fit:contain;flex:none}
+.builder-editing .category-icon .category-illustration{width:28px;height:28px}

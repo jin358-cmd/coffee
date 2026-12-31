@@ -1,0 +1,4 @@
+import {readFileSync} from 'node:fs';
+import test from 'node:test';import assert from 'node:assert/strict';
+test('merchant test module tabs preserve live nodes and restore them before rerender/close',()=>{const s=readFileSync('public/merchant-admin.js','utf8');for(const id of ['menuDescriptions','voiceTesting','regionalData','testSales'])assert.ok(s.includes(id));assert.ok(s.match(/restoreQa\(\);\s*const s=shop\(\)/));assert.ok(s.includes("if(!opened)return;restoreQa();"));assert.ok(s.includes("slot.append(node)"));assert.ok(s.includes('global.ChaoxiTestMenu?.openEditor()'));assert.ok(s.includes('if(qaAllowed)'));});
+test('menu editor API and scrolling sidebar are available',()=>{assert.ok(readFileSync('public/test-menu-overlay.js','utf8').includes('window.ChaoxiTestMenu.openEditor=panel'));assert.ok(readFileSync('public/merchant-admin.css','utf8').includes('.ma-sidebar{overflow-y:auto'));});

@@ -1,0 +1,13 @@
+(()=>{'use strict';
+const el=id=>document.getElementById(id),base='/api/payments/cash/delivery-demo';
+async function request(action,method='GET',body){const response=await fetch(base+'?action='+action,{method,credentials:'same-origin',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},...(body?{body:JSON.stringify(body)}:{})});const data=await response.json();if(!response.ok)throw Error(data.error||'暫時無法完成操作');return data;}
+function tab(register){el('login-form').hidden=register;el('register-form').hidden=!register;el('auth-status').textContent='';}
+el('login-tab').onclick=()=>tab(false);el('register-tab').onclick=()=>tab(true);
+async function showWorkspace(account){el('auth').hidden=true;el('workspace').hidden=false;el('welcome').textContent=account.name+' · 我的配送任務';await loadTasks();}
+async function loadTasks(){const host=el('tasks');host.textContent='正在讀取…';try{const {tasks}=await request('tasks');host.replaceChildren();if(!tasks.length){host.textContent='目前沒有店家指派的測試訂單。';return;}for(const {order,task} of tasks){const card=document.createElement('article');card.className='card';const heading=document.createElement('h3');heading.textContent='訂單 #'+(order.ticket||order.orderId);const address=document.createElement('p');address.textContent='送達地址：'+(order.fulfillment?.address||'—');const state=document.createElement('p');state.textContent='狀態：'+({offered:'待接單',accepted:'已接單',picked_up:'已取餐',delivering:'配送中',delivered:'已送達'}[task.status]||task.status);const link=document.createElement('a');link.href='/courier-demo/?orderId='+encodeURIComponent(order.orderId);link.textContent='開啟配送任務 →';card.append(heading,address,state,link);host.append(card);}}catch{host.textContent='暫時無法讀取任務。';}}
+el('refresh').onclick=loadTasks;
+el('login-form').onsubmit=async event=>{event.preventDefault();const form=event.target;try{const {account}=await request('login','POST',Object.fromEntries(new FormData(form)));form.reset();await showWorkspace(account);}catch(error){el('auth-status').textContent=error.message==='invalid_login'?'手機號碼或密碼不正確。':'登入失敗，請稍後再試。';}};
+el('register-form').onsubmit=async event=>{event.preventDefault();const form=event.target;try{await request('register','POST',Object.fromEntries(new FormData(form)));form.reset();tab(false);el('auth-status').textContent='測試帳號已建立，請登入。';}catch(error){el('auth-status').textContent=error.message==='account_exists'?'此手機號碼已註冊。':'註冊失敗，請檢查資料。';}};
+el('logout').onclick=async()=>{await request('logout','POST').catch(()=>{});el('workspace').hidden=true;el('auth').hidden=false;tab(false);};
+request('me').then(({account})=>showWorkspace(account)).catch(()=>{});
+})();

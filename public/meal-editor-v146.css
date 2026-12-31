@@ -1,0 +1,47 @@
+.meal-search,.meal-form label{display:grid;gap:7px;font-size:13px;font-weight:650}.meal-search input,.meal-form input,.meal-form select{box-sizing:border-box;width:100%;min-width:0;min-height:42px;border:1px solid #d9d6c8;border-radius:9px;background:#fff;padding:9px;font:inherit;color:inherit}.meal-list{display:grid;gap:10px;margin-top:16px}.meal-list-item{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #e0ddcf;border-radius:12px;background:#fff;padding:10px;width:100%;color:inherit}.meal-list-item img{width:64px;height:60px;object-fit:contain;border-radius:8px;background:#f5f3eb}.meal-list-item>span:nth-child(2){flex:1;min-width:0}.meal-list-item small{display:block;color:#777968;font-size:11px;line-height:1.5;overflow-wrap:anywhere}.meal-list-item>span:last-child{font-size:12px;white-space:nowrap}.meal-form{display:grid;gap:18px}.meal-form fieldset{border:1px solid #dfdccd;border-radius:12px;padding:14px;display:grid;gap:12px;min-width:0}.meal-form legend{font-weight:750;padding:0 5px}.meal-preview{width:100%;max-height:210px;object-fit:contain;background:#f4f1e8;border-radius:9px}.meal-option,.meal-placement{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;gap:8px;align-items:end;margin-bottom:10px}.meal-remove{height:42px;border:1px solid #e1c9bf;border-radius:8px;background:#fff6f1;color:#975744;font-size:20px}.meal-inline-buttons,.meal-save-actions{display:flex;gap:8px;flex-wrap:wrap}.meal-save-actions{position:sticky;bottom:-20px;padding:12px 0;background:#fffdf7;z-index:2}.meal-form #meal-status{color:#8e4b28;font-size:13px;line-height:1.6;margin:0}.meal-form .small{margin:0;line-height:1.7}.meal-form button:focus-visible,.meal-list button:focus-visible{outline:3px solid #a3b287;outline-offset:2px}
+/* Card display size is deliberately independent from purchasable options. */
+body .category-content .foodgrid:not(.list) .food[data-card-size="small"] .foodtitle{font-size:14px}body .category-content .foodgrid:not(.list) .food[data-card-size="small"] .food-info{padding:10px}body .category-content .foodgrid:not(.list) .food[data-card-size="small"]{width:85%;justify-self:center}body .category-content .foodgrid:not(.list) .food[data-card-size="small"] .visual img{object-fit:contain}body .category-content .foodgrid:not(.list) .food[data-card-size="large"]{grid-column:span 2}body .category-content .foodgrid:not(.list) .food[data-card-size="large"] .foodtitle{font-size:21px}body .category-content .foodgrid:not(.list) .food[data-card-size="large"] .visual img{object-fit:contain}@media(max-width:480px){body .category-content .foodgrid:not(.list) .food[data-card-size="large"]{grid-column:1/-1}.meal-form fieldset{padding:10px}.meal-option,.meal-placement{gap:6px}.meal-list-item img{width:48px;height:48px}}
+
+/* Native range controls keep touch, keyboard and screen-reader interaction. */
+.meal-form .meal-focal-controls{display:grid;gap:12px}
+.meal-form .meal-focal-inputs{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;align-items:center}
+.meal-form .meal-focal-inputs input[type="number"]{min-height:38px;padding:5px 7px;text-align:center;font-variant-numeric:tabular-nums}
+.meal-form textarea{box-sizing:border-box;width:100%;min-width:0;min-height:88px;border:1px solid #d9d6c8;border-radius:9px;background:#fff;padding:9px;font:inherit;color:inherit;resize:vertical}
+.meal-inline-host[hidden]{display:none}
+.meal-inline-host{min-width:0}
+.meal-inline-host .sheet-head{padding:4px 0 14px}
+.meal-inline-host .meal-form{display:grid;grid-template-columns:minmax(220px,1fr) minmax(270px,1.5fr) minmax(250px,1fr);gap:14px;align-items:start}
+.meal-inline-host .meal-inline-left,.meal-inline-host .meal-inline-middle,.meal-inline-host .meal-inline-right{display:grid;gap:14px;min-width:0}
+.meal-inline-host .meal-inline-middle{position:sticky;top:12px}
+.meal-inline-host .meal-preview-frame{height:clamp(260px,42vw,480px)}
+.meal-inline-host .meal-inline-right .meal-save-actions{bottom:0}
+.ma-panel:has(> [data-ma-product-editor]:not([hidden])) > [data-ma-product-list]{display:none}
+@media(max-width:760px){.meal-inline-host .meal-form{grid-template-columns:minmax(180px,1fr) minmax(260px,1.4fr)}.meal-inline-host .meal-inline-right{grid-column:1/-1}.meal-inline-host .meal-inline-middle{position:static}}
+@media(max-width:600px){.meal-inline-host .meal-form{grid-template-columns:minmax(0,1fr)}.meal-inline-host .meal-inline-right{grid-column:auto}}
+.meal-form .meal-focal-label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.meal-form .meal-focal-label output{font-variant-numeric:tabular-nums;color:#405e45;min-width:4ch;text-align:right}
+.meal-form .meal-focal-controls input[type="range"]{appearance:auto;-webkit-appearance:auto;display:block;min-height:48px;margin:0;padding:0 4px;border:0;border-radius:8px;background:transparent;accent-color:#405e45;cursor:pointer;touch-action:pan-y}
+.meal-form .detail-border-toggle{display:flex;align-items:center;gap:8px}.meal-form .detail-border-toggle input{width:auto;min-height:0;margin:0}
+.meal-form .meal-focal-controls input[type="range"]:focus-visible{outline:3px solid #a3b287;outline-offset:2px}
+.meal-form .meal-preview-frame{height:210px;overflow:hidden;border-radius:9px;background:#f4f1e8;cursor:grab;touch-action:none;user-select:none}
+.meal-form .meal-preview-frame.is-dragging{cursor:grabbing}
+.meal-form .meal-preview{display:block;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0;transform-origin:center;transition:transform .12s ease,object-position .12s ease;-webkit-user-drag:none;user-select:none;touch-action:none}
+
+.meal-form .meal-ai-toolbar{display:flex;justify-content:flex-end;gap:8px}
+.meal-form .meal-ai-button{display:inline-flex;align-items:center;justify-content:center;width:48px;min-width:48px;height:48px;padding:0;border:1px solid #c6cebf;border-radius:10px;background:#f2f5eb;color:#405e45;cursor:pointer;touch-action:manipulation}
+.meal-form .meal-ai-button:hover{background:#e7eddc}
+.meal-form .meal-ai-button:active{background:#dce6ce}
+.meal-form .meal-ai-status{margin:0;color:#79552c;font-size:13px;line-height:1.6}
+.meal-form .meal-ai-status:empty{display:none}
+
+.detail-admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.detail-admin-actions .btn{min-height:44px}
+.detail-admin-gate{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:10px 12px;border:1px dashed #aab59b;border-radius:8px;background:#f0f2e8}
+.detail-admin-gate span{display:grid;gap:2px;font-size:12px}.detail-admin-gate small{color:var(--muted);font-size:11px}.detail-admin-gate .btn{flex:none;min-height:42px;padding-inline:12px}
+@media(max-width:430px){.detail-admin-gate{align-items:stretch;flex-direction:column}.detail-admin-gate .btn{width:100%}}
+
+.detail-badge-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.detail-badge-actions .btn{min-height:44px;padding:8px 12px}
+.detail-badge-actions [aria-pressed="true"]{background:#405e45;color:#fff;border-color:#405e45}
+.detail-badge-note{font-size:11px;line-height:1.5;color:#77715f}
+.detail-meal-badge{display:inline-block;margin:8px 0}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="嘉恩咖啡">
+  <rect width="512" height="512" fill="#285748"/>
+  <g fill="none" stroke="#f4f8f3" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M134 202h206v80a74 74 0 0 1-74 74h-58a74 74 0 0 1-74-74v-80Zm206 18h27a32 32 0 1 1 0 64h-27M124 390h260"/>
+    <path d="m180 161 20-44m32 44 20-44m32 44 20-44"/>
+  </g>
+</svg>

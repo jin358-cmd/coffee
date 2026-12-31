@@ -1,0 +1,9 @@
+/* A corner accent, independent of thumbnail geometry and all click targets. */
+.food .meal-thumbnail-badge{position:absolute;z-index:2;top:4px;left:4px;width:60px;height:46px;display:grid;place-items:center;pointer-events:none;user-select:none;filter:drop-shadow(0 1px 1px #492b2638);color:#fff9e9;font-family:var(--sans);font-size:13px;font-weight:900;line-height:1.12;letter-spacing:0;text-align:center}
+.food .meal-thumbnail-badge::before{content:"";position:absolute;inset:0;background:#a92f23;clip-path:polygon(50% 0,59% 12%,75% 2%,77% 18%,95% 14%,89% 33%,100% 42%,90% 53%,99% 69%,81% 72%,82% 91%,64% 85%,53% 100%,43% 87%,25% 98%,24% 80%,5% 85%,11% 66%,0 55%,11% 43%,2% 27%,20% 27%,19% 8%,38% 15%)}
+.food .meal-thumbnail-badge>span{position:relative;max-width:42px;overflow-wrap:normal;word-break:keep-all}
+.food .meal-thumbnail-badge--manager::before{background:#31513b}
+.food .meal-thumbnail-badge--manager>span{max-width:28px;word-break:break-all}
+/* Preserve legacy tags but keep the upper-left burst unobstructed. */
+.food[data-thumbnail-badge] .food-tag{top:auto;bottom:6px;left:6px;max-width:calc(100% - 12px)}
+@container restaurant (max-width:600px){.food .meal-thumbnail-badge{top:3px;left:3px;width:56px;height:44px;font-size:13px}}

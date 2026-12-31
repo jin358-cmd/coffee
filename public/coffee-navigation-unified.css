@@ -1,0 +1,88 @@
+/* Shared customer navigation values. ULS panel overrides remain available. */
+:root {
+  --coffee-nav-surface: rgb(45 49 48 / .68);
+  --coffee-nav-ink: #fffdf7;
+  --coffee-nav-selected-bg: #285748;
+  --coffee-nav-selected-ink: #fffdf7;
+  --coffee-nav-selected-shadow: 0 2px 9px rgb(24 59 43 / .35);
+  --coffee-nav-selected-radius: 13px;
+  --coffee-nav-label-size: 11px;
+  --coffee-nav-label-weight: 650;
+  --coffee-nav-glyph-size: 19px;
+  --coffee-nav-height: 56px;
+  --coffee-nav-button-gap: 2px;
+  --coffee-nav-slide: .55s cubic-bezier(.2,1.38,.35,1);
+  --coffee-category-selected-bg: #d8e7dc;
+}
+
+/* The carousel homepage uses the same edge-to-edge navigation as menu and orders. */
+body.coffee-cover-view:not(.builder-editing) #mobile-nav .mobilebar {
+  width: 100%;
+  margin-inline: 0;
+}
+
+body:not(.builder-editing) #mobile-nav:not([data-panel-clear]):not([data-panel-custom]) .mobilebar,
+#coffee-account-page .coffee-account-nav,
+.coffee-sheet-nav,
+.cq-map-dialog .cq-map-bottom-nav:not([data-panel-clear]):not([data-panel-custom]),
+.coffee-activity-bottom-nav,
+.ul-stage .coffee-glass-nav-sample:not([data-panel-clear]):not([data-panel-custom]) {
+  background: var(--coffee-nav-surface);
+  -webkit-backdrop-filter: blur(20px) saturate(1.06);
+  backdrop-filter: blur(20px) saturate(1.06);
+  border: 0;
+}
+:is(#mobile-nav[data-panel-blur="off"] .mobilebar,.cq-map-dialog .cq-map-bottom-nav[data-panel-blur="off"],.ul-stage .coffee-glass-nav-sample[data-panel-blur="off"]) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:is(#mobile-nav .mobilebar,#coffee-account-page .coffee-account-nav,.coffee-sheet-nav,.cq-map-dialog .cq-map-bottom-nav,.coffee-activity-bottom-nav,.ul-stage .coffee-glass-nav-sample) > button {
+  font-size: var(--coffee-nav-button-text-size,var(--coffee-nav-label-size));
+  font-weight: var(--coffee-nav-label-weight);
+  line-height: 1.2;
+  gap: var(--coffee-nav-button-gap);
+  color: var(--coffee-nav-text-color,var(--coffee-nav-ink)) !important;
+}
+:is(#mobile-nav .mobilebar,#coffee-account-page .coffee-account-nav,.coffee-sheet-nav,.cq-map-dialog .cq-map-bottom-nav,.coffee-activity-bottom-nav,.ul-stage .coffee-glass-nav-sample) > button svg {
+  width: var(--coffee-nav-icon-size,var(--coffee-nav-glyph-size));
+  height: var(--coffee-nav-icon-size,var(--coffee-nav-glyph-size));
+  stroke-width: 1.8;
+  color: var(--coffee-nav-icon-color,var(--coffee-nav-ink)) !important;
+}
+:is(#mobile-nav .mobilebar,#coffee-account-page .coffee-account-nav,.coffee-sheet-nav,.cq-map-dialog .cq-map-bottom-nav,.coffee-activity-bottom-nav,.ul-stage .coffee-glass-nav-sample) > button:is(.current,[aria-current="page"]) {
+  color: var(--coffee-nav-selected-ink) !important;
+}
+:is(#mobile-nav .mobilebar,#coffee-account-page .coffee-account-nav,.coffee-sheet-nav,.cq-map-dialog .cq-map-bottom-nav,.coffee-activity-bottom-nav,.ul-stage .coffee-glass-nav-sample) > button:is(.current,[aria-current="page"]) svg {
+  color: var(--coffee-nav-selected-ink) !important;
+}
+:is(#mobile-nav .mobilebar,#coffee-account-page .coffee-account-nav,.coffee-sheet-nav,.cq-map-dialog .cq-map-bottom-nav,.coffee-activity-bottom-nav,.ul-stage .coffee-glass-nav-sample) > button:hover:not(:disabled) { filter: brightness(.96); }
+:is(#mobile-nav .mobilebar,#coffee-account-page .coffee-account-nav,.coffee-sheet-nav,.cq-map-dialog .cq-map-bottom-nav,.coffee-activity-bottom-nav,.ul-stage .coffee-glass-nav-sample) > button:focus-visible {
+  outline: 2px solid var(--coffee-nav-selected-bg);
+  outline-offset: -3px;
+}
+:is(#mobile-nav .mobilebar,#coffee-account-page .coffee-account-nav,.coffee-sheet-nav,.cq-map-dialog .cq-map-bottom-nav,.coffee-activity-bottom-nav,.ul-stage .coffee-glass-nav-sample) > button:disabled { opacity: .5; cursor: default; }
+
+/* One measured indicator follows the active category without changing button geometry. */
+body:not(.builder-editing) .menu-layout .category-rail .filters { position: relative; isolation: isolate; }
+body:not(.builder-editing) .menu-layout .category-rail .filters.category-indicator-ready::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: var(--category-indicator-width,0px);
+  height: var(--category-indicator-height,0px);
+  border-radius: 12px;
+  background: var(--coffee-category-selected-bg);
+  pointer-events: none;
+  transform: translate3d(var(--category-indicator-x,0px),var(--category-indicator-y,0px),0);
+  transition: transform var(--coffee-nav-slide), width var(--coffee-nav-slide), height var(--coffee-nav-slide);
+}
+body:not(.builder-editing) .menu-layout .category-rail .filters > button { position: relative; z-index: 1; }
+body:not(.builder-editing) .menu-layout .category-rail .filters.category-indicator-ready > button.active {
+  background: transparent !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.builder-editing) .menu-layout .category-rail .filters.category-indicator-ready::before { transition: none; }
+}

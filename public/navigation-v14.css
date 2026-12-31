@@ -1,0 +1,125 @@
+/* Load after home-layout.css. Scoped to the assembled customer view, not editor. */
+body:not(.builder-editing) .builder-block[data-module-id="modes"] {
+  margin-top: 4px;
+}
+body:not(.builder-editing) .category-rail {
+  top: 12px;
+  max-height: calc(100dvh - 82px);
+}
+.category-rail .category-label {
+  max-width: 6em;
+  overflow-wrap: anywhere;
+}
+body:not(.builder-editing) .category-content .sticky-subcategories {
+  position: sticky;
+  top: 12px;
+  z-index: 8;
+  background: var(--paper, #f7f4e9);
+  border: 1px solid #e4ddce;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 5px 16px #5c3c1510;
+}
+.category-content .sticky-subcategories .subfilters {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scroll-padding-inline: 8px;
+  padding: 2px 1px 5px;
+  gap: 6px;
+}
+.category-content .sticky-subcategories .subfilters button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 38px;
+  font-size: 12px;
+  padding: 7px 12px;
+}
+.category-content [data-module-id="products"] {
+  scroll-margin-top: 88px;
+}
+@container restaurant (max-width:600px) {
+  body:not(.builder-editing) .hero-carousel .hero-slide {
+    height: clamp(300px, calc(100svh - 270px), 650px);
+  }
+  body:not(.builder-editing) .builder-block[data-module-id="modes"] {
+    margin-inline: 8px;
+    margin-bottom: 12px;
+  }
+  .category-content .sticky-subcategories {
+    padding: 6px;
+    border-radius: 10px;
+  }
+  .category-content .sticky-subcategories .subfilters button {
+    font-size: 11px;
+    padding-inline: 10px;
+    min-height: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-content .subfilters { scroll-behavior: auto; }
+}
+
+/* Omit the menu introduction in the customer view without changing stored content. */
+body:not(.builder-editing) [data-module-id="menu_heading"] {
+  display: none;
+}
+/* Keep menu chips below the persistent bottom actions, including the cart row. */
+:root {
+  --restaurant-bottom-clearance: calc(68px + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: var(--restaurant-bottom-clearance);
+}
+:root:has(#mobile-nav .nav-cart) {
+  --restaurant-bottom-clearance: calc(124px + env(safe-area-inset-bottom, 0px));
+}
+#board {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+}
+#mobile-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  isolation: isolate;
+  background: var(--paper, #f7f4e9);
+  box-shadow: 0 -3px 12px #372e1512;
+  pointer-events: auto;
+}
+#mobile-nav .mobilebar {
+  background: var(--paper, #f7f4e9);
+}
+body:not(.builder-editing) .category-rail {
+  max-height: calc(100dvh - var(--restaurant-bottom-clearance) - 24px);
+  scroll-padding-block: 8px 16px;
+}
+#board button,
+#board input,
+.category-content .food,
+.category-content [data-module-id="products"] {
+  scroll-margin-bottom: var(--restaurant-bottom-clearance);
+}
+
+/* Meet the category rail edge without a floating white gap. */
+body:not(.builder-editing) .category-content .sticky-subcategories{margin-top:0;border-radius:0 12px 12px 0;border-left:0;box-shadow:none;}
+/* A slimmer left category rail leaves more room for the food photos. */
+@container restaurant (max-width:600px){
+ .wrap.work-area{padding-inline:6px;}
+ .menu-layout{grid-template-columns:56px minmax(0,1fr);gap:7px;}
+ body:not(.builder-editing) .category-rail{padding:2px;border-radius:12px;scrollbar-width:none;}
+ body:not(.builder-editing) .category-rail::-webkit-scrollbar{display:none;}
+ .category-rail .filters button{padding-inline:2px;}
+}
+/* Bridge only the subcategory strip across the mobile grid gap. */
+@container restaurant (max-width:600px){
+ body:not(.builder-editing) .category-content .sticky-subcategories{
+  margin-left:-7px;
+  width:calc(100% + 7px);
+ }
+}
+
+/* Hide scrollbars without disabling wheel, touch or keyboard scrolling. */
+.category-rail,.category-content,.filters,.subfilters{scrollbar-width:none;-ms-overflow-style:none}
+.category-rail::-webkit-scrollbar,.category-content::-webkit-scrollbar,.filters::-webkit-scrollbar,.subfilters::-webkit-scrollbar{display:none}

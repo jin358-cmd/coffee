@@ -1,0 +1,12 @@
+.git
+.github
+.env*
+.dev.vars*
+node_modules
+api/
+cloudflare-worker.mjs
+wrangler.jsonc
+vercel.json
+*.md
+*.zip
+voice/acceptance-cases.json
