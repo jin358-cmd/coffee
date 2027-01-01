@@ -10,7 +10,7 @@ window.menuArt=name=>{
  const path=name.replace(/^\.?\/?art\//,'');
  return window.EMBED_ART?.[path]||('./art/'+path);
 };
-const coffeeRelease='1.1.328';
+const coffeeRelease='1.1.329';
 const drinkToppings=window.CoffeeDrinkToppings;
 const defaults={name:'嘉恩咖啡',layout:'cards',view:'auto',modules:['hero','modes','menu'],showHero:true,showModes:true};
 const storageKey=window.RESTAURANT_STORAGE_KEY;
@@ -31,6 +31,20 @@ if(customerRelease){
  localEditorial=merchantCloudRelease?null:Object.fromEntries(fields.map(key=>[key,state[key]]));
  state={...state,...editorial,tpl:{...defaults,...editorial.tpl},
   merchantAdmin:{...state.merchantAdmin,...editorial.merchantAdmin}};
+}
+// A private local draft is never injected into a customer page. Only restore a
+// pending editor snapshot into a server-authorized merchant entry at its base revision.
+if(!customerPreview&&merchantCloudRelease&&window.COFFEE_MERCHANT_CLOUD_DRAFT&&location.hash.startsWith('#merchant/')){
+ try{
+  const pending=JSON.parse(localStorage.getItem('jiaen-coffee.merchant-pending-draft.v1')||'null');
+  const revision=window.COFFEE_MERCHANT_CLOUD_DRAFT.revision;
+  if(pending?.data&&typeof pending.baseline==='string'&&pending.revision===revision){
+   const {carousel,...draft}=pending.data;
+   state={...state,...draft,tpl:{...defaults,...draft.tpl},merchantAdmin:{...state.merchantAdmin,...draft.merchantAdmin}};
+   window.COFFEE_MERCHANT_RELEASE={...merchantCloudRelease,...pending.data};
+   window.COFFEE_RESTORED_PENDING_DRAFT=pending;
+  }else if(pending?.data)window.COFFEE_PENDING_DRAFT_CONFLICT=true;
+ }catch{}
 }
 // The fixed Stage's customer entry controls what modes are available in this tab.
 // The fixed Stage sets RESTAURANT_PREVIEW for payment simulation; paths and origin alone scope this entry.
@@ -257,7 +271,7 @@ state.cart=state.cart.filter(c=>{
  if(p.bundlePeople&&optionName(c)==='內容待定')c.option=p.bundlePeople+' 人份';
  return window.getDishPrice(p,p.options.find(o=>o.name===optionName(c)))!==null;
 });
-function save(){if(customerPreview)return true;try{localStorage.setItem(storageKey,JSON.stringify(localEditorial?{...state,...localEditorial}:state));return true;}catch{persistent=false;return false;}}
+function save(){if(customerPreview)return true;try{localStorage.setItem(storageKey,JSON.stringify(localEditorial?{...state,...localEditorial}:state));window.CoffeePersistMerchantDraft?.();return true;}catch{persistent=false;return false;}}
 function deliveryRecipient(value){
  if(!value||typeof value.name!=='string'||typeof value.phone!=='string'||typeof value.address!=='string')return null;
  const name=value.name.trim(),phone=value.phone.trim(),address=value.address.trim();

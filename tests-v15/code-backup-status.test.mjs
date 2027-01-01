@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {backupStatus,handleCodeBackupStatus} from '../code-backup-status.mjs';
 import {checkDriveFile,syncDrive} from '../scripts/sync-code-version.mjs';
 
-const folderId='folder_test_12345',fileId='file_test_123456',commit='a'.repeat(40),date='2027-01-01T00:00:00Z',version='1.1.328';
+const folderId='folder_test_12345',fileId='file_test_123456',commit='a'.repeat(40),date='2027-01-01T00:00:00Z',version='1.1.329';
 const bytes=Buffer.from('synthetic archived source');
 const hash=createHash('sha256').update(bytes).digest('hex');
 const name='嘉恩咖啡-v'+version+'-原始碼備份.zip';
@@ -15,7 +15,7 @@ const env=r=>({COFFEE_CODE_BACKUP_FOLDER_ID:folderId,COFFEE_CODE_BACKUP_RECEIPT:
 
 test('unconfigured, partial, wrong version, and valid historical receipt are distinct',()=>{
  assert.equal(backupStatus({},version).state,'unconfigured');
- assert.equal(backupStatus(env(receipt),'1.1.329').state,'version_mismatch');
+ assert.equal(backupStatus(env(receipt),'1.1.330').state,'version_mismatch');
  const result=backupStatus(env(receipt),version);
  assert.equal(result.state,'verified_at_receipt');
  assert.equal(result.drive.fileUrl,'https://drive.google.com/file/d/'+fileId+'/view');

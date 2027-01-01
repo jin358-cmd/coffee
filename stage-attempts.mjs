@@ -120,7 +120,7 @@ export class ChaoxiStageAttempts extends DurableObject {
  createStageWalletSim(actor,idem,value){
   return this.store.transactionSync(()=>{
    const now=Date.now();
-   this.sql.exec('DELETE FROM stage_wallet_test_orders WHERE created_at<=?',now-ORDER_TTL_MS);
+   // Preserve existing test receipts. Capacity exhaustion is explicit, never a hidden purge.
    const prior=this.sql.exec('SELECT * FROM stage_wallet_test_orders WHERE actor=? AND idem=?',actor,idem).toArray()[0];
    if(prior)return prior.request_digest!==value.requestDigest?{conflict:true}:{order:this.#walletRow(prior),replayed:true};
    if(this.sql.exec('SELECT COUNT(*) AS n FROM stage_wallet_test_orders').one().n>=ORDER_NAMESPACE_CAP||
@@ -394,7 +394,7 @@ export class ChaoxiStageAttempts extends DurableObject {
  createStageCash(actor,idem,value){
   return this.store.transactionSync(()=>{
    const now=Date.now();
-   this.sql.exec('DELETE FROM stage_cash_test_orders WHERE created_at<=?',now-ORDER_TTL_MS);
+   // Preserve existing test receipts. Archive reads still include older records.
    const prior=this.sql.exec('SELECT * FROM stage_cash_test_orders WHERE actor=? AND idem=?',actor,idem).toArray()[0];
    if(prior)return prior.request_digest!==value.requestDigest?{conflict:true}:{order:this.#cashRow(prior),replayed:true};
    if(this.sql.exec('SELECT COUNT(*) n FROM stage_cash_test_orders').one().n>=ORDER_NAMESPACE_CAP||

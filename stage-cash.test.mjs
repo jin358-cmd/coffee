@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {ChaoxiStageAttempts} from './stage-attempts.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {stageCash} from './stage-cash.mjs';
+import './public/coffee-offline-queue.js';
 test('Stage cash creates pending, verifies exact ownership and confirms once',async()=>{
  const db=new DatabaseSync(':memory:');
  try{
@@ -51,5 +52,24 @@ test('Stage cash creates pending, verifies exact ownership and confirms once',as
  db.exec('UPDATE stage_cash_test_orders SET created_at=0');
  assert.deepEqual((await(await r(p,{headers:{cookie}})).json()).orders,[]);
  assert.equal((await post(p+'/confirm',{orderId:order.orderId})).status,404);
+ const oldCount=db.prepare('SELECT COUNT(*) n FROM stage_cash_test_orders').get().n;
+ const storageMap=new Map();const storage={get length(){return storageMap.size},key:i=>[...storageMap.keys()][i],getItem:k=>storageMap.get(k)??null,setItem:(k,v)=>storageMap.set(k,String(v))};
+ const id='12345678-1234-4234-8234-123456789abc',queuedPayload={...data,idempotencyKey:id};
+ let attempts=0,time=Date.now(),available=false;
+ const actions={initialize:async()=>{if(!available)throw Error('503');const response=await r(p,{headers:{cookie}});return response.json();},
+  submit:async payload=>{const response=await post(p,payload);assert.ok(response.ok);const result=await response.json();attempts++;if(attempts===1)throw Error('response lost');return result;},
+  verify:(result,payload)=>result.order?.amount===payload.expectedAmount&&result.order.status==='counter_pending'};
+ const make=()=>globalThis.CoffeeOfflineCashQueue.create({storage,now:()=>time});
+ let queue=make();queue.enqueue({id,payload:queuedPayload,fingerprint:'synthetic-order',carrier:'',auto:true});
+ assert.equal((await queue.run(id,actions)).state,'pending');
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM stage_cash_test_orders').get().n,oldCount);
+ queue=make();available=true;time+=60000;assert.equal((await queue.run(id,actions)).state,'pending');
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM stage_cash_test_orders').get().n,oldCount+1);
+ queue=make();time+=60000;const verified=await queue.run(id,actions);assert.equal(verified.state,'synced');
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM stage_cash_test_orders').get().n,oldCount+1);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM stage_cash_test_orders WHERE created_at=0').get().n,1);
+ assert.equal(db.prepare("SELECT COUNT(*) n FROM stage_cash_test_orders WHERE idem=? AND status='counter_pending'").get(id).n,1);
+ assert.equal((await(await r(p,{headers:{cookie}})).json()).orders.filter(item=>item.orderId===verified.order.orderId).length,1);
+
  }finally{db.close();}
 });

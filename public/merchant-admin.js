@@ -56,23 +56,48 @@ function create(ctx){
    lines:(Array.isArray(order.lines)?order.lines:[]).slice(0,50).map(line=>({name:String(line.name||line.id||'商品').slice(0,100),qty:Math.max(1,Math.min(999,Math.round(Number(line.qty)||1))),unitCents:Math.max(0,Math.min(100000000,Number.isSafeInteger(line.unitCents)?line.unitCents:Math.round((Number(line.price)||0)*100)))})),
    refunds:normalized.refundedCents>0?[{state:'approved',amountCents:normalized.refundedCents}]:[],simulation:true};
  };
+ let reportSyncTask=null,reportSyncTimer=null,reportSyncFailures=0,reportNextAttempt=0;
  async function syncReportLocalOrders(){
-  if(!reportDeviceId)throw Error('此瀏覽器無法保存同步識別碼。');
-  const endpoint='/api/payments/report-local-orders',headers={'X-Merchant-Store':merchantStore};
-  const orders=(state.orders||[]).map(localReportOrder).filter(Boolean);
-  const fingerprint=JSON.stringify(orders);
-  if(fingerprint!==reportUploadFingerprint){
-   for(let offset=0;offset<orders.length;offset+=100){
-    const upload=await fetch(endpoint,{method:'PUT',credentials:'same-origin',cache:'no-store',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({device:reportDeviceId,orders:orders.slice(offset,offset+100)})});
-    if(!upload.ok)throw Error('本機訂單同步失敗，請重新讀取。');
+  if(reportSyncTask)return reportSyncTask;
+  const pending=(async()=>{
+   if(!reportDeviceId)throw Error('此瀏覽器無法保存同步識別碼。');
+   const endpoint='/api/payments/report-local-orders',headers={'X-Merchant-Store':merchantStore};
+   const orders=(state.orders||[]).map(localReportOrder).filter(Boolean);
+   const fingerprint=JSON.stringify(orders);
+   if(fingerprint!==reportUploadFingerprint){
+    for(let offset=0;offset<orders.length;offset+=100){
+     const upload=await fetch(endpoint,{method:'PUT',credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(12000),headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({device:reportDeviceId,orders:orders.slice(offset,offset+100)})});
+     if(!upload.ok){if([401,403].includes(upload.status))global.CoffeeMerchantSession?.invalidate(merchantStore);throw Error('本機訂單同步失敗，原始資料保留。');}
+    }
    }
+   const response=await fetch(endpoint,{credentials:'same-origin',cache:'no-store',headers,signal:AbortSignal.timeout(12000)});
+   if(!response.ok){if([401,403].includes(response.status))global.CoffeeMerchantSession?.invalidate(merchantStore);throw Error('跨裝置本機訂單暫時無法讀取。');}
+   const data=await response.json();if(!Array.isArray(data.orders))throw Error('跨裝置訂單資料格式錯誤。');
+   const remote=new Map(data.orders.map(row=>[row.id,row]));
+   const canonical=row=>JSON.stringify({id:row.id,time:row.time,totalCents:row.totalCents,status:row.status,mode:row.mode,method:row.method,lines:row.lines.map(({name,qty,unitCents})=>({name,qty,unitCents})),refunds:row.refunds.map(({state,amountCents})=>({state,amountCents})),simulation:true});
+   if(orders.some(row=>!remote.has(row.id)||canonical(remote.get(row.id))!==canonical(row)))throw Error('部分本機訂單尚未讀回，原始資料保留。');
    reportUploadFingerprint=fingerprint;
-  }
-  const response=await fetch(endpoint,{credentials:'same-origin',cache:'no-store',headers});
-  if(!response.ok)throw Error('跨裝置本機訂單暫時無法讀取。');
-  const data=await response.json();if(!Array.isArray(data.orders))throw Error('跨裝置訂單資料格式錯誤。');
-  return data.orders;
+   return data.orders;
+  })();
+  reportSyncTask=pending;
+  try{return await pending;}finally{if(reportSyncTask===pending)reportSyncTask=null;}
  }
+ function scheduleReportSync(delay=30000){
+  clearTimeout(reportSyncTimer);
+  if(!state.orders?.length)return;
+  reportSyncTimer=setTimeout(async()=>{
+   if(document.hidden||global.navigator?.onLine===false||!global.CoffeeMerchantSession?.authenticated(merchantStore)||Date.now()<reportNextAttempt){scheduleReportSync(60000);return;}
+   const rows=(state.orders||[]).map(localReportOrder).filter(Boolean);
+   if(JSON.stringify(rows)===reportUploadFingerprint){scheduleReportSync();return;}
+   try{await syncReportLocalOrders();reportSyncFailures=0;reportNextAttempt=0;}
+   catch{reportSyncFailures++;reportNextAttempt=Date.now()+Math.min(300000,30000*2**Math.min(reportSyncFailures,4));}
+   scheduleReportSync();
+  },delay);
+ }
+ global.addEventListener('online',()=>scheduleReportSync(1000));
+ global.addEventListener('coffee-local-order-saved',()=>scheduleReportSync(1000));
+ global.addEventListener('focus',()=>scheduleReportSync(1000));
+ global.addEventListener('merchant-session-change',event=>{if(event.detail?.authenticated)scheduleReportSync(1000);});
  let deliveryTab='incoming',deliveryDate='',deliveryClock;
  let kitchenView='production';
  const deliveryCalendar=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Taipei'});
@@ -2980,6 +3005,7 @@ function create(ctx){
   });
  }
  const restoreHash=()=>{const next=routeFromHash();if(next&&(Object.hasOwn(renderers,next)||stageDashboard&&Object.hasOwn(cashTargets,next)))open(next,false);};setTimeout(restoreHash,0);
+ scheduleReportSync();
  return {open,close,isOpen:()=>opened,refresh:draw,syncLocalReportOrders:syncReportLocalOrders};
 }
 global.ChaoxiMerchantAdmin=Object.freeze({create});

@@ -120,8 +120,8 @@
     }
     function availabilityIssue(lines) { if(!window.merchantAdmin)return '';const shop=window.merchantAdmin.canOrder(null,state.mode);if(!shop.ok)return shop.error;for(const l of lines){const check=window.merchantAdmin.canOrder(l.id,state.mode);if(!check.ok)return check.error;}return ''; }
     function validPrices(lines) { return (!window.merchantAdmin||window.merchantAdmin.canOrder(null,state.mode).ok)&&lines.length===state.cart.length&&lines.every(l=>(!window.merchantAdmin||window.merchantAdmin.canOrder(l.id,state.mode).ok)&&Number.isSafeInteger(l.price)&&l.price>0&&Number.isSafeInteger(l.qty)&&l.qty>0&&l.qty<=99&&(!menu.find(p=>p.id===l.id)?.skewer||window.RestoSkewers.canAdd(menu.find(p=>p.id===l.id),{name:l.option},l.qty,menu))); }
-    const checkoutCartMarker=()=>JSON.stringify([state.mode,state.cart,state.mode==='dinein'&&assignedTable()?
-      {...state.checkoutDraft,table:tableCode()}:state.checkoutDraft]);
+    const checkoutCartMarker=()=>{const {cashQueueId,...draft}=state.checkoutDraft||{};return JSON.stringify([state.mode,state.cart,state.mode==='dinein'&&assignedTable()?
+      {...draft,table:tableCode()}:draft]);};
     function cartTotal(lines) { return lines.reduce((sum, l) => sum + l.price * l.qty, 0); }
     function amountList(label, value) {
       return '<div class="ord-pair"><span>' + label + '</span><strong>' + value + '</strong></div>';
@@ -401,6 +401,46 @@
       if(node)node.textContent=message;
     }
     const stageCashUrl='/api/payments/cash';
+    let cashOutbox=null;
+    try{if(stageSite&&window.CoffeeOfflineCashQueue)cashOutbox=window.CoffeeOfflineCashQueue.create({storage:localStorage,locks:navigator.locks});}catch{}
+    let cashOutboxTimer=null,cashOutboxRunning=false;
+    function outboxActions(){
+     return {initialize:()=>cashApi(),submit:payload=>cashApi('','POST',payload),verify:(result,payload)=>validCashOrder(result?.order)&&result.order.amount===payload.expectedAmount&&sameFulfillment(result.order,payload)};
+    }
+    function outboxMarkup(merchant=false){
+     if(!cashOutbox)return '<p role="status">本機保存功能目前不可用，尚未確認待同步筆數。</p>';
+     let records;try{records=cashOutbox.list();}catch{return '<p role="status">無法讀取本機待同步訂單，請勿清除儲存空間。</p>';}
+     const scoped=records.filter(row=>merchant||!(linkedTable||state.mode==='dinein')||row.payload.fulfillment?.mode==='dinein'&&row.payload.fulfillment.table===tableCode());
+     const rows=scoped.filter(row=>row.state!=='synced'),confirmed=scoped.filter(row=>row.state==='synced');
+     const receipts=confirmed.length?'<details><summary>本機已核對雲端憑據（'+confirmed.length+' 筆，僅備查，不重複計入報表）</summary>'+confirmed.map(row=>'<p>'+safe(row.order.orderId)+' · '+money(row.order.amount)+' · '+dateText(row.syncedAt)+'</p>').join('')+'</details>':'';
+     if(!rows.length)return '<p class="ord-muted">本機現金待同步：0 筆</p>'+receipts;
+     return '<section aria-label="本機待同步訂單"><h3>本機待同步／待確認（'+rows.length+' 筆）</h3><p class="ord-muted">僅此裝置可見；未驗證雲端收款。恢復後將安全續傳。</p>'+
+      rows.map(row=>'<details><summary>'+safe(row.id.slice(0,8))+' · '+money(row.payload.expectedAmount)+' · '+(row.state==='review'?'待人工核對':'本機已儲存')+'</summary><p>'+dateText(row.createdAt)+'</p><p>'+row.payload.items.map(i=>safe(menu.find(p=>p.id===i.id)?.name||i.id)+' × '+safe(i.quantity)).join('、')+'</p></details>').join('')+'</section>'+receipts;
+    }
+    function refreshOutboxView(){
+     for(const el of document.querySelectorAll('[data-cash-outbox]'))el.innerHTML=outboxMarkup(el.hasAttribute('data-merchant'));
+    }
+    function scheduleCashOutbox(delay=30000){
+     clearTimeout(cashOutboxTimer);
+     try{if(!cashOutbox||!cashOutbox.list().some(row=>row.state==='pending'&&row.auto))return;}catch{return;}
+     cashOutboxTimer=setTimeout(()=>void drainCashOutbox(),delay);
+    }
+    async function drainCashOutbox(){
+     if(!cashOutbox||cashOutboxRunning||cashRunning||navigator.onLine===false||document.hidden){scheduleCashOutbox(60000);return;}
+     let next;try{next=cashOutbox.ready();}catch{return;}if(!next){scheduleCashOutbox();return;}
+     cashOutboxRunning=true;
+     try{
+      const row=await cashOutbox.run(next.id,outboxActions());
+      if(row?.state==='synced'){rememberOrderCarrier('cash',row.order.orderId,row.carrier);toast('本機現金訂單已同步並讀回');}
+     }catch{toast('本機待同步訂單尚未核對，請保留此裝置資料。');}
+     finally{cashOutboxRunning=false;refreshOutboxView();scheduleCashOutbox();}
+    }
+    if(cashOutbox){
+     window.addEventListener('online',()=>scheduleCashOutbox(1000));
+     window.addEventListener('focus',()=>scheduleCashOutbox(1000));
+     document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleCashOutbox(1000);});
+     scheduleCashOutbox(1000);
+    }
     let cashRunning=false,cashRetry=null,cashPanelGeneration=0,cashStatusTimer,cashPanelTimer,couponLoading=false;
     const merchantSession = () => window.CoffeeMerchantSession;
     const merchantSignedIn = () => merchantSession()?.authenticated(merchantStore)===true;
@@ -411,8 +451,8 @@
     async function cashApi(path='',method='GET',data){
       const response=await fetch(stageCashUrl+path,{method,cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(8000),
         ...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})});
-      let body;try{body=await response.json();}catch{throw Error('cash_unavailable');}
-      if(!response.ok||body.stage!==true)throw Error(body.error||'cash_unavailable');
+      let body;try{body=await response.json();}catch{const error=Error('cash_unavailable');error.retryable=response.status===429||response.status>=500;throw error;}
+      if(!response.ok||body.stage!==true){const error=Error(body.error||'cash_unavailable');error.retryable=response.status===429||response.status>=500;throw error;}
       return body;
     }
     async function cashManagementApi(path='',method='GET',data){
@@ -501,22 +541,40 @@
       const fingerprint=()=>checkoutCartMarker()+'|'+JSON.stringify(selectedCoupon()??null);
       const items=stageCartItems(lines,true),cartFingerprint=fingerprint(),total=cartTotal(lines)-(coupon?.noteIndex===undefined?coupon?.discount||0:0),fulfillment=cashFulfillment();
       if(items.some(item=>item.quantity>99)){cashNotice('同規格最多 99 份。');return;}
-      if(cashRetry?.cart!==cartFingerprint)cashRetry={cart:cartFingerprint,key:crypto.randomUUID(),carrier:invoiceCarrier()};
+      if(cashRetry?.cart!==cartFingerprint){
+       const savedKey=state.checkoutDraft?.cashQueueId;
+       const saved=cashOutbox?.read(savedKey);
+       const reuse=saved?.fingerprint===cartFingerprint;
+       cashRetry={cart:cartFingerprint,key:reuse?savedKey:crypto.randomUUID(),carrier:invoiceCarrier()};
+      }
       cashRunning=true;
       const pressed=document.getElementById('ord-stage-cash-button');if(pressed)pressed.disabled=true;
       cashNotice('正在建立測試現金訂單…');
       try{
-        await cashApi();
-        if(!inCheckout||!document.getElementById('ord-stage-cash-message')||fingerprint()!==cartFingerprint)return;
-        const {order}=await cashApi('','POST',{items,expectedAmount:total,idempotencyKey:cashRetry.key,...fulfillment,...(note?{note}:{}),
-          ...(coupon?{couponCode:coupon.code}:{}),...(coupon?.noteIndex!==undefined?{couponNoteItem:coupon.noteIndex}:{})});
-        if(!validCashOrder(order)||order.amount!==total||!sameFulfillment(order,fulfillment))throw Error('cash_amount_not_verified');
-        rememberOrderCarrier('cash',order.orderId,cashRetry?.carrier);
+        const payload={items,expectedAmount:total,idempotencyKey:cashRetry.key,...fulfillment,...(note?{note}:{}),
+          ...(coupon?{couponCode:coupon.code}:{}),...(coupon?.noteIndex!==undefined?{couponNoteItem:coupon.noteIndex}:{})};
+        if(!cashOutbox)throw Error('local_storage_unavailable');
+        state.checkoutDraft.cashQueueId=cashRetry.key;
+        if(save()===false)throw Error('local_storage_unavailable');
+        cashOutbox.enqueue({id:cashRetry.key,payload,fingerprint:cartFingerprint,carrier:cashRetry.carrier,auto:!coupon});
+        const queued=await cashOutbox.run(cashRetry.key,outboxActions());
+        if(!queued)throw Error('local_storage_unavailable');
+        if(queued.state==='review')throw Error(queued.reason||'cash_review_required');
         if(inCheckout&&document.getElementById('ord-stage-cash-message')&&fingerprint()===cartFingerprint){
-          window.CoffeeCoupons?.clearCheckoutSelection();state.cart.length=0;state.checkoutDraft={};cashRetry=null;redraw();showCashReceipt(order);
+          const previousCart=state.cart.slice(),previousDraft={...state.checkoutDraft};
+          if(queued.state==='synced')rememberOrderCarrier('cash',queued.order.orderId,cashRetry?.carrier);
+          state.cart.length=0;state.checkoutDraft={};
+          if(save()===false){state.cart.push(...previousCart);state.checkoutDraft=previousDraft;throw Error('local_storage_unavailable');}
+          window.CoffeeCoupons?.clearCheckoutSelection();cashRetry=null;render();
+          if(queued.state==='synced')showCashReceipt(queued.order);
+          else {
+           inCheckout=false;
+           openSheet(head('LOCAL PENDING','本機已保存現金測試訂單')+'<div class="ord-body"><p role="status">雲端暫時不可用。本機已寫入待同步佇列，並非收款證明。</p>'+amountList('本機編號',safe(queued.id))+amountList('待收款金額',money(total))+'<p>恢復後使用原交易識別碼續傳，核對成功才顯示已同步。</p>'+paymentReturn()+'</div>');
+          }
         }
+        scheduleCashOutbox();
       }catch(error){
-        cashNotice(error.message==='coupon_unavailable'?'優惠券無法用於此訂單。請確認券的期限與適用門店，或取消使用後再送單。':error.message==='cash_amount_not_verified'?'伺服器金額與畫面不同，未清空購物袋。請先到管理端檢查。':'未確認建立測試單，購物袋保留。可再次按同一按鈕查收建立結果。');
+        cashNotice(error.message==='local_storage_unavailable'?'本機儲存無法確認，購物袋保留，請勿重複建立訂單。':error.message==='coupon_unavailable'?'優惠券無法用於此訂單。請確認券的期限與適用門店，或取消使用後再送單。':error.message==='cash_amount_not_verified'?'伺服器金額與畫面不同，未清空購物袋。請先到管理端檢查。':'未確認建立測試單，購物袋保留。可再次按同一按鈕查收建立結果。');
       }finally{
         cashRunning=false;
         const button=document.getElementById('ord-stage-cash-button');
@@ -1400,20 +1458,22 @@
     const brandStyles=Object.freeze({cash:['cash','現'],apple_pay:['apple','A'],wechat_pay:['wechat','微'],line_pay:['line','L'],taiwan_pay:['taiwan','台'],jkopay:['jkopay','街'],twqr:['twqr','QR']});
     const moduleLogoText=Object.freeze({sinopac_google:'G Pay',sinopac_samsung:'SAMSUNG Pay',sinopac_jko:'街口支付',sinopac_px:'全支付',sinopac_ipass:'iPASS MONEY',sinopac_plus:'全盈+PAY',sinopac_easy:'悠遊付',sinopac_card:'VISA',sinopac_cup:'銀聯'});
     const stageVisibilitySignal='chaoxi.stage.simulation-visibility.updated';
-    let stageVisibility=null,sinopacQuickResults={},visibilityRead=null,providerAvailabilityRead=null,visibilitySaving=false,visibilityMessage='';
+    let stageVisibility=null,visibilityOffline=false,sinopacQuickResults={},visibilityRead=null,providerAvailabilityRead=null,visibilitySaving=false,visibilityMessage='';
     function stageBrand(id){
       if(id==='cash')return '<span class="ord-brand cash" aria-hidden="true">現</span>';
       const logoClass={apple_pay:'apple',line_pay:'line',twqr:'twqr',sinopac_jko:'jko',sinopac_px:'px',sinopac_ipass:'ipass',sinopac_plus:'plus',sinopac_easy:'easy',jkopay:'jko',taiwan_pay:'taiwan'}[id];
       return '<span class="ord-payment-logo '+(logoClass?'ord-payment-logo-'+logoClass:'ord-payment-logo-'+id)+'" aria-hidden="true">'+(logoClass?'':safe(moduleLogoText[id]||brandStyles[id]?.[1]||'支付'))+'</span>';
     }
     function canShowStageSimulation(id){return stageVisibility?.[id]===true;}
+    const cashVisibilityKey='jiaen-coffee.cash-visibility.last-confirmed.v1';
     async function requestStageVisibility(method='GET',data){
       const response=await fetch(stageVisibilityUrl,{method,cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(8000),
         ...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})});
-      if(!response.ok)throw Error();
+      if(!response.ok){const error=Error('visibility_unavailable');error.retryable=response.status===429||response.status>=500;throw error;}
       const body=await response.json(),result=body?.visibility;
       if(body?.stage!==true||!result||checkoutVisibilityIds.some(key=>typeof result[key]!=='boolean'))throw Error();
       sinopacQuickResults=body.sinopacResults??{};
+      try{localStorage.setItem(cashVisibilityKey,JSON.stringify({enabled:result.cash===true,at:Date.now()}));}catch{}
       return Object.fromEntries(Object.keys(stageSimulationMethods).map(key=>[key,result[key]===true]));
     }
     function checkoutBrand(label,x,y,width,height){
@@ -1462,7 +1522,7 @@
           const available=!Object.hasOwn(sinopacTestMethods,id)||sinopacCaps[id]===true;
           const visible=canShowStageSimulation(id);
           control.setAttribute('aria-checked',String(visible));
-          control.disabled=!stageVisibility||visibilitySaving||!available;
+          control.disabled=!stageVisibility||visibilityOffline||visibilitySaving||!available;
           control.closest('article')?.querySelector('small')?.replaceChildren(!available?'待串接 · 結帳隱藏':stageVisibility?(visible?'結帳顯示':'結帳隱藏'):'等待讀取設定');
         }
         const cathay=admin.querySelector('[data-cathay-pref]');
@@ -1518,17 +1578,23 @@
         renderVisibilityControls();
       });
       visibilityRead=(async()=>{
-        try{stageVisibility=await requestStageVisibility();visibilityMessage='';}
-        catch{visibilityMessage='無法讀取支付顯示設定，請重新讀取。';}
+        try{stageVisibility=await requestStageVisibility();visibilityOffline=false;visibilityMessage='';}
+        catch(error){
+         stageVisibility=null;visibilityOffline=true;
+         let saved;try{saved=JSON.parse(localStorage.getItem(cashVisibilityKey)||'null');}catch{}
+         if(error?.retryable!==false&&saved?.enabled===true&&Number.isFinite(saved.at)){
+          stageVisibility={cash:true};visibilityMessage='雲端未就緒：使用上次確認的現金選項，本機保存未同步；電子支付暫停。';
+         }else visibilityMessage='無法讀取支付顯示設定，請重新讀取。';
+        }
         finally{visibilityRead=null;renderVisibilityControls();}
       })();
       return visibilityRead;
     }
     async function setStageVisibility(id,visible){
-      if(!stageSite||visibilitySaving||!stageVisibility||!Object.hasOwn(stageSimulationMethods,id)||typeof visible!=='boolean')return;
+      if(!stageSite||visibilityOffline||visibilitySaving||!stageVisibility||!Object.hasOwn(stageSimulationMethods,id)||typeof visible!=='boolean')return;
       visibilitySaving=true;visibilityMessage='正在儲存…';renderVisibilityControls();
       try{
-        stageVisibility=await requestStageVisibility('PATCH',{id,visible});
+        stageVisibility=await requestStageVisibility('PATCH',{id,visible});visibilityOffline=false;
         visibilityMessage='已儲存：'+stageSimulationMethods[id]+(stageVisibility[id]?'已顯示在結帳頁。':'已從結帳頁隱藏。');
         try{localStorage.setItem(stageVisibilitySignal,String(Date.now()));}catch{}
       }catch{visibilityMessage='設定未儲存，請重新讀取後再試。';}
@@ -1799,7 +1865,7 @@
         void window.CoffeeRewards?.loadIdentity().then(()=>{if(carrierNode.isConnected)carrierNode.innerHTML=checkoutCarrierRow();}).catch(()=>{});
         couponLoading=true;
         void loadStageVisibility().then(async()=>{
-          if(couponNode?.isConnected&&['dinein','pickup','delivery'].includes(state.mode)&&canShowStageSimulation('cash'))
+          if(!visibilityOffline&&couponNode?.isConnected&&['dinein','pickup','delivery'].includes(state.mode)&&canShowStageSimulation('cash'))
             await window.CoffeeCoupons?.mountCheckout(couponNode,merchantStore,cartTotal(lines),stageCartItems(lines).map(item=>{
               const dish=lines.find(line=>line.id===item.id&&line.option===item.option);
               return {id:item.id,option:item.option,label:(dish?.name??item.id)+' · '+[servingOption(item),window.CoffeeDrinkToppings?.servingLabel?.(item.serving),item.toppings?.join('、')].filter(Boolean).join(' · ')};
@@ -1807,7 +1873,7 @@
               const displayed=couponNode.closest('[data-payment-checkout]')?.querySelector('.ord-stage-amount strong');
               if(displayed)displayed.textContent=money(amount);
             },{autoSelect:withCoupon});
-        }).finally(()=>{if(couponNode?.isConnected)couponLoading=false;});
+        }).finally(()=>{couponLoading=false;});
         return;
       }
       const methods = Object.keys(payNames).filter(id=>!stageSite||id==='cash').map(id => '<button type="button" class="ord-method ' + (payChoice === id ? 'is-on' : '') + '" onclick="orders.choosePay(\'' + id + '\')" aria-label="' + safe(payNames[id]+'：'+payHints[id]) + '" aria-pressed="' + (payChoice === id) + '"><span class="ord-method-logo">' + checkoutLogo(id) + '</span><small>' + payHints[id] + '</small><i>' + (payChoice === id ? icon('check',14) : '') + '</i></button>').join('');
@@ -1882,10 +1948,12 @@
       if (delivery(order)) order.ship = { name:state.checkoutDraft.name, phone:state.checkoutDraft.phone, address:state.checkoutDraft.address };
       if(state.merchantAdmin?.feeConfig){try{order.feeSnapshot=window.ChaoxiAdminCore.feeSnapshot(state.merchantAdmin.feeConfig);}catch{toast('費率設定不正確，訂單未建立，請先檢查管理端設定');return;}}
       order.audit=[{at:new Date(time).toISOString(),type:'created',actor:'本機模擬點餐',from:null,to:order.status}];
+      const previousCart=state.cart.slice(),previousDraft={...state.checkoutDraft};
       state.orders.unshift(order);
       state.cart.length = 0;
-      state.checkoutDraft = {}; payOutcome='pending';
-      redraw(); detail(0, true);
+      state.checkoutDraft = {};
+      if(save()===false){state.orders.shift();state.cart.push(...previousCart);state.checkoutDraft=previousDraft;inCheckout=true;toast('本機資料未能寫入，購物袋保留，尚未建立訂單。');showPayment();return;}
+      payOutcome='pending';window.dispatchEvent(new CustomEvent('coffee-local-order-saved'));render(); detail(0, true);
       toast(order.status === 'pending' ? '已保存待確認的模擬訂單' : '已建立模擬訂單 #' + number);
     }
     function refreshOrderButton(handler){return '<button type="button" class="ord-btn secondary ord-refresh" onclick="'+handler+'" aria-label="重新讀取訂單" title="重新讀取訂單"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 5.65"/><path d="M20 4v7h-7"/></svg></button><span class="ord-refresh-status" data-order-refresh-status role="status" aria-live="polite"></span>';}
@@ -1894,6 +1962,7 @@
         return '<section class="ord-stage-history" aria-label="店內訂單"><h2>店內訂單</h2>'+
           (tableCode()?'<p>目前桌號 '+safe(formatDineInTable(tableCode()))+'</p>':'')+
           refreshOrderButton('orders.loadStageOrderHistory()')+
+          '<div data-cash-outbox>'+outboxMarkup(false)+'</div>'+
           '<div id="ord-customer-stage-history" aria-live="polite">正在讀取訂單…</div></section>';
       const id=merchant?'ord-merchant-stage-history':'ord-customer-stage-history';
       const title=dineInOnly?'內用訂單':deliveryOnly?'外送訂單':pickupOnly?'自取訂單':'訂單紀錄';
@@ -1904,11 +1973,12 @@
         '<label>付款狀態 <select data-history-status onchange="orders.loadStageOrderHistory(true)">'+[['counter_pending','櫃臺待收款'],['all','全部付款狀態'],['payment_pending','電子支付待確認'],['refunds','退款／退刷'],['payment_issues','付款異常／建單失敗'],['canceled','已取消／逾期']].map(([id,label])=>'<option value="'+id+'"'+(initialStatus===id?' selected':'')+'>'+label+'</option>').join('')+'</select></label>'+ 
         '<label>製餐／取餐進度 <select data-history-progress onchange="orders.loadStageOrderHistory(true)">'+[['all','全部進度'],['waiting_acceptance','等待接單'],['accepted','已接單'],['preparing','製餐中'],['ready','備餐完成'],['picked_up','已取餐']].map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('')+'</select></label>'+refreshOrderButton('orders.loadStageOrderHistory(true)')+'</div>':'';
       return '<section class="ord-stage-history'+(merchant?' ma-panel':'')+'" aria-label="'+title+'">'+
-        (merchant?(dineInOnly||deliveryOnly||pickupOnly?'<div class="ord-cash-heading"><h2>'+title+'</h2>'+refreshOrderButton('orders.loadStageOrderHistory(true)')+'</div>':''):'<h2>'+title+'</h2><p class="ord-muted">現金及站內模擬紀錄保留 30 天，支付商 Sandbox 紀錄保留 24 小時。</p>')+
+        (merchant?(dineInOnly||deliveryOnly||pickupOnly?'<div class="ord-cash-heading"><h2>'+title+'</h2>'+refreshOrderButton('orders.loadStageOrderHistory(true)')+'</div>':''):'<h2>'+title+'</h2><p class="ord-muted">現金及站內模擬近期查詢為 30 天；舊紀錄保留於店家歷史。支付商 Sandbox 紀錄保留 24 小時。</p>')+
         (merchant?'<p role="status"></p>':
           '<label>訂單日期 <select data-customer-order-date onchange="orders.loadStageOrderHistory()"><option value="all">全部</option><option value="today">今日</option></select></label> ')+
         (merchant?'':refreshOrderButton('orders.loadStageOrderHistory()'))+
         orderFilters+
+        '<div data-cash-outbox'+(merchant?' data-merchant':'')+'>'+outboxMarkup(merchant)+'</div>'+
         '<div id="'+id+'"'+(dineInOnly?' data-history-dine-in':deliveryOnly?' data-history-delivery':pickupOnly?' data-history-pickup':'')+' aria-live="polite">正在讀取訂單…</div></section>';
     }
     const electronicStates={line_pay_sandbox:linePayStates,sinopac_sandbox:sinopacStates,first_bank_sandbox:firstBankStates,
@@ -2037,6 +2107,7 @@
       },6000);
     }
     const stageHistoryReads=new WeakMap();
+    const lastHistory=new WeakMap();
     const stageHistoryTimers=new WeakMap();
     const stageHistoryMarkup=new WeakMap();
     const stageHistoryView=new WeakMap();
@@ -2047,10 +2118,10 @@
       const target=document.getElementById(merchant?'ord-merchant-stage-history':'ord-customer-stage-history');
       if(!target||target.closest('[hidden], dialog:not([open])'))return;
       clearTimeout(stageHistoryTimers.get(target));
-      const schedule=()=>stageHistoryTimers.set(target,setTimeout(()=>{
+      const schedule=(delay=15000)=>stageHistoryTimers.set(target,setTimeout(()=>{
         if(target.isConnected&&!target.closest('[hidden], dialog:not([open])'))void loadStageOrderHistory(merchant,{background:true});
-      },15000));
-      if(background&&document.hidden){schedule();return;}
+      },delay));
+      if(background&&(document.hidden||navigator.onLine===false)){schedule(60000);return;}
       const ticket={};stageHistoryReads.set(target,ticket);
       const refreshStatus=target.parentElement.querySelector('[data-order-refresh-status]');
       if(!background){
@@ -2083,7 +2154,16 @@
         },true);
       }
       const visit=dineIn?getDineInVisit?.():null;
-      const scopedRows=entries.flatMap(v=>v.status==='fulfilled'?v.value:[])
+      let cached=lastHistory.get(target);
+      if(!cached||cached.signedIn!==signedIn)cached={signedIn,groups:[],timestamps:[],failures:0};
+      const denied=signedIn&&entries[0].reason?.message==='cash_access_denied';
+      if(denied){cached.groups=[];cached.timestamps=[];}
+      else entries.forEach((r,index)=>{if(r.status==='fulfilled'){cached.groups[index]=r.value;cached.timestamps[index]=Date.now();}});
+      cached.failures=entries.some(r=>r.status==='rejected')?cached.failures+1:0;
+      lastHistory.set(target,cached);
+      const stale=entries.some((r,index)=>r.status==='rejected'&&cached.groups[index]);
+      const lastConfirmed=cached.timestamps.filter(Boolean).reduce((oldest,t)=>Math.min(oldest,t),Infinity);
+      const scopedRows=cached.groups.flatMap(v=>v||[])
         .filter(entry=>{
           if(merchant)return (!target.hasAttribute('data-history-dine-in')||entry.o.fulfillment?.mode==='dinein')&&
             (!target.hasAttribute('data-history-delivery')||entry.o.fulfillment?.mode==='delivery')&&
@@ -2107,7 +2187,7 @@
       if(authFailed)merchantSession()?.invalidate(merchantStore);
       const failed=entries.map((v,i)=>v.status==='rejected'?(signedIn?'全店':['現金','站內模擬','支付商 Sandbox'][i]):'').filter(Boolean);
       const countText=openLatest?'全部訂單 '+scopedRows.length+' 筆 · 目前顯示 '+rows.length+' 筆':(todayOnly?'今日 ':'')+rows.length+' 筆訂單';
-      const markup=(localHistorySyncError?'<p role="status">跨裝置本機訂單暫時未同步，請重新讀取。</p>':'')+
+      const markup=(stale?'<p role="status">雲端暫時無法完整讀取，保留上次已確認資料'+(Number.isFinite(lastConfirmed)?'（'+dateText(lastConfirmed)+'）':'')+'，不是即時數據。</p>':'')+(localHistorySyncError?'<p role="status">跨裝置本機訂單暫時未同步，請重新讀取。</p>':'')+
         (failed.length?'<p role="status">尚未讀到'+failed.join('與')+'訂單。請按「重新讀取訂單」。</p>':'')+
         (authFailed?'<p role="status">店家登入已失效，請重新登入。</p>':'')+
         (openLatest||rows.length?'<p>'+countText+'</p>':'')+
@@ -2137,7 +2217,7 @@
       }
       target.removeAttribute('aria-busy');
       if(!background&&refreshStatus)refreshStatus.textContent=failed.length?'部分訂單讀取失敗，請再試一次':'已重讀訂單';
-      schedule();
+      schedule(cached.failures?Math.min(300000,15000*2**Math.min(cached.failures,4)):15000);
       if(!merchant)watchCashProgress();
     }
     function showOrders() {

@@ -94,7 +94,9 @@ export async function stageCash(req,env){
  if(req.method==='GET'&&p===path){
   try{
    const orders=actor?await store.listStageCash(actor):[];
-   return send({stage:true,orders},200,{'Set-Cookie':setSession(cookie??randomBytes(24).toString('hex'))});
+   const browserSession=cookie??randomBytes(24).toString('hex');
+   const sessionMarker=digest('offline-queue-marker:'+browserSession);
+   return send({stage:true,orders,sessionMarker},200,{'Set-Cookie':setSession(browserSession)});
   }catch{return fail('stage_unavailable',503);}
  }
  if(req.method!=='POST')return fail('method_not_allowed',405);
