@@ -6,6 +6,7 @@ import {handleCoffeeRewards} from './coffee-rewards.mjs';
 import {handleCoffeeAccounts} from './coffee-accounts.mjs';
 export {CoffeeAccounts} from './coffee-accounts.mjs';
 export {CoffeeRewardsStore} from './coffee-rewards.mjs';
+import {handleCodeBackupStatus} from './code-backup-status.mjs';
 import {ulsPublication,publishedUlsPage} from './uls-publication.mjs';
 export {CoffeeUlsReleases} from './uls-publication.mjs';
 import {handleCoffeeActivity} from './coffee-activity-store.mjs';
@@ -43,6 +44,7 @@ export default {
     if(path==='/api/coffee-coupons')return handleCoffeeCoupons(request,env,url);
     if(path==='/api/coffee-rewards')return handleCoffeeRewards(request,env,url);
     if(path==='/api/coffee-accounts')return handleCoffeeAccounts(request,env,url);
+    if(path==='/api/code-backup/status')return handleCodeBackupStatus(request,env);
     if(path.startsWith('/api/uls-publish'))return ulsPublication(request,env,url);
     if(path==='/'||path==='/index.html')return dispatchHome(await publishedUlsPage(request,env));
     if (path.startsWith('/api/coffee-activities/')) return handleCoffeeActivity(request, env, url);

@@ -1459,6 +1459,7 @@ function create(ctx){
    '<p>此瀏覽器的已儲存內容包含 '+ctx.menu.length+' 道餐點與 '+uploads.size+' 張在 ULS 或餐點卡片中上傳的照片。</p>'+
    '<p class="small">目前使用'+(localDraftMode?'此裝置本機草稿':'雲端已發布版本')+'。<a href="'+esc(draftUrl.href)+'">'+(localDraftMode?'返回雲端版本':'核對此裝置本機草稿')+'</a></p>'+
    '<div data-uls-session>'+merchantLoginForm()+'</div>'+
+   '<section class="ma-panel" data-code-backup><h3>程式碼雲端備存</h3><p class="small">原始碼版本同步，與菜單、照片及訂單資料分開。</p><p><a href="https://github.com/jin358-cmd/coffee/tree/uls-publish" target="_blank" rel="noopener noreferrer">GitHub 固定發布分支</a></p><p data-code-backup-result role="status">請登入店家後查驗雙平台備存回執。</p><button type="button" class="btn secondary" data-code-backup-check disabled>查驗備存回執</button></section>'+
    '<form class="meal-form" data-uls-publish-settings>'+
    fields.map(([key,label,placeholder,type='text'])=>'<label>'+label+'<input name="'+key+'" type="'+type+
     '" maxlength="300" spellcheck="false" value="'+esc(saved[key]||'')+'" placeholder="'+esc(placeholder)+'"></label>').join('')+
@@ -1475,6 +1476,43 @@ function create(ctx){
   const authStatus=form.querySelector('[data-uls-auth-status]');
   const endpoint='/api/uls-publish';
   let cloud,publishing=false;
+  const backupPanel=document.querySelector('[data-code-backup]');
+  const backupResult=backupPanel.querySelector('[data-code-backup-result]');
+  const backupCheck=backupPanel.querySelector('[data-code-backup-check]');
+  let checkingBackup=false;
+  function appendBackupLink(label,url){
+   const row=document.createElement('span');
+   row.style.display='block';
+   const link=document.createElement('a');
+   link.textContent=label;link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+   row.append(link);backupResult.append(row);
+  }
+  function backupText(value){
+   const row=document.createElement('span');row.style.display='block';row.textContent=value;backupResult.append(row);
+  }
+  backupCheck.onclick=async()=>{
+   if(checkingBackup||!session.authenticated(merchantStore))return;
+   checkingBackup=true;refreshAuth();
+   backupResult.textContent='正在讀回備存回執…';
+   try{
+    const response=await fetch('/api/code-backup/status',{headers:{'X-Merchant-Store':merchantStore},cache:'no-store',signal:lifecycle.signal});
+    if(!response.ok)throw Error('readback_failed');
+    const result=await response.json();
+    if(!form.isConnected||!session.authenticated(merchantStore))return;
+    backupResult.textContent='';
+    backupText('網站版本：v'+result.version);
+    if(result.drive?.folderUrl)appendBackupLink('Google Drive 固定備份資料夾',result.drive.folderUrl);
+    else backupText('Google Drive 固定路徑尚未設定');
+    if(result.receiptVersion)backupText('回執版本：v'+result.receiptVersion);
+    if(result.github?.verified){appendBackupLink('GitHub '+result.github.tag+' · '+result.github.commit.slice(0,12),result.github.tagUrl);backupText('GitHub 讀回：'+new Date(result.github.verifiedAt).toLocaleString('zh-TW'));}
+    else backupText('GitHub 版本尚未通過回執查驗');
+    if(result.drive?.verified){appendBackupLink(result.drive.name,result.drive.fileUrl);backupText('Drive 上傳：'+new Date(result.drive.modifiedAt).toLocaleString('zh-TW'));backupText('Drive 讀回：'+new Date(result.drive.verifiedAt).toLocaleString('zh-TW'));backupText('SHA-256：'+result.drive.sha256);}
+    else backupText('Drive 檔案尚未通過回執查驗');
+    backupText(result.state==='verified_at_receipt'?'雙平台同版已核對（上次驗證回執，非即時檢查）':result.state==='version_mismatch'?'回執與目前版號不同，尚未驗收':'雙平台備存尚未驗收');
+   }catch{if(form.isConnected)backupResult.textContent='無法讀回備存回執，尚未驗收。';}
+   finally{checkingBackup=false;if(form.isConnected)refreshAuth();}
+  };
+
   function showCloudVersion(){
    connection.textContent='Supabase 已連線。網站與雲端內容統一顯示 v'+(cloud?.nextVersion||cloud?.version||ctx.releaseVersion)+'。';
   }
@@ -1483,6 +1521,8 @@ function create(ctx){
    loginBox.hidden=signedIn;
    authStatus.textContent=signedIn?'已登入店家帳號。':'登入店家帳號後即可發布。';
    publish.disabled=!cloud?.ready||!signedIn||publishing;
+   backupCheck.disabled=!signedIn||checkingBackup;
+   if(!signedIn)backupResult.textContent='請登入店家後查驗雙平台備存回執。';
   }
   bindMerchantLogin(loginBox.querySelector('form'),refreshAuth);
   const lifecycle=new AbortController();
