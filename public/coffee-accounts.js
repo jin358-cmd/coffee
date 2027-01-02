@@ -20,7 +20,7 @@
     const profileField=(key,label,type,max)=>{
       const value=account[key]||'';
       if(missingSocialFields&&value)return '<input type="hidden" name="'+key+'" value="'+esc(value)+'">';
-      return '<label>'+label+'<input name="'+key+'" type="'+type+'" value="'+esc(value)+'" maxlength="'+max+'"'+(socialMember||!member&&key==='name'?' required':'')+'></label>';
+      return '<label>'+label+'<input name="'+key+'" type="'+type+'" autocomplete="'+({name:'name',phone:'tel',address:'street-address'}[key])+'" value="'+esc(value)+'" maxlength="'+max+'"'+(socialMember||!member&&key==='name'?' required':'')+'></label>';
     };
     const heading=text=>'<div class="coffee-account-heading"><h2>'+text+'</h2>'+
       (member?'<button type="button" data-account-close aria-label="關閉會員帳號" title="關閉會員帳號">×</button>':'')+'</div>';
@@ -33,6 +33,7 @@
           '<button class="btn primary" type="submit">儲存資料</button>'+
           (member?'<button class="btn secondary" type="button" data-account-edit>取消編輯</button>':'')+'</form>':
           '<button class="btn secondary" type="button" data-account-edit>會員資料</button>')+
+        (socialMember&&missingSocialFields?'<button class="btn secondary" type="button" data-google-import>從 Google 帶入聯絡資料（可選）</button>':'')+
         '<p role="status"></p>'+(member?'<section data-recipient-manager><h3>收件人</h3><p>正在載入收件人…</p></section>':'')+
         (member?'':
           '<p>店家登錄編號 '+esc(account.id)+'</p><p class="small">此入口提供店家帳號與資料登錄。點餐、地圖上架及門店管理需另外開通。</p>')+
@@ -48,7 +49,7 @@
         (register?(member?'<p class="small">請填寫姓名、手機號碼、收件地址並設定至少 6 碼密碼；不需簡訊驗證碼。</p>':
           '<p class="small">帳號為 4～32 碼英數，可用 . _ -。密碼至少 12 碼，不可有空白。</p>'):'')+
         '<button class="btn primary" type="submit">'+(register?'建立'+title+'帳號':'登入')+'</button><p data-account-status role="status"></p></form>'+
-        (member?'<div class="coffee-social-login" aria-label="Google 會員登入"><p>使用 Google 登入</p><button type="button" data-social="line" disabled>LINE 登入 · 待開通</button><button type="button" data-social="google" disabled></button><small>Google 登入不用簡訊驗證碼或另設密碼；同意授權後帶入可取得的資料，缺少的聯絡電話或地址再補填。</small></div>':'')+
+        (member?'<div class="coffee-social-login" aria-label="Google 會員登入"><p>使用 Google 登入</p><button type="button" data-social="line" disabled>LINE 登入 · 待開通</button><button type="button" data-social="google" disabled></button><small>Google 登入不用本站密碼；姓名可直接帶入。電話與地址可登入後選擇授權讀取，或自行填寫。</small></div>':'')+
         '<button class="btn secondary" type="button" data-account-switch>'+(register?'已有帳號，前往登入':'註冊'+title+'帳號')+'</button>'+
         (member?'':'<button class="btn secondary" type="button" data-account-back>返回我的</button>');
     }
@@ -79,6 +80,8 @@
     if(rewards)rewards.onclick=()=>window.CoffeeRewards.showMember();
     const edit=root.querySelector('[data-account-edit]');
     if(edit)edit.onclick=()=>page(root,role,account,false,!editing);
+    const importGoogle=root.querySelector('[data-google-import]');
+    if(importGoogle)importGoogle.onclick=()=>{location.href='/api/coffee-accounts?role=member&social=google&step=start&details=1';};
     if(form)form.onsubmit=async event=>{
       event.preventDefault();
       const input={...Object.fromEntries(new FormData(form)),action:account?'profile':register?'register':'login'};
@@ -170,9 +173,15 @@
         page(root,role,account,register,completeSocialProfile);
         const params=new URLSearchParams(location.search);
         if(params.has('socialError'))root.querySelector('[role=status]').textContent=params.get('socialError');
-        else if(params.has('socialSuccess'))root.querySelector('[role=status]').textContent='已登入。';
+        else if(params.has('socialSuccess')){
+          const importState=params.get('profileImport');
+          root.querySelector('[role=status]').textContent=importState==='found'?'已登入，並帶入 Google 可提供的聯絡資料。':
+            importState==='denied'?'已登入；Google 聯絡資料讀取被拒，可能是授權不足或 Google People API 尚未啟用，請補填缺少的欄位。':
+            importState==='empty'?'已登入；Google 未提供可讀取的電話或地址，請補填缺少的欄位。':
+            importState==='no_token'||importState==='unavailable'?'已登入；目前無法讀取 Google 聯絡資料，請補填缺少的欄位。':'已登入。';
+        }
         if(params.has('socialError')||params.has('socialSuccess')){
-          params.delete('socialError');params.delete('socialSuccess');params.delete('account');
+          params.delete('socialError');params.delete('socialSuccess');params.delete('profileImport');params.delete('account');
           history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
         }
       }

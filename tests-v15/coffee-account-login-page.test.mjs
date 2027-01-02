@@ -45,6 +45,7 @@ test('Google member only fills profile fields missing from the saved account',as
   assert.equal(form.querySelector('[name=address]').type,'hidden');
   assert.equal(form.querySelector('[name=phone]').type,'tel');
   assert.equal(form.querySelector('[name=passcode]'),null);
+  assert.ok(document.querySelector('[data-google-import]'));
   dom.window.close();
 });
 

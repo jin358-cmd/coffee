@@ -21,7 +21,11 @@ test('Google and LINE login require configured credentials and verified state',a
   ]){
     env[provider==='google'?'COFFEE_GOOGLE_CLIENT_ID':'COFFEE_LINE_LOGIN_CHANNEL_ID']='client-'+provider;
     env[provider==='google'?'COFFEE_GOOGLE_CLIENT_SECRET':'COFFEE_LINE_LOGIN_CHANNEL_SECRET']='secret-'+provider;
-    const start=await call(`/api/coffee-accounts?role=member&social=${provider}&step=start`);
+    if(provider==='google'){
+      const basic=await call('/api/coffee-accounts?role=member&social=google&step=start');
+      assert.equal(new URL(basic.headers.get('Location')).searchParams.get('scope'),'openid profile');
+    }
+    const start=await call(`/api/coffee-accounts?role=member&social=${provider}&step=start${provider==='google'?'&details=1':''}`);
     assert.equal(start.status,302);
     const state=new URL(start.headers.get('Location')).searchParams.get('state');
     if(provider==='google'){
@@ -34,18 +38,20 @@ test('Google and LINE login require configured credentials and verified state',a
     const tampered=pendingCookie.replace(/.$/,pendingCookie.endsWith('A')?'B':'A');
     assert.equal((await call(`/api/coffee-accounts?role=member&social=${provider}&step=callback&state=${state}&code=abc`,tampered)).headers.get('Location').startsWith('/?account=member&socialError='),true);
     assert.equal((await call(`/api/coffee-accounts?role=member&social=${provider}&step=callback&state=wrong&code=abc`,pendingCookie)).headers.get('Location').startsWith('/?account=member&socialError='),true);
+    let peopleCalls=0;
     t.mock.method(globalThis,'fetch',async (url,init)=>{
       if(url===tokenUrl){assert.equal(init.body.get('code'),'valid-code');return Response.json({id_token:'signed-provider-token',access_token:'google-access-token'});}
-      if(provider==='google'&&url==='https://people.googleapis.com/v1/people/me?personFields=phoneNumbers,addresses'){
+      if(provider==='google'&&url==='https://people.googleapis.com/v1/people/me?personFields=names,phoneNumbers,addresses'){
         assert.equal(init.headers.Authorization,'Bearer google-access-token');
-        return Response.json({phoneNumbers:[{canonicalForm:'+886912345678'}],addresses:[{formattedValue:'台南市北區測試路 1 號'}]});
+        if(peopleCalls++)return Response.json({error:'insufficient_permissions'},{status:403});
+        return Response.json({names:[{displayName:'People Name'}],phoneNumbers:[{canonicalForm:'+886912345678'}],addresses:[{formattedValue:'台南市北區測試路 1 號'}]});
       }
       assert.equal(url,verifyUrl);
       return Response.json({iss:provider==='google'?'https://accounts.google.com':'https://access.line.me',aud:'client-'+provider,
         nonce,exp:Math.floor(Date.now()/1000)+60,sub:identity,name:'Test Member'});
     });
     const callback=()=>call(`/api/coffee-accounts?role=member&social=${provider}&step=callback&state=${state}&code=valid-code`,pendingCookie);
-    const done=await callback();assert.equal(done.status,302);assert.equal(done.headers.get('Location'),'/?account=member&socialSuccess=1');
+    const done=await callback();assert.equal(done.status,302);assert.equal(done.headers.get('Location'),'/?account=member&socialSuccess=1'+(provider==='google'?'&profileImport=found':''));
     const session=done.headers.getSetCookie().find(value=>value.startsWith('__Host-coffee-account-member='));
     assert.ok(session);
     const account=(await (await call('/api/coffee-accounts?role=member',session.split(';')[0])).json()).account;
@@ -57,6 +63,7 @@ test('Google and LINE login require configured credentials and verified state',a
     }
     const repeated=await callback();assert.equal(repeated.status,302);
     if(provider==='google'){
+      assert.equal(repeated.headers.get('Location'),'/?account=member&socialSuccess=1&profileImport=denied');
       const latestSession=repeated.headers.getSetCookie().find(value=>value.startsWith('__Host-coffee-account-member='));
       const retained=(await (await call('/api/coffee-accounts?role=member',latestSession.split(';')[0])).json()).account;
       assert.equal(retained.phone,'0987654321');
