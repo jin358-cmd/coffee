@@ -25,6 +25,23 @@ const fail=message=>redirectTo('/?account=member&socialError='+encodeURIComponen
 const callback=(url,provider)=>new URL('/api/coffee-accounts',url.origin).href+'?role=member&social='+provider+'&step=callback';
 const configured=(env,provider)=>Boolean(env[providers[provider].id]&&env[providers[provider].secret]);
 export const socialProviders=env=>Object.fromEntries(Object.keys(providers).map(name=>[name,configured(env,name)]));
+const googleContact=async accessToken=>{
+  if(typeof accessToken!=='string'||!accessToken)return {phone:'',address:''};
+  try{
+    const response=await fetch('https://people.googleapis.com/v1/people/me?personFields=phoneNumbers,addresses',{
+      headers:{Authorization:'Bearer '+accessToken},signal:AbortSignal.timeout(10000),
+    });
+    if(!response.ok)return {phone:'',address:''};
+    const person=await response.json();
+    const number=person.phoneNumbers?.find(row=>row.metadata?.primary)||person.phoneNumbers?.[0];
+    let phone=String(number?.canonicalForm||number?.value||'').replace(/[^0-9+]/g,'');
+    if(/^\+8869\d{8}$/.test(phone))phone='0'+phone.slice(4);
+    if(!/^(?:[0-9]{7,12}|[0-9]{4}-[0-9]{3}-[0-9]{3})$/.test(phone))phone='';
+    const location=person.addresses?.find(row=>row.metadata?.primary)||person.addresses?.[0];
+    const address=String(location?.formattedValue||'').trim().slice(0,100);
+    return {phone,address};
+  }catch{return {phone:'',address:''};}
+};
 
 export async function handleSocialLogin(request,env,url,accountRequest,memberCookie){
   const provider=url.searchParams.get('social');
@@ -43,7 +60,7 @@ export async function handleSocialLogin(request,env,url,accountRequest,memberCoo
     destination.searchParams.set('state',state);
     destination.searchParams.set('nonce',nonce);
     if(provider==='google'){
-      destination.searchParams.set('scope','openid profile');
+      destination.searchParams.set('scope','openid profile https://www.googleapis.com/auth/user.phonenumbers.read https://www.googleapis.com/auth/user.addresses.read');
       destination.searchParams.set('prompt','select_account');
       destination.searchParams.set('code_challenge',createHash('sha256').update(verifier).digest('base64url'));
       destination.searchParams.set('code_challenge_method','S256');
@@ -79,7 +96,8 @@ export async function handleSocialLogin(request,env,url,accountRequest,memberCoo
       typeof identity.sub!=='string'||identity.sub.length<4||identity.sub.length>255)
       return cleaned(fail('無法驗證登入身分，請重試。'));
     const name=typeof identity.name==='string'?identity.name.slice(0,50):'';
-    const result=await accountRequest(env,'social-login',{provider,subject:identity.sub,name});
+    const contact=provider==='google'?await googleContact(tokens.access_token):{phone:'',address:''};
+    const result=await accountRequest(env,'social-login',{provider,subject:identity.sub,name,...contact});
     if(!result.ok)return cleaned(fail('目前無法建立會員登入，請稍後再試。'));
     const {token}=await result.json();
     const response=cleaned(redirectTo('/?account=member&socialSuccess=1'));

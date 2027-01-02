@@ -337,16 +337,22 @@ export class CoffeeAccounts {
     if(action==='/send-code')return this.sendCode(username);
     if(action==='/social-login'){
       if(role!==undefined||!['google','line'].includes(data.provider)||typeof data.subject!=='string'||
-        data.subject.length<4||data.subject.length>255||typeof data.name!=='string'||data.name.length>50)
+        data.subject.length<4||data.subject.length>255||typeof data.name!=='string'||data.name.length>50||
+        typeof data.phone!=='string'||data.phone.length>30||typeof data.address!=='string'||data.address.length>100||
+        data.phone&&!/^[0-9]{7,12}$/.test(data.phone))
         return error('登入身分不正確。',422);
       return this.storage.transactionSync(()=>{
         const linked=this.first('SELECT a.* FROM accounts a JOIN account_social_identity s ON s.account=a.id WHERE s.provider=? AND s.subject=?',data.provider,data.subject);
-        if(linked)return this.issue(linked);
+        if(linked){
+          const phone=linked.phone||data.phone,address=linked.address||data.address;
+          if(phone!==linked.phone||address!==linked.address)this.sql.exec('UPDATE accounts SET phone=?,address=? WHERE id=?',phone,address,linked.id);
+          return this.issue({...linked,phone,address});
+        }
         const id=randomBytes(12).toString('hex');
         const socialName=data.provider+'-'+digest(data.subject).slice(0,24);
-        this.sql.exec('INSERT INTO accounts VALUES (?,?,?,?,?,?,?)',id,'member',socialName,data.name,'','','{}');
+        this.sql.exec('INSERT INTO accounts VALUES (?,?,?,?,?,?,?)',id,'member',socialName,data.name,data.phone,data.address,'{}');
         this.sql.exec('INSERT INTO account_social_identity VALUES (?,?,?)',data.provider,data.subject,id);
-        return this.issue({id,role:'member',username:socialName,name:data.name,phone:'',address:''});
+        return this.issue({id,role:'member',username:socialName,name:data.name,phone:data.phone,address:data.address});
       });
     }
     if(action==='/register'){

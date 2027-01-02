@@ -48,7 +48,7 @@
         (register?(member?'<p class="small">請填寫姓名、手機號碼、收件地址並設定至少 6 碼密碼；不需簡訊驗證碼。</p>':
           '<p class="small">帳號為 4～32 碼英數，可用 . _ -。密碼至少 12 碼，不可有空白。</p>'):'')+
         '<button class="btn primary" type="submit">'+(register?'建立'+title+'帳號':'登入')+'</button><p data-account-status role="status"></p></form>'+
-        (member?'<div class="coffee-social-login" aria-label="Google 會員登入"><p>使用 Google 登入</p><button type="button" data-social="line" disabled>LINE 登入 · 待開通</button><button type="button" data-social="google" disabled></button><small>Google 登入不用簡訊驗證碼或另設密碼；登入後補姓名、聯絡電話與收件地址。</small></div>':'')+
+        (member?'<div class="coffee-social-login" aria-label="Google 會員登入"><p>使用 Google 登入</p><button type="button" data-social="line" disabled>LINE 登入 · 待開通</button><button type="button" data-social="google" disabled></button><small>Google 登入不用簡訊驗證碼或另設密碼；同意授權後帶入可取得的資料，缺少的聯絡電話或地址再補填。</small></div>':'')+
         '<button class="btn secondary" type="button" data-account-switch>'+(register?'已有帳號，前往登入':'註冊'+title+'帳號')+'</button>'+
         (member?'':'<button class="btn secondary" type="button" data-account-back>返回我的</button>');
     }
