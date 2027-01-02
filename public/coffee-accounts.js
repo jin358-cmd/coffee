@@ -16,14 +16,20 @@
     const title=labels[role];
     const member=role==='member';
     const socialMember=member&&/^(google|line)-/.test(account?.username||'');
+    const missingSocialFields=socialMember&&editing&&['name','phone','address'].some(key=>!account[key]);
+    const profileField=(key,label,type,max)=>{
+      const value=account[key]||'';
+      if(missingSocialFields&&value)return '<input type="hidden" name="'+key+'" value="'+esc(value)+'">';
+      return '<label>'+label+'<input name="'+key+'" type="'+type+'" value="'+esc(value)+'" maxlength="'+max+'"'+(socialMember||!member&&key==='name'?' required':'')+'></label>';
+    };
     const heading=text=>'<div class="coffee-account-heading"><h2>'+text+'</h2>'+
       (member?'<button type="button" data-account-close aria-label="關閉會員帳號" title="關閉會員帳號">×</button>':'')+'</div>';
     if(account){
       root.innerHTML=heading(title+'帳號')+'<p>已登入 <strong>'+esc(account.username.startsWith('google-')?'Google 帳號':account.username.startsWith('line-')?'LINE 帳號':account.username)+'</strong></p>'+
-        (!member||editing?'<form class="meal-form">'+(socialMember?'<p>請補上姓名、聯絡電話和收件地址，即可使用會員資料。</p>':'')+'<label>'+(member?'會員姓名':'店家名稱')+
-          '<input name="name" value="'+esc(account.name)+'" maxlength="50"'+(socialMember||!member?' required':'')+'></label>'+
-          '<label>聯絡電話<input type="tel" name="phone" maxlength="30" value="'+esc(account.phone||'')+'"'+(socialMember?' required':'')+'></label>'+
-          '<label>'+(member?'收件地址':'店家地址')+'<input name="address" maxlength="120" value="'+esc(account.address||'')+'"'+(socialMember?' required':'')+'></label>'+
+        (!member||editing?'<form class="meal-form">'+(missingSocialFields?'<p>Google 登入成功，請只補上尚未儲存的聯絡資料。</p>':'')+
+          profileField('name',member?'會員姓名':'店家名稱','text',50)+
+          profileField('phone','聯絡電話','tel',30)+
+          profileField('address',member?'收件地址':'店家地址','text',120)+
           '<button class="btn primary" type="submit">儲存資料</button>'+
           (member?'<button class="btn secondary" type="button" data-account-edit>取消編輯</button>':'')+'</form>':
           '<button class="btn secondary" type="button" data-account-edit>會員資料</button>')+
@@ -34,7 +40,7 @@
         (member?'':'<button class="btn secondary" type="button" data-account-back>返回我的</button>');
     }else{
       root.innerHTML=heading(title+(register?'註冊':'登入'))+
-        '<form class="meal-form">'+
+        '<form class="meal-form">'+(member?'<h3>或使用手機號碼'+(register?'註冊':'登入')+'</h3>':'')+
         (register?'<label>'+(member?'姓名':'店家名稱')+'<input name="name" maxlength="50" required></label>'+(member?'<label>收件地址<input name="address" maxlength="100" autocomplete="street-address" required></label>':''):'')+
         '<label>'+(member&&register?'手機號碼':'帳號')+'<input name="username" autocapitalize="none" autocomplete="'+(member&&register?'tel':'username')+'" spellcheck="false" '+(member&&register?'type="tel" inputmode="tel" pattern="09[0-9]{8}" minlength="10" maxlength="10" placeholder="09xxxxxxxx"':'minlength="4" maxlength="'+(member?'254':'32')+'"'+(member?' placeholder="手機號碼或電子郵件"':''))+' required></label>'+
         '<label>密碼<input name="passcode" type="password" autocomplete="'+(register?'new-password':'current-password')+

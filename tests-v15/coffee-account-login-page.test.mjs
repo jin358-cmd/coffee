@@ -29,6 +29,25 @@ test('member login stays in the account page while credentials are entered',asyn
   dom.window.close();
 });
 
+test('Google member only fills profile fields missing from the saved account',async()=>{
+  const dom=new JSDOM('<main></main>',{url:'https://jiaen-coffee-sandbox.jin358.workers.dev/'});
+  const {window}=dom,{document}=window;
+  window.showCoffeeAccountPage=markup=>{document.querySelector('main').innerHTML=markup;};
+  const account={id:'member-1',username:'google-subject',name:'Google Name',phone:'',address:'Saved Address'};
+  const fetch=async()=>Response.json({account});
+  runInNewContext(readFileSync(new URL('../public/coffee-accounts.js',import.meta.url),'utf8'),{
+    window,document,location:window.location,URLSearchParams,fetch,Response,
+    openSheet:()=>{},esc:value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),
+  });
+  await window.CoffeeAccounts.show('member');
+  const form=document.querySelector('[data-coffee-account] form');
+  assert.equal(form.querySelector('[name=name]').type,'hidden');
+  assert.equal(form.querySelector('[name=address]').type,'hidden');
+  assert.equal(form.querySelector('[name=phone]').type,'tel');
+  assert.equal(form.querySelector('[name=passcode]'),null);
+  dom.window.close();
+});
+
 test('phone registration asks for contact details and password without a verification code',async()=>{
   const dom=new JSDOM('<main></main>',{url:'https://jiaen-coffee-sandbox.jin358.workers.dev/'});
   const {window}=dom,{document}=window;

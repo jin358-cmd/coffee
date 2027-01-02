@@ -10,7 +10,7 @@ window.menuArt=name=>{
  const path=name.replace(/^\.?\/?art\//,'');
  return window.EMBED_ART?.[path]||('./art/'+path);
 };
-const coffeeRelease='1.1.328';
+const coffeeRelease='1.1.329';
 const drinkToppings=window.CoffeeDrinkToppings;
 const defaults={name:'嘉恩咖啡',layout:'cards',view:'auto',modules:['hero','modes','menu'],showHero:true,showModes:true};
 const storageKey=window.RESTAURANT_STORAGE_KEY;
