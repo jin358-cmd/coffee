@@ -39,7 +39,7 @@ function create(ctx){
  const sidebarKey='jiaen-coffee.merchant-sidebar-collapsed.v1';
  let sidebarCollapsed=false;
  try{sidebarCollapsed=global.localStorage.getItem(sidebarKey)==='true';}catch{}
- let archiveOrders=[],archiveLoading=false,archiveLoaded=false,archiveError='';
+ let archiveOrders=[],archiveLoading=false,archiveLoaded=false,archiveError='',archiveExporting=false;
  const reportDeviceKey='jiaen-coffee.merchant-report-device.v1';
  let reportDeviceId='';
  let reportUploadFingerprint='';
@@ -125,6 +125,39 @@ function create(ctx){
    archiveOrders=[...found,...synced.filter(o=>!seen.has(o.id))];archiveLoaded=true;
   }catch(error){archiveError=error.message||'訂單紀錄暫時無法讀取。';archiveLoaded=true;}
   finally{archiveLoading=false;if(opened&&['reports','refunds'].includes(page))draw();}
+ }
+ async function exportOrderArchive(){
+  if(archiveExporting)return;
+  if(!stageDashboard||!global.CoffeeMerchantSession?.authenticated(merchantStore)){
+   ctx.toast('請先登入店家，再下載完整訂單備份。');return;
+  }
+  archiveExporting=true;draw();
+  try{
+   const receipts=[],seen=new Set();let before='',pages=0;
+   do{
+    const params=new URLSearchParams({view:'receipts',range:'archive'});
+    if(before)params.set('before',before);
+    const response=await fetch('/api/payments/onboarding?'+params,{credentials:'same-origin',cache:'no-store',
+     headers:{'X-Merchant-Store':merchantStore},signal:AbortSignal.timeout(20000)});
+    if(!response.ok)throw Error(response.status===401?'店家登入已逾時，請重新登入後下載。':'完整訂單暫時無法讀取。');
+    const data=await response.json();
+    if(!Array.isArray(data.receipts)||data.receipts.some(row=>!row?.orderId))throw Error('完整訂單資料格式錯誤。');
+    for(const row of data.receipts){if(!seen.has(row.orderId)){receipts.push(row);seen.add(row.orderId);}}
+    if(++pages>1000||data.next&&data.next===before)throw Error('訂單分頁讀取不完整，請稍後重試。');
+    before=data.next||'';
+   }while(before);
+   const syncedLocalOrders=await syncReportLocalOrders();
+   const localBrowserOrders=structuredClone(state.orders||[]);
+   const backup={format:'jiaen-order-archive-v1',exportedAt:new Date().toISOString(),store:merchantStore,
+    scope:'目前店家 API 可讀到的測試紀錄及本機訂單；不保證包含已過期或尚未同步的其他裝置資料。',
+    counts:{receipts:receipts.length,syncedLocalOrders:syncedLocalOrders.length,localBrowserOrders:localBrowserOrders.length},
+    receipts,syncedLocalOrders,localBrowserOrders};
+   const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
+   const a=document.createElement('a');a.href=url;a.download='jiaen-orders-archive-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+   ctx.toast('完整訂單備份已下載，請妥善保存。');
+  }catch(error){ctx.toast(error.message||'完整訂單備份下載失敗。');}
+  finally{archiveExporting=false;if(page==='reports')draw();}
  }
  const all=()=>raw().map(C.normalizeOrder);
  function rows(){let orders=all();const args={...f};if(f.period==='all')delete args.period;else {try{args.period=C.periodBounds(['today','yesterday'].includes(f.period)?'day':f.period,Date.now()-(f.period==='yesterday'?86400000:0),{weekStart:1,start:f.start,end:f.end});}catch{return [];}}if(args.status==='active'){orders=orders.filter(o=>['new','accepted','preparing','ready','out_for_delivery'].includes(o.status));delete args.status;}else if(args.status==='refundedAny'){orders=orders.filter(o=>o.refundedCents>0);delete args.status;}for(const k of ['mode','status','method'])if(args[k]==='all')delete args[k];return C.filterOrders(orders,args);}
@@ -318,7 +351,8 @@ function create(ctx){
   const reloadIcon='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 5.65"/><path d="M20 4v7h-7"/></svg>';
   return '<div class="ma-toolbar ma-report-toolbar">'+
    (stageDashboard?'<span class="ma-report-status" role="status">'+archiveStatus+'</span>'+btn(reloadIcon,'reload-archive',(archiveLoading?'disabled ':'')+'aria-label="'+(archiveLoading?'讀取中':'重新讀取')+'" title="重新讀取"','ma-report-reload'):'')+
-   period(true)+btn('匯出','csv','aria-label="匯出目前範圍 CSV"')+'</div>'
+   period(true)+btn('匯出','csv','aria-label="匯出目前範圍 CSV"')+
+   (stageDashboard?btn('完整備份 JSON','archive-json',(archiveExporting?'disabled ':'')+'aria-label="下載所有可讀取訂單的完整備份 JSON"'):'')+'</div>'
 +periodError()+cards(s)+'<section class="ma-panel"><h2>財務摘要</h2><div class="ma-summary">'+[['訂單原額',s.grossCents],['退款',s.refundCents],['淨銷售',s.netSalesCents],['費用估算',s.feeCents],['預估淨額',s.estimatedNetCents],['折扣總額',s.discountCents],['顧客配送費',s.deliveryCustomerCents],['商家配送費',s.deliveryMerchantCents],['配送員費用',s.deliveryCourierCents]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+cash(v)+'</strong></div>').join('')+'</div><p class="ma-muted">'+s.count+' 筆訂單；取消 '+s.canceledCount+' 筆；資料異常 '+s.invalidCount+' 筆。實收、已撥款與入帳尚未串接，不以零元代替未知。週報以週一為起始日。</p></section>'+paymentBreakdown(rows())+'<section class="ma-panel"><h2>可追溯訂單明細</h2>'+ledger(rows())+'</section>';}
  function paymentBreakdown(list){const groups=new Map();for(const o of list){const k=o.method||'unknown';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(o);}return '<section class="ma-panel"><h2>付款方式分布</h2><p class="ma-muted">依訂單選擇的付款方式分組。已完成金額僅為模擬估算，不能視為實收。</p><div class="ma-table-wrap"><table><thead><tr><th>付款方式</th><th>訂單數</th><th>已完成數</th><th>已完成金額（模擬估算）</th><th>實收</th></tr></thead><tbody>'+[...groups].map(([k,orders])=>{const a=C.summarize(orders);return '<tr><td>'+btn(esc(methods[k]||k),'payment-drill','data-method="'+esc(k)+'"')+'</td><td>'+a.count+'</td><td>'+a.completedCount+'</td><td>'+cash(a.completedIncomeCents)+'</td><td>待串接</td></tr>';}).join('')+'</tbody></table>'+(list.length?'':'<p class="ma-muted">目前範圍尚無資料。</p>')+'</div></section>';}
  function readFeeDraft(form){const d=new FormData(form),current=feeDraft||structuredClone(fee());return {version:current.version,rateBps:Math.round(Number(d.get('rate'))*100),fixedCents:Math.round(Number(d.get('fixed'))*100),recipients:current.recipients.map((r,i)=>({id:r.id,name:String(d.get('recipientName'+i)||'').trim(),shareBps:Math.round(Number(d.get('recipientShare'+i))*100)}))};}
@@ -2815,7 +2849,7 @@ function create(ctx){
  case 'voice-section':if(voiceTabs.some(([id])=>id===d.section)){voiceSection=d.section;draw();}break;
  case 'delivery-tab':if(deliveryTabs.some(([id])=>id===d.value)){deliveryTab=d.value;draw();}break;
  case 'delivery-all-dates':deliveryDate='';draw();break;
- case 'kitchen-view':kitchenView=d.view==='handoff'?'handoff':'production';draw();break;case 'delivery-progress':advanceDelivery(d.id,d.status);break;case 'reload-archive':void loadArchive(true);break;case 'page':localOrdersExpanded=false;if(d.page==='procurementInventory')procurement?.resetInventory();f={...f,status:'all',method:'all',mode:'all',query:''};if(d.page==='overview'&&page!=='overview')f.period='today';setPage(d.page);break;case 'close':close();break;case 'menu':setMenuOpen(!menuOpen);break;case 'sidebar-collapse':{sidebarCollapsed=!sidebarCollapsed;try{global.localStorage.setItem(sidebarKey,String(sidebarCollapsed));}catch{}root.classList.toggle('ma-sidebar-collapsed',sidebarCollapsed);const toggle=root.querySelector('[data-ma="sidebar-collapse"]');toggle.setAttribute('aria-expanded',String(!sidebarCollapsed));toggle.setAttribute('aria-label',sidebarCollapsed?'展開工作台選單':'收合工作台選單');toggle.title=toggle.getAttribute('aria-label');toggle.querySelector('.ma-sidebar-collapse-arrow').textContent=sidebarCollapsed?'⇥':'⇤';break;}case 'mode':f.mode=d.value;draw();break;case 'view':view=view==='list'?'cards':'list';draw();break;case 'reset':f={...f,period:'all',status:'all',method:'all',mode:'all',query:''};draw();break;case 'metric':f.status=d.value;localOrdersExpanded=true;setPage('orders',true,undefined,d.value==='counter_pending'?'counter_pending':'all');break;case 'mode-drill':f.mode=d.value;f.status='all';f.method='all';f.query='';localOrdersExpanded=true;setPage('orders');break;case 'payment-drill':f.method=d.method;localOrdersExpanded=true;setPage('orders');break;case 'add-recipient':{feeDraft=readFeeDraft(root.querySelector('[data-form="fee"]'));let i=1;while(feeDraft.recipients.some(r=>r.id==='recipient-'+i))i++;feeDraft.recipients.push({id:'recipient-'+i,name:'',shareBps:0});draw();break;}case 'remove-recipient':{feeDraft=readFeeDraft(root.querySelector('[data-form="fee"]'));feeDraft.recipients.splice(Number(d.index),1);draw();break;}case 'detail':detail(d.id);break;case 'csv':{const text=C.csv(rows()),a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='chaoxi-'+page+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break;}case 'template':{
+ case 'kitchen-view':kitchenView=d.view==='handoff'?'handoff':'production';draw();break;case 'delivery-progress':advanceDelivery(d.id,d.status);break;case 'reload-archive':void loadArchive(true);break;case 'archive-json':void exportOrderArchive();break;case 'page':localOrdersExpanded=false;if(d.page==='procurementInventory')procurement?.resetInventory();f={...f,status:'all',method:'all',mode:'all',query:''};if(d.page==='overview'&&page!=='overview')f.period='today';setPage(d.page);break;case 'close':close();break;case 'menu':setMenuOpen(!menuOpen);break;case 'sidebar-collapse':{sidebarCollapsed=!sidebarCollapsed;try{global.localStorage.setItem(sidebarKey,String(sidebarCollapsed));}catch{}root.classList.toggle('ma-sidebar-collapsed',sidebarCollapsed);const toggle=root.querySelector('[data-ma="sidebar-collapse"]');toggle.setAttribute('aria-expanded',String(!sidebarCollapsed));toggle.setAttribute('aria-label',sidebarCollapsed?'展開工作台選單':'收合工作台選單');toggle.title=toggle.getAttribute('aria-label');toggle.querySelector('.ma-sidebar-collapse-arrow').textContent=sidebarCollapsed?'⇥':'⇤';break;}case 'mode':f.mode=d.value;draw();break;case 'view':view=view==='list'?'cards':'list';draw();break;case 'reset':f={...f,period:'all',status:'all',method:'all',mode:'all',query:''};draw();break;case 'metric':f.status=d.value;localOrdersExpanded=true;setPage('orders',true,undefined,d.value==='counter_pending'?'counter_pending':'all');break;case 'mode-drill':f.mode=d.value;f.status='all';f.method='all';f.query='';localOrdersExpanded=true;setPage('orders');break;case 'payment-drill':f.method=d.method;localOrdersExpanded=true;setPage('orders');break;case 'add-recipient':{feeDraft=readFeeDraft(root.querySelector('[data-form="fee"]'));let i=1;while(feeDraft.recipients.some(r=>r.id==='recipient-'+i))i++;feeDraft.recipients.push({id:'recipient-'+i,name:'',shareBps:0});draw();break;}case 'remove-recipient':{feeDraft=readFeeDraft(root.querySelector('[data-form="fee"]'));feeDraft.recipients.splice(Number(d.index),1);draw();break;}case 'detail':detail(d.id);break;case 'csv':{const text=C.csv(rows()),a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='chaoxi-'+page+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break;}case 'template':{
  if(d.section==='products'&&page==='uls'){
   root.querySelector('.ul-studio')?.ulsOpenProducts?.();
   break;
